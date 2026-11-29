@@ -1,23 +1,23 @@
 {
- "name": "0028_si_tu_mate_se_tapa",
+ "name": "0029_tu_abuela_cebaba_lento",
  "n": 1,
  "script": {
-  "id": "0028_si_tu_mate_se_tapa",
-  "topic": "T27",
-  "title": "El mate tapado",
-  "caption": "Si tu mate se tapa, no es la bombilla: es cómo lo armaste 🧉\nTres pasos y no se tapa nunca más.\n¿A vos se te tapa? 👇",
+  "id": "0029_tu_abuela_cebaba_lento",
+  "topic": "T08",
+  "title": "La abuela cebaba lento",
+  "caption": "Tu abuela no cebaba lento por vieja: lo hacía a propósito 🧉\nEl chorrito fino tenía dos razones, y una no era el mate.\n¿Tu abuela cebaba así? 👇",
   "hashtags": [
    "#mate",
    "#yerbamate",
    "#argentina",
    "#matero",
    "#costumbresargentinas",
-   "#bombilla",
-   "#tips"
+   "#abuela",
+   "#cebar"
   ],
   "segments": [
    {
-    "text": "Si tu mate se tapa, no es la bombilla: es cómo lo armaste.",
+    "text": "Tu abuela no cebaba lento por vieja: lo hacía a propósito.",
     "emo": "surprised",
     "beat": "hook",
     "visual": {
@@ -25,146 +25,108 @@
      "place": "cocina",
      "people": [
       {
-       "role": "you",
-       "does": "drink_tapado",
-       "mood": "pain"
+       "role": "grandma",
+       "does": "pour",
+       "mood": "proud"
       }
+     ],
+     "props": [
+      "mantel",
+      "pava"
      ]
     },
-    "headline": "SE TAPA",
-    "headlineAt": "tapa",
+    "headline": "A PROPÓSITO",
+    "headlineAt": "prop",
     "impact": true
    },
    {
-    "text": "Y el cebador de tu ronda lo arregla antes de echar el agua.",
+    "text": "Tenía dos razones, y la segunda no era el mate.",
     "emo": "tense",
     "beat": "loop",
     "visual": {
-     "type": "scene",
-     "place": "cocina",
-     "people": [
-      {
-       "role": "cebador",
-       "does": "shake_mate",
-       "mood": "proud"
-      },
-      {
-       "role": "you",
-       "does": "think",
-       "mood": "surprised"
-      }
-     ]
+     "type": "reaction",
+     "role": "grandma",
+     "emotion": "proud"
     },
-    "headline": "ANTES DEL AGUA",
-    "headlineAt": "agua"
+    "headline": "DOS RAZONES",
+    "headlineAt": "razones"
    },
    {
-    "text": "Chupás, chupás, y no sube nada.",
+    "text": "Vos echás el agua de golpe, hasta el borde.",
     "emo": "funny",
     "beat": "body",
     "visual": {
-     "type": "scene",
-     "place": "cocina",
-     "people": [
-      {
-       "role": "you",
-       "does": "drink_tapado",
-       "mood": "angry"
-      }
-     ]
-    },
-    "headline": "NO SUBE NADA",
-    "headlineAt": "nada"
-   },
-   {
-    "text": "Y encima le echás la culpa a la bombilla y la sacudís.",
-    "emo": "funny",
-    "beat": "rehook",
-    "visual": {
      "type": "mistake",
      "text": "NO",
-     "at": "culpa",
+     "at": "golpe",
      "over": {
       "type": "scene",
       "place": "cocina",
       "people": [
        {
         "role": "you",
-        "does": "shake_bombilla",
-        "mood": "angry"
+        "does": "pour_fast",
+        "mood": "happy"
        }
+      ],
+      "props": [
+       "mate_rebalsado"
       ]
      }
     },
-    "headline": "NO ES ELLA",
-    "headlineAt": "culpa"
+    "headline": "DE GOLPE",
+    "headlineAt": "golpe"
    },
    {
-    "text": "El problema es el polvo de la yerba.",
-    "emo": "neutral",
-    "beat": "body",
-    "visual": {
-     "type": "object",
-     "item": "mate",
-     "animate": "corte_polvo_abajo",
-     "labels": [
-      "POLVO"
-     ]
-    },
-    "headline": "EL POLVO",
-    "headlineAt": "polvo"
-   },
-   {
-    "text": "Ojo: en tres pasos se soluciona.",
-    "emo": "excited",
+    "text": "Pero ella dejaba caer un chorrito finito, al lado de la bombilla.",
+    "emo": "warm",
     "beat": "rehook",
-    "visual": {
-     "type": "dots",
-     "on": 0,
-     "total": 3,
-     "cols": 3,
-     "label": "3 PASOS",
-     "sub": "Y NO SE TAPA MÁS"
-    },
-    "headline": "TRES PASOS",
-    "headlineAt": "tres",
-    "impact": true
-   },
-   {
-    "text": "Uno: tapás el mate, lo das vuelta y lo sacudís.",
-    "emo": "neutral",
-    "beat": "body",
     "visual": {
      "type": "scene",
      "place": "cocina",
      "people": [
       {
-       "role": "you",
-       "does": "shake_mate",
-       "mood": "smile"
+       "role": "grandma",
+       "does": "pour",
+       "mood": "proud"
       }
+     ],
+     "props": [
+      "pava"
      ]
     },
-    "headline": "UNO · SACUDIR",
-    "headlineAt": "sacud",
+    "headline": "UN CHORRITO",
+    "headlineAt": "chorrito",
     "headlineType": "check"
    },
    {
-    "text": "El polvo se te queda pegado en la mano.",
-    "emo": "funny",
+    "text": "Así mojaba un solo costado de la yerba.",
+    "emo": "neutral",
     "beat": "body",
     "visual": {
      "type": "object",
-     "item": "mano_con_polvo",
+     "item": "mate",
+     "animate": "corte_un_costado_mojado",
      "labels": [
-      "EL POLVO"
+      "SECA",
+      "MOJADA"
      ]
     },
-    "headline": "EN LA MANO",
-    "headlineAt": "mano"
+    "headline": "UN COSTADO",
+    "headlineAt": "costado"
    },
    {
-    "text": "Dos: mojás un costado con agua tibia y esperás.",
+    "text": "El resto quedaba seco, esperando su turno.",
+    "emo": "proud",
+    "beat": "body",
+    "visual": {
+     "type": "title",
+     "text": "YERBA SECA",
+     "sub": "ESPERA SU TURNO"
+    }
+   },
+   {
+    "text": "Por eso su mate duraba toda la tarde.",
     "emo": "warm",
     "beat": "body",
     "visual": {
@@ -172,94 +134,144 @@
      "place": "cocina",
      "people": [
       {
-       "role": "you",
-       "does": "pour_lukewarm",
-       "mood": "smile"
+       "role": "grandma",
+       "does": "hold_both",
+       "mood": "happy"
+      },
+      {
+       "role": "kid",
+       "does": "drink",
+       "mood": "happy"
       }
+     ],
+     "props": [
+      "reloj_tarde",
+      "ventana_atardecer"
      ]
     },
-    "headline": "DOS · AGUA TIBIA",
-    "headlineAt": "tibia",
-    "headlineType": "check"
+    "headline": "TODA LA TARDE",
+    "headlineAt": "tarde"
    },
    {
-    "text": "Y el paso tres es el secreto: la bombilla entra tapada con el pulgar.",
-    "emo": "proud",
+    "text": "Y ahora, la segunda razón.",
+    "emo": "excited",
     "beat": "rehook",
-    "headline": "TRES · EL PULGAR",
-    "headlineAt": "pulgar",
-    "headlineType": "check",
-    "visuals": [
-     {
-      "type": "object",
-      "item": "mate",
-      "animate": "clavar_bombilla_pulgar",
-      "labels": [
-       "PULGAR"
-      ]
-     },
-     {
-      "type": "scene",
-      "place": "cocina",
-      "people": [
-       {
-        "role": "you",
-        "does": "hold_bombilla",
-        "mood": "proud"
-       }
-      ]
-     }
-    ]
+    "visual": {
+     "type": "reaction",
+     "role": "kid",
+     "emotion": "surprised"
+    },
+    "headline": "¿Y LA OTRA?",
+    "headlineAt": "segunda",
+    "impact": true
    },
    {
-    "text": "Y después no la tocás más, por nada del mundo.",
-    "emo": "funny",
+    "text": "Mientras cebaba despacio, vos no te ibas.",
+    "emo": "love",
+    "beat": "body",
+    "visual": {
+     "type": "scene",
+     "place": "cocina",
+     "people": [
+      {
+       "role": "grandma",
+       "does": "pour",
+       "mood": "love"
+      },
+      {
+       "role": "kid",
+       "does": "sit",
+       "mood": "happy"
+      }
+     ],
+     "props": [
+      "mesa_cocina",
+      "facturas"
+     ]
+    },
+    "headline": "NO TE IBAS",
+    "headlineAt": "ibas"
+   },
+   {
+    "text": "Cada mate lento era un rato más con vos.",
+    "emo": "nostalgic",
+    "beat": "body",
+    "visual": {
+     "type": "scene",
+     "place": "cocina",
+     "people": [
+      {
+       "role": "grandma",
+       "does": "pass",
+       "mood": "love"
+      },
+      {
+       "role": "kid",
+       "does": "receive",
+       "mood": "happy"
+      }
+     ],
+     "pass": [
+      0,
+      1
+     ],
+     "props": [
+      "mesa_cocina"
+     ]
+    },
+    "headline": "UN RATO MÁS",
+    "headlineAt": "rato"
+   },
+   {
+    "text": "No cebaba lento: te estaba reteniendo.",
+    "emo": "love",
     "beat": "payoff",
     "visual": {
      "type": "scene",
      "place": "cocina",
      "people": [
       {
-       "role": "you",
-       "does": "no",
-       "mood": "angry"
+       "role": "grandma",
+       "does": "hug",
+       "mood": "love"
       },
       {
-       "role": "friend",
-       "does": "reach_bombilla",
-       "mood": "surprised"
+       "role": "kid",
+       "does": "hug",
+       "mood": "love"
       }
      ]
     },
-    "headline": "NO SE TOCA",
-    "headlineAt": "toc",
+    "headline": "TE RETENÍA",
+    "headlineAt": "reteniendo",
     "impact": true
    },
    {
-    "text": "¿A vos se te tapa? Mandáselo al que siempre sacude la bombilla.",
+    "text": "¿Tu abuela cebaba así? Mandáselo a quien ceba como ella.",
     "emo": "funny",
     "beat": "cta",
     "visual": {
      "type": "title",
-     "text": "",
-     "sub": ""
+     "text": "ETIQUETÁ",
+     "sub": "A QUIEN CEBA COMO TU ABUELA"
     }
    }
   ],
   "poll": {
-   "question": "¿Se te tapa?",
+   "question": "¿Cómo cebaba tu abuela?",
    "options": [
-    "SIEMPRE",
-    "A VECES",
-    "NUNCA"
+    "LENTO",
+    "RÁPIDO",
+    "NO CEBABA"
    ]
   },
   "rewrite": "top-reel pattern 2026-11-17 + rehooks",
   "thumb": {
    "lines": [
-    "¿SE TE",
-    "TAPA?"
+    "TU ABUELA",
+    "SABÍA ALGO"
    ]
-  }
+  },
+  "you_role": "kid"
  }
 }

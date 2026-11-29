@@ -9,7 +9,8 @@
  "0031p_pov_sos_el_cebador": {
   "first": "2026-11-28",
   "styles": [
-   "flat2d"
+   "flat2d",
+   "build3d"
   ]
  }
 }

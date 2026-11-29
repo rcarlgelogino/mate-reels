@@ -1,277 +1,215 @@
 {
- "name": "0029_tu_abuela_cebaba_lento",
+ "name": "0031p_pov_sos_el_cebador",
  "n": 1,
  "script": {
-  "id": "0029_tu_abuela_cebaba_lento",
-  "topic": "T08",
-  "title": "La abuela cebaba lento",
-  "caption": "Tu abuela no cebaba lento por vieja: lo hacía a propósito 🧉\nEl chorrito fino tenía dos razones, y una no era el mate.\n¿Tu abuela cebaba así? 👇",
+  "id": "0031p_pov_sos_el_cebador",
+  "topic": "situacion",
+  "pov": true,
+  "title": "POV: sos el cebador",
+  "caption": "POV: sos el que ceba en la ronda 🧉\nUno no te lo devuelve, otro dice gracias, otro lo quiere dulce.\n¿Cuál te tocó a vos? 👇",
   "hashtags": [
    "#mate",
    "#yerbamate",
    "#argentina",
-   "#matero",
-   "#costumbresargentinas",
-   "#abuela",
-   "#cebar"
+   "#pov",
+   "#cebador",
+   "#ronda",
+   "#matero"
   ],
   "segments": [
    {
-    "text": "Tu abuela no cebaba lento por vieja: lo hacía a propósito.",
-    "emo": "surprised",
+    "text": "POV: sos el que ceba en la ronda de la plaza.",
+    "emo": "proud",
     "beat": "hook",
     "visual": {
      "type": "scene",
-     "place": "cocina",
+     "place": "plaza",
      "people": [
       {
-       "role": "grandma",
-       "does": "pour",
+       "role": "you",
+       "does": "carry_termo_brazo",
        "mood": "proud"
+      },
+      {
+       "role": "friend",
+       "does": "wave",
+       "mood": "happy"
+      },
+      {
+       "role": "estudiante",
+       "does": "talk",
+       "mood": "happy"
       }
-     ],
-     "props": [
-      "mantel",
-      "pava"
      ]
     },
-    "headline": "A PROPÓSITO",
-    "headlineAt": "prop",
+    "headline": "POV",
+    "headlineSub": "SOS EL CEBADOR",
+    "headlineAt": "ceba",
     "impact": true
    },
    {
-    "text": "Tenía dos razones, y la segunda no era el mate.",
-    "emo": "tense",
+    "text": "Le pasás el primero a tu amigo, como manda la ley.",
+    "emo": "warm",
     "beat": "loop",
     "visual": {
-     "type": "reaction",
-     "role": "grandma",
-     "emotion": "proud"
-    },
-    "headline": "DOS RAZONES",
-    "headlineAt": "razones"
-   },
-   {
-    "text": "Vos echás el agua de golpe, hasta el borde.",
-    "emo": "funny",
-    "beat": "body",
-    "visual": {
-     "type": "mistake",
-     "text": "NO",
-     "at": "golpe",
-     "over": {
-      "type": "scene",
-      "place": "cocina",
-      "people": [
-       {
-        "role": "you",
-        "does": "pour_fast",
-        "mood": "happy"
-       }
-      ],
-      "props": [
-       "mate_rebalsado"
-      ]
-     }
-    },
-    "headline": "DE GOLPE",
-    "headlineAt": "golpe"
-   },
-   {
-    "text": "Pero ella dejaba caer un chorrito finito, al lado de la bombilla.",
-    "emo": "warm",
-    "beat": "rehook",
-    "visual": {
      "type": "scene",
-     "place": "cocina",
+     "place": "plaza",
      "people": [
       {
-       "role": "grandma",
-       "does": "pour",
-       "mood": "proud"
-      }
-     ],
-     "props": [
-      "pava"
-     ]
-    },
-    "headline": "UN CHORRITO",
-    "headlineAt": "chorrito",
-    "headlineType": "check"
-   },
-   {
-    "text": "Así mojaba un solo costado de la yerba.",
-    "emo": "neutral",
-    "beat": "body",
-    "visual": {
-     "type": "object",
-     "item": "mate",
-     "animate": "corte_un_costado_mojado",
-     "labels": [
-      "SECA",
-      "MOJADA"
-     ]
-    },
-    "headline": "UN COSTADO",
-    "headlineAt": "costado"
-   },
-   {
-    "text": "El resto quedaba seco, esperando su turno.",
-    "emo": "proud",
-    "beat": "body",
-    "visual": {
-     "type": "title",
-     "text": "YERBA SECA",
-     "sub": "ESPERA SU TURNO"
-    }
-   },
-   {
-    "text": "Por eso su mate duraba toda la tarde.",
-    "emo": "warm",
-    "beat": "body",
-    "visual": {
-     "type": "scene",
-     "place": "cocina",
-     "people": [
-      {
-       "role": "grandma",
-       "does": "hold_both",
-       "mood": "happy"
-      },
-      {
-       "role": "kid",
-       "does": "drink",
-       "mood": "happy"
-      }
-     ],
-     "props": [
-      "reloj_tarde",
-      "ventana_atardecer"
-     ]
-    },
-    "headline": "TODA LA TARDE",
-    "headlineAt": "tarde"
-   },
-   {
-    "text": "Y ahora, la segunda razón.",
-    "emo": "excited",
-    "beat": "rehook",
-    "visual": {
-     "type": "reaction",
-     "role": "kid",
-     "emotion": "surprised"
-    },
-    "headline": "¿Y LA OTRA?",
-    "headlineAt": "segunda",
-    "impact": true
-   },
-   {
-    "text": "Mientras cebaba despacio, vos no te ibas.",
-    "emo": "love",
-    "beat": "body",
-    "visual": {
-     "type": "scene",
-     "place": "cocina",
-     "people": [
-      {
-       "role": "grandma",
-       "does": "pour",
-       "mood": "love"
-      },
-      {
-       "role": "kid",
-       "does": "sit",
-       "mood": "happy"
-      }
-     ],
-     "props": [
-      "mesa_cocina",
-      "facturas"
-     ]
-    },
-    "headline": "NO TE IBAS",
-    "headlineAt": "ibas"
-   },
-   {
-    "text": "Cada mate lento era un rato más con vos.",
-    "emo": "nostalgic",
-    "beat": "body",
-    "visual": {
-     "type": "scene",
-     "place": "cocina",
-     "people": [
-      {
-       "role": "grandma",
+       "role": "you",
        "does": "pass",
-       "mood": "love"
+       "mood": "happy"
       },
       {
-       "role": "kid",
+       "role": "friend",
        "does": "receive",
        "mood": "happy"
       }
-     ],
-     "pass": [
-      0,
-      1
-     ],
-     "props": [
-      "mesa_cocina"
      ]
     },
-    "headline": "UN RATO MÁS",
-    "headlineAt": "rato"
+    "headline": "EL PRIMERO",
+    "headlineAt": "primero"
    },
    {
-    "text": "No cebaba lento: te estaba reteniendo.",
-    "emo": "love",
-    "beat": "payoff",
+    "text": "Pasan cinco minutos y no te lo devuelve. Está contando una historia.",
+    "emo": "funny",
+    "beat": "body",
     "visual": {
      "type": "scene",
-     "place": "cocina",
+     "place": "plaza",
      "people": [
       {
-       "role": "grandma",
-       "does": "hug",
-       "mood": "love"
+       "role": "friend",
+       "does": "talk",
+       "mood": "happy"
       },
       {
-       "role": "kid",
-       "does": "hug",
-       "mood": "love"
+       "role": "you",
+       "does": "shock",
+       "mood": "angry"
       }
      ]
     },
-    "headline": "TE RETENÍA",
-    "headlineAt": "reteniendo",
+    "headline": "NO ES MICRÓFONO",
+    "headlineAt": "historia"
+   },
+   {
+    "text": "Por fin vuelve. Frío.",
+    "emo": "sad",
+    "beat": "rehook",
+    "visual": {
+     "type": "scene",
+     "place": "plaza",
+     "people": [
+      {
+       "role": "friend",
+       "does": "pass",
+       "mood": "happy"
+      },
+      {
+       "role": "you",
+       "does": "receive",
+       "mood": "sad"
+      }
+     ]
+    },
+    "headline": "FRÍO",
+    "headlineAt": "frío"
+   },
+   {
+    "text": "Le cebás a la nueva del grupo y te dice gracias.",
+    "emo": "surprised",
+    "beat": "body",
+    "visual": {
+     "type": "scene",
+     "place": "plaza",
+     "people": [
+      {
+       "role": "you",
+       "does": "pass",
+       "mood": "happy"
+      },
+      {
+       "role": "estudiante",
+       "does": "receive",
+       "mood": "happy"
+      }
+     ]
+    },
+    "headline": "\"GRACIAS\"",
+    "headlineAt": "gracias"
+   },
+   {
+    "text": "Nadie le avisó. Ya no toma más.",
+    "emo": "funny",
+    "beat": "body",
+    "visual": {
+     "type": "scene",
+     "place": "plaza",
+     "people": [
+      {
+       "role": "estudiante",
+       "does": "sigh",
+       "mood": "sad"
+      },
+      {
+       "role": "friend",
+       "does": "laugh",
+       "mood": "laugh"
+      }
+     ]
+    },
+    "headline": "SE TERMINÓ",
+    "headlineAt": "avisó"
+   },
+   {
+    "text": "Y al final te queda un mate lavado para vos solo.",
+    "emo": "sad",
+    "beat": "payoff",
+    "visual": {
+     "type": "scene",
+     "place": "plaza",
+     "people": [
+      {
+       "role": "you",
+       "does": "drink",
+       "mood": "sad"
+      },
+      {
+       "role": "friend",
+       "does": "laugh",
+       "mood": "laugh"
+      }
+     ]
+    },
+    "headline": "LAVADO",
+    "headlineAt": "lavado",
     "impact": true
    },
    {
-    "text": "¿Tu abuela cebaba así? Mandáselo a quien ceba como ella.",
+    "text": "¿Cuál te tocó a vos? Mandáselo al que no devuelve el mate.",
     "emo": "funny",
     "beat": "cta",
     "visual": {
      "type": "title",
-     "text": "ETIQUETÁ",
-     "sub": "A QUIEN CEBA COMO TU ABUELA"
+     "text": "",
+     "sub": ""
     }
    }
   ],
   "poll": {
-   "question": "¿Cómo cebaba tu abuela?",
+   "question": "¿Cuál sos vos?",
    "options": [
-    "LENTO",
-    "RÁPIDO",
-    "NO CEBABA"
+    "EL CEBADOR",
+    "EL QUE NO DEVUELVE",
+    "EL DEL GRACIAS"
    ]
   },
-  "rewrite": "top-reel pattern 2026-11-17 + rehooks",
   "thumb": {
    "lines": [
-    "TU ABUELA",
-    "SABÍA ALGO"
+    "POV:",
+    "SOS EL CEBADOR"
    ]
-  },
-  "you_role": "kid"
+  }
  }
 }

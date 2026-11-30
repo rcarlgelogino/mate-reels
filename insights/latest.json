@@ -1,12 +1,12 @@
 {
- "read": "2026-11-29T23:16:58.206Z",
+ "read": "2026-11-30T11:16:34.403Z",
  "insights": true,
  "reels": [
   {
-   "id": "17979122313168317",
-   "posted": "2026-11-29T23:15:28+0000",
-   "link": "https://www.instagram.com/reel/DgV_F9Fhzwe/",
-   "title": "¿Qué hacés si te agarra un tornado categoría cinco en plena ronda? 🌪️🧉 Seguime para más ",
+   "id": "18095341283235293",
+   "posted": "2026-11-30T11:14:53+0000",
+   "link": "https://www.instagram.com/reel/DgXRdY3OTND/",
+   "title": "Tu abuela no cebaba lento por vieja: lo hacía a propósito 🧉",
    "likes": 0,
    "comments": 0,
    "reach": 0,
@@ -18,34 +18,49 @@
    "ig_reels_video_view_total_time": 0
   },
   {
+   "id": "17979122313168317",
+   "posted": "2026-11-29T23:15:28+0000",
+   "link": "https://www.instagram.com/reel/DgV_F9Fhzwe/",
+   "title": "¿Qué hacés si te agarra un tornado categoría cinco en plena ronda? 🌪️🧉 Seguime para más ",
+   "likes": 53,
+   "comments": 0,
+   "reach": 1131,
+   "views": 1384,
+   "saved": 3,
+   "shares": 1,
+   "total_interactions": 59,
+   "ig_reels_avg_watch_time": 11033,
+   "ig_reels_video_view_total_time": 12555877
+  },
+  {
    "id": "17959407507289987",
    "posted": "2026-11-29T11:15:40+0000",
    "link": "https://www.instagram.com/reel/DgUsuCDhQ1f/",
    "title": "¿Por qué tu mate casi nunca se toma solo? 🧉",
-   "likes": 56,
+   "likes": 59,
    "comments": 1,
-   "reach": 1301,
-   "views": 1526,
+   "reach": 1317,
+   "views": 1542,
    "saved": 5,
    "shares": 0,
-   "total_interactions": 65,
-   "ig_reels_avg_watch_time": 16492,
-   "ig_reels_video_view_total_time": 21836083
+   "total_interactions": 68,
+   "ig_reels_avg_watch_time": 16538,
+   "ig_reels_video_view_total_time": 22178354
   },
   {
    "id": "18166966258501016",
    "posted": "2026-11-28T23:14:54+0000",
    "link": "https://www.instagram.com/reel/DgTaQwJALQI/",
    "title": "POV: sos el que ceba en la ronda 🧉",
-   "likes": 57,
+   "likes": 59,
    "comments": 0,
-   "reach": 1253,
-   "views": 1663,
+   "reach": 1273,
+   "views": 1672,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 58,
-   "ig_reels_avg_watch_time": 12973,
-   "ig_reels_video_view_total_time": 16541403
+   "total_interactions": 60,
+   "ig_reels_avg_watch_time": 12982,
+   "ig_reels_video_view_total_time": 16734491
   },
   {
    "id": "17909409759601453",
@@ -54,13 +69,13 @@
    "title": "Tu abuela no cebaba lento por vieja: lo hacía a propósito 🧉",
    "likes": 249,
    "comments": 0,
-   "reach": 3601,
-   "views": 4384,
+   "reach": 3607,
+   "views": 4409,
    "saved": 19,
    "shares": 3,
    "total_interactions": 278,
-   "ig_reels_avg_watch_time": 17817,
-   "ig_reels_video_view_total_time": 66638658
+   "ig_reels_avg_watch_time": 17804,
+   "ig_reels_video_view_total_time": 66982070
   },
   {
    "id": "18108406904370236",
@@ -69,13 +84,13 @@
    "title": "Sabias esto?",
    "likes": 51,
    "comments": 1,
-   "reach": 1306,
-   "views": 1785,
+   "reach": 1307,
+   "views": 1786,
    "saved": 1,
    "shares": 26,
    "total_interactions": 81,
-   "ig_reels_avg_watch_time": 6394,
-   "ig_reels_video_view_total_time": 8312545
+   "ig_reels_avg_watch_time": 6390,
+   "ig_reels_video_view_total_time": 8313444
   },
   {
    "id": "17879447037636147",
@@ -84,13 +99,13 @@
    "title": "Si tu mate se tapa, no es la bombilla: es cómo lo armaste 🧉",
    "likes": 63,
    "comments": 0,
-   "reach": 1331,
-   "views": 1608,
+   "reach": 1333,
+   "views": 1610,
    "saved": 0,
    "shares": 4,
    "total_interactions": 68,
-   "ig_reels_avg_watch_time": 15776,
-   "ig_reels_video_view_total_time": 21787053
+   "ig_reels_avg_watch_time": 15766,
+   "ig_reels_video_view_total_time": 21789422
   },
   {
    "id": "18084972089718744",
@@ -142,15 +157,15 @@
    "posted": "2026-11-27T18:01:55+0000",
    "link": "https://www.instagram.com/reel/DgQRpU2MoNg/",
    "title": "Sabias esto?",
-   "likes": 1739,
+   "likes": 1750,
    "comments": 6,
-   "reach": 35236,
-   "views": 54565,
-   "saved": 79,
-   "shares": 230,
-   "total_interactions": 2115,
-   "ig_reels_avg_watch_time": 22240,
-   "ig_reels_video_view_total_time": 789251380
+   "reach": 35388,
+   "views": 54752,
+   "saved": 81,
+   "shares": 233,
+   "total_interactions": 2131,
+   "ig_reels_avg_watch_time": 22237,
+   "ig_reels_video_view_total_time": 791848372
   },
   {
    "id": "17910038781598274",
@@ -175,12 +190,12 @@
    "likes": 114,
    "comments": 3,
    "reach": 1964,
-   "views": 2281,
+   "views": 2288,
    "saved": 7,
    "shares": 9,
    "total_interactions": 136,
-   "ig_reels_avg_watch_time": 20755,
-   "ig_reels_video_view_total_time": 41054173
+   "ig_reels_avg_watch_time": 20748,
+   "ig_reels_video_view_total_time": 41164199
   },
   {
    "id": "18118369238162591",
@@ -190,12 +205,12 @@
    "likes": 61,
    "comments": 1,
    "reach": 1518,
-   "views": 1833,
+   "views": 1834,
    "saved": 6,
    "shares": 5,
    "total_interactions": 73,
-   "ig_reels_avg_watch_time": 15487,
-   "ig_reels_video_view_total_time": 23959078
+   "ig_reels_avg_watch_time": 15479,
+   "ig_reels_video_view_total_time": 23962493
   },
   {
    "id": "18119797565275245",
@@ -234,13 +249,13 @@
    "title": "¿Por qué tu mate casi nunca se toma solo? 🧉",
    "likes": 120,
    "comments": 0,
-   "reach": 1674,
-   "views": 2068,
+   "reach": 1676,
+   "views": 2070,
    "saved": 12,
    "shares": 7,
    "total_interactions": 142,
-   "ig_reels_avg_watch_time": 16778,
-   "ig_reels_video_view_total_time": 28271656
+   "ig_reels_avg_watch_time": 16763,
+   "ig_reels_video_view_total_time": 28279315
   },
   {
    "id": "18103012433400705",
@@ -262,15 +277,15 @@
    "posted": "2026-11-26T00:22:46+0000",
    "link": "https://www.instagram.com/reel/DgLzl1DPSyL/",
    "title": "Sabias esto?",
-   "likes": 6540,
-   "comments": 20,
-   "reach": 61516,
-   "views": 80236,
-   "saved": 283,
-   "shares": 3637,
-   "total_interactions": 10798,
-   "ig_reels_avg_watch_time": 14264,
-   "ig_reels_video_view_total_time": 897373225
+   "likes": 6728,
+   "comments": 21,
+   "reach": 63337,
+   "views": 81682,
+   "saved": 291,
+   "shares": 3808,
+   "total_interactions": 11170,
+   "ig_reels_avg_watch_time": 14239,
+   "ig_reels_video_view_total_time": 912786072
   },
   {
    "id": "18034881284681303",
@@ -339,13 +354,13 @@
    "title": "Tu mate de calabaza fue una planta. Por eso hay que curarlo 🧉",
    "likes": 53,
    "comments": 0,
-   "reach": 1136,
-   "views": 1314,
+   "reach": 1137,
+   "views": 1315,
    "saved": 5,
    "shares": 0,
    "total_interactions": 59,
-   "ig_reels_avg_watch_time": 18689,
-   "ig_reels_video_view_total_time": 21062505
+   "ig_reels_avg_watch_time": 18672,
+   "ig_reels_video_view_total_time": 21062756
   },
   {
    "id": "18120113621096860",
@@ -369,13 +384,13 @@
    "title": "¿Qué hacés si en tu ronda alguien te mueve la bombilla? 🧉",
    "likes": 44,
    "comments": 5,
-   "reach": 1314,
-   "views": 1583,
+   "reach": 1316,
+   "views": 1586,
    "saved": 0,
    "shares": 1,
    "total_interactions": 54,
-   "ig_reels_avg_watch_time": 20498,
-   "ig_reels_video_view_total_time": 26750966
+   "ig_reels_avg_watch_time": 20469,
+   "ig_reels_video_view_total_time": 26753367
   },
   {
    "id": "17947209090360612",
@@ -414,13 +429,13 @@
    "title": "Si tomás mate en Paraguay, te lo dan con hielo. Y les sobra razón 🧉",
    "likes": 92,
    "comments": 4,
-   "reach": 1935,
-   "views": 2361,
+   "reach": 1938,
+   "views": 2363,
    "saved": 6,
    "shares": 4,
    "total_interactions": 108,
-   "ig_reels_avg_watch_time": 19678,
-   "ig_reels_video_view_total_time": 38786701
+   "ig_reels_avg_watch_time": 19660,
+   "ig_reels_video_view_total_time": 38789201
   },
   {
    "id": "18100367660660249",
@@ -430,12 +445,12 @@
    "likes": 67,
    "comments": 29,
    "reach": 1569,
-   "views": 2107,
+   "views": 2113,
    "saved": 0,
    "shares": 0,
    "total_interactions": 96,
-   "ig_reels_avg_watch_time": 19142,
-   "ig_reels_video_view_total_time": 30187064
+   "ig_reels_avg_watch_time": 19158,
+   "ig_reels_video_view_total_time": 30250701
   },
   {
    "id": "18077056313759283",
@@ -505,12 +520,12 @@
    "likes": 89,
    "comments": 0,
    "reach": 2249,
-   "views": 2827,
+   "views": 2829,
    "saved": 3,
    "shares": 1,
    "total_interactions": 93,
-   "ig_reels_avg_watch_time": 21709,
-   "ig_reels_video_view_total_time": 49802517
+   "ig_reels_avg_watch_time": 21699,
+   "ig_reels_video_view_total_time": 49822300
   },
   {
    "id": "18115290086579863",
@@ -550,12 +565,12 @@
    "likes": 61,
    "comments": 2,
    "reach": 1207,
-   "views": 1451,
+   "views": 1453,
    "saved": 1,
    "shares": 1,
    "total_interactions": 67,
-   "ig_reels_avg_watch_time": 19098,
-   "ig_reels_video_view_total_time": 23796110
+   "ig_reels_avg_watch_time": 19067,
+   "ig_reels_video_view_total_time": 23796830
   },
   {
    "id": "18075620057782983",
@@ -564,13 +579,13 @@
    "title": "POV: primera visita y tu suegra te ceba el primer mate 🧉",
    "likes": 38,
    "comments": 0,
-   "reach": 1348,
-   "views": 1821,
+   "reach": 1349,
+   "views": 1823,
    "saved": 2,
    "shares": 0,
    "total_interactions": 41,
-   "ig_reels_avg_watch_time": 15210,
-   "ig_reels_video_view_total_time": 20351976
+   "ig_reels_avg_watch_time": 15215,
+   "ig_reels_video_view_total_time": 20374202
   },
   {
    "id": "18091881065271889",
@@ -579,28 +594,28 @@
    "title": "¿Qué hacés si tu suegra te pasa el mate hirviendo? 🧉",
    "likes": 226,
    "comments": 2,
-   "reach": 5952,
-   "views": 7784,
+   "reach": 5958,
+   "views": 7790,
    "saved": 8,
    "shares": 15,
    "total_interactions": 260,
-   "ig_reels_avg_watch_time": 20864,
-   "ig_reels_video_view_total_time": 122538920
+   "ig_reels_avg_watch_time": 20856,
+   "ig_reels_video_view_total_time": 122616540
   },
   {
    "id": "17954688126338284",
    "posted": "2026-11-19T16:16:01+0000",
    "link": "https://www.instagram.com/reel/Df7fJ_elCBe/",
    "title": "¿Qué hacés si tu suegra te pasa el mate hirviendo? 🧉",
-   "likes": 2441,
+   "likes": 2444,
    "comments": 26,
-   "reach": 48809,
-   "views": 70731,
+   "reach": 48907,
+   "views": 70815,
    "saved": 58,
    "shares": 119,
-   "total_interactions": 2685,
-   "ig_reels_avg_watch_time": 25034,
-   "ig_reels_video_view_total_time": 1251901080
+   "total_interactions": 2688,
+   "ig_reels_avg_watch_time": 25035,
+   "ig_reels_video_view_total_time": 1253367257
   },
   {
    "id": "17945097024385575",
@@ -610,12 +625,12 @@
    "likes": 76,
    "comments": 1,
    "reach": 1569,
-   "views": 1826,
+   "views": 1829,
    "saved": 1,
    "shares": 4,
    "total_interactions": 82,
-   "ig_reels_avg_watch_time": 16409,
-   "ig_reels_video_view_total_time": 25860861
+   "ig_reels_avg_watch_time": 16407,
+   "ig_reels_video_view_total_time": 25874411
   },
   {
    "id": "17968406085224611",
@@ -625,12 +640,12 @@
    "likes": 52,
    "comments": 0,
    "reach": 1305,
-   "views": 1559,
+   "views": 1562,
    "saved": 2,
    "shares": 0,
    "total_interactions": 56,
-   "ig_reels_avg_watch_time": 18493,
-   "ig_reels_video_view_total_time": 24614258
+   "ig_reels_avg_watch_time": 18480,
+   "ig_reels_video_view_total_time": 24615426
   },
   {
    "id": "18118295290828239",
@@ -700,12 +715,12 @@
    "likes": 47,
    "comments": 0,
    "reach": 1126,
-   "views": 1290,
+   "views": 1291,
    "saved": 0,
    "shares": 0,
    "total_interactions": 47,
-   "ig_reels_avg_watch_time": 12794,
-   "ig_reels_video_view_total_time": 14496175
+   "ig_reels_avg_watch_time": 12812,
+   "ig_reels_video_view_total_time": 14529457
   },
   {
    "id": "18351561505251624",
@@ -715,12 +730,12 @@
    "likes": 121,
    "comments": 4,
    "reach": 1852,
-   "views": 2276,
+   "views": 2281,
    "saved": 3,
    "shares": 14,
    "total_interactions": 144,
-   "ig_reels_avg_watch_time": 20282,
-   "ig_reels_video_view_total_time": 37400448
+   "ig_reels_avg_watch_time": 20272,
+   "ig_reels_video_view_total_time": 37403251
   },
   {
    "id": "18115991309169219",
@@ -729,13 +744,13 @@
    "title": "¿De dónde viene la palabra \"bombilla\"? Antes, el filtro eran los dientes 🧉",
    "likes": 74,
    "comments": 0,
-   "reach": 1606,
-   "views": 1903,
+   "reach": 1608,
+   "views": 1907,
    "saved": 5,
    "shares": 9,
    "total_interactions": 88,
-   "ig_reels_avg_watch_time": 19708,
-   "ig_reels_video_view_total_time": 32105564
+   "ig_reels_avg_watch_time": 19697,
+   "ig_reels_video_view_total_time": 32106540
   },
   {
    "id": "18169120354491757",
@@ -745,12 +760,12 @@
    "likes": 48,
    "comments": 0,
    "reach": 1193,
-   "views": 1417,
+   "views": 1418,
    "saved": 1,
    "shares": 1,
    "total_interactions": 50,
-   "ig_reels_avg_watch_time": 14496,
-   "ig_reels_video_view_total_time": 17801469
+   "ig_reels_avg_watch_time": 14488,
+   "ig_reels_video_view_total_time": 17806762
   },
   {
    "id": "18130747579844259",
@@ -774,13 +789,13 @@
    "title": "El primer mate es el peor de la ronda… y el cebador se lo toma a propósito 🧉",
    "likes": 527,
    "comments": 9,
-   "reach": 7772,
-   "views": 9616,
+   "reach": 7776,
+   "views": 9618,
    "saved": 20,
    "shares": 29,
    "total_interactions": 599,
-   "ig_reels_avg_watch_time": 21140,
-   "ig_reels_video_view_total_time": 166246063
+   "ig_reels_avg_watch_time": 21139,
+   "ig_reels_video_view_total_time": 166281746
   },
   {
    "id": "18650638792011863",
@@ -886,21 +901,6 @@
    "total_interactions": 90,
    "ig_reels_avg_watch_time": 17238,
    "ig_reels_video_view_total_time": 20703163
-  },
-  {
-   "id": "18135798544775299",
-   "posted": "2026-11-13T20:45:20+0000",
-   "link": "https://www.instagram.com/reel/DfshN8YjoGg/",
-   "title": "Nadie ceba como la abuela. Y no es nostalgia 🧉❤️",
-   "likes": 69,
-   "comments": 0,
-   "reach": 1275,
-   "views": 1495,
-   "saved": 7,
-   "shares": 0,
-   "total_interactions": 77,
-   "ig_reels_avg_watch_time": 17827,
-   "ig_reels_video_view_total_time": 22641229
   }
  ]
 }

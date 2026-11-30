@@ -1,11 +1,16 @@
 {
- "updated": "2026-11-28T09:12:36.607Z",
- "reels": 54,
+ "updated": "2026-11-30T08:55:43.368Z",
+ "reels": 56,
  "do": [
   {
    "n": 2,
    "area": "hands",
    "rule": "Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism."
+  },
+  {
+   "n": 1,
+   "area": "hands",
+   "rule": "Maintain clear attachment lines or consistent proximity for floating hands to avoid detached artifacts."
   },
   {
    "n": 1,
@@ -71,11 +76,6 @@
    "n": 1,
    "area": "scene",
    "rule": "Ensure background elements remain entirely inside camera viewport bounds."
-  },
-  {
-   "n": 1,
-   "area": "scene",
-   "rule": "Maintain consistent character positioning and grounding across sequential shots."
   }
  ],
  "avoid": [
@@ -83,6 +83,11 @@
    "n": 2,
    "area": "match",
    "rule": "Avoid repeating static character poses across consecutive frames without subtle movement"
+  },
+  {
+   "n": 1,
+   "area": "scale",
+   "rule": "Avoid extreme macro shots of small objects that completely break the established scene scale."
   },
   {
    "n": 1,
@@ -173,14 +178,12 @@
    "n": 1,
    "area": "scene",
    "rule": "Do not mix flat vector templates into pixel8 reels."
-  },
-  {
-   "n": 1,
-   "area": "match",
-   "rule": "Avoid using generic placeholder geometry when specific object flaws are narrated."
   }
  ],
  "recentBad": [
+  "Shot 4: Close-up of the mate cross-section lacks physical context or hands.",
+  "Shot 9: Floating hands appear detached from bodies due to missing arms.",
+  "Shot 4: Macro view of the yerba transitions abruptly out of character scale.",
   "shot 1: Repeats character layout from shot 0 without significant visual action change.",
   "shot 12: End screen template shifts visual layout abruptly.",
   "Shot 5: Character holding his head does not illustrate the dry yerba waiting its turn.",
@@ -188,10 +191,6 @@
   "Shot 8: Figures appear significantly underscaled behind an overly dominant counter.",
   "Shot 12: Identical close-up asset of grandmother with heart eyes repeated from shot 10.",
   "shot 3: Character scale shrinks unnaturally low behind the counter in frame 10.",
-  "shot 3: Sudden framing drop creates visual imbalance.",
-  "shot 2: Character stands in front of plants without showing the action of cutting branches by hand.",
-  "shot 7: Scene lacks heat, smoke, or drying equipment mentioned in the voiceover.",
-  "shot 12: Scene shows static character in front of sacks without illustrating grinding or packaging processes.",
-  "shot 14: Shows a giant mate gourd sitting on a highway road like a vehicle instead of yerba being loaded into a delivery truck."
+  "shot 3: Sudden framing drop creates visual imbalance."
  ]
 }

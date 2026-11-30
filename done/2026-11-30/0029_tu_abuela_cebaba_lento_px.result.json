@@ -1,0 +1,19 @@
+{
+ "id": "0029_tu_abuela_cebaba_lento",
+ "guard": {
+  "text_over_picture": [
+   3
+  ]
+ },
+ "file": "work/0029_tu_abuela_cebaba_lento/final.mp4",
+ "voice": "gemini",
+ "duration": 37,
+ "inTarget": true,
+ "target": [
+  35,
+  45
+ ],
+ "loudness": "-13.1 LUFS, peak -0.9 dBFS",
+ "shots": 15,
+ "minutes": 2.2
+}

@@ -3,13 +3,14 @@
 Every reel is analysed after it is built (scripts/qa.js), for its VISUAL representation only. Pacing, hook, wording and sound are not learned here; they come from the reference reels (docs/WATCHTIME.md).
 The rules below are collected from all analyses, most frequent first. scripts/improve.js uses them to choose the visuals of the next script; recurring drawing problems get fixed in the style (styles/*.js, engine). Nothing here blocks a release.
 
-Reels analysed: 54 · average scores: visual logic 6.5 · graphics 7.2 · overall 6.6 · updated 2026-11-28
+Reels analysed: 56 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-11-30
 
 ## Do more of
 
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | hands | Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism. | 2026-11-20 |
+| 1 | hands | Maintain clear attachment lines or consistent proximity for floating hands to avoid detached artifacts. | 2026-11-30 |
 | 1 | hands | Maintain consistent side-grip illustration on gourd props. | 2026-11-28 |
 | 1 | scale | Maintain consistent counter-to-character proportions across wide kitchen shots. | 2026-11-28 |
 | 1 | match | Illustrate explicit actions (cutting, grinding, smoking) described in process steps rather than relying on static standing characters. | 2026-11-27 |
@@ -52,6 +53,7 @@ Reels analysed: 54 · average scores: visual logic 6.5 · graphics 7.2 · overal
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | match | Avoid repeating static character poses across consecutive frames without subtle movement | 2026-11-23 |
+| 1 | scale | Avoid extreme macro shots of small objects that completely break the established scene scale. | 2026-11-30 |
 | 1 | scene | Avoid repeating identical multi-character framing across consecutive shots. | 2026-11-28 |
 | 1 | objects | Avoid showing multiple mate gourds in sharing scenes where one shared mate is culturally appropriate. | 2026-11-28 |
 | 1 | scale | Avoid vertical displacement or scaling jumps of characters between consecutive shots. | 2026-11-27 |
@@ -89,6 +91,11 @@ Reels analysed: 54 · average scores: visual logic 6.5 · graphics 7.2 · overal
 
 ## Latest reels
 
+### 0029_tu_abuela_cebaba_lento (2026-11-30)
+The pixel-art explainer reel successfully maintains a cohesive 8-bit style with charming characters and props. However, it suffers from missing arm and hand limbs on the floating ball hands, and occasional scale inconsistencies in close-up macro shots.
+- clean: Shot 0: Grandmother holding the gourd correctly with floating hands.; Shot 3: Thermos tilting accurately to pour water over the mate.; Shot 14: Interactive poll UI elements rendered cleanly at the bottom.; Consistent pixel-art color palette and clean outlines on all main characters.; Yellow top captions remain legible and match the spoken text.
+- unclean: Shot 4: Close-up of the mate cross-section lacks physical context or hands.; Shot 9: Floating hands appear detached from bodies due to missing arms.; Shot 4: Macro view of the yerba transitions abruptly out of character scale.
+
 ### 0031p_pov_sos_el_cebador (2026-11-28)
  The 2D reel generally follows the flat character design and layout rules. Some repeated poses and minor caption placements reduce visual dynamics.
 - clean: Mate grips and bombilla positioning follow the hand-to-mouth standard.; Character proportions remain consistent relative to the plaza backdrop.; Flat design vectors are consistent across characters and props.; Top dark banner framing is maintained across most frames.
@@ -104,18 +111,13 @@ The flat 2D visuals are colourful and follow the domestic kitchen setting consis
 - clean: –
 - unclean: –
 
+### 0026_el_mate_nunca_se_toma_solo (2026-11-28)
+
+- clean: –
+- unclean: –
+
 ### 0028_si_tu_mate_se_tapa (2026-11-27)
 The visual representation generally adheres to the flat 2D style with clear character illustrations and diagrams. Minor scaling and positioning inconsistencies occur during character transitions.
 - clean: Diagrams for dust layer and thumb placement are clearly presented.; Kitchen counter scale and character placement are mostly consistent.; Text captions and instructional overlays are legible and properly positioned.; Prop illustrations follow standard flat 2D guidelines.
 - unclean: shot 3: Character scale shrinks unnaturally low behind the counter in frame 10.; shot 3: Sudden framing drop creates visual imbalance.
-
-### 0027_cinco_paradas_antes_de_tu_mate (2026-11-27)
- The pixel-art aesthetics and character designs strictly adhere to the pixel8 template with high graphic consistency. However, several process steps suffer from missing action visuals where complex actions like cutting, smoking, grinding, and truck loading are depicted as static character poses.
-- clean: Consistent pixel8 character proportions, floating hands, and clean text overlays across all frames.; Pixelify Sans typography renders cleanly without visual clipping.; Color palette and pixel art scaling maintain uniform pixel density.
-- unclean: shot 2: Character stands in front of plants without showing the action of cutting branches by hand.; shot 7: Scene lacks heat, smoke, or drying equipment mentioned in the voiceover.; shot 12: Scene shows static character in front of sacks without illustrating grinding or packaging processes.; shot 14: Shows a giant mate gourd sitting on a highway road like a vehicle instead of yerba being loaded into a delivery truck.; shot 8: Visual asset setup for the drying step is an identical copy of the previous scene without dynamic elements like smoke or fireflies.
-
-### 0026_el_mate_nunca_se_toma_solo (2026-11-27)
-The pixel art style is consistent throughout the reel with clear character designs. However, several shots suffer from missing characters, text mismatch, and poor framing.
-- clean: Character poses and mate holding match basic pixel style rules.; Pixel fonts and color palettes fit the pixel8 aesthetic.
-- unclean: Shot 8: Figure cut off at edge of screen.; Shot 9: Yaguarete action is represented by a static small sprite rather than an attack.; Shot 12: Scene is empty of characters during the gift revelation.; Shot 14: Sentence spoken does not match the on-screen text.; Shot 14: On-screen text graphics display text from an earlier shot.
 

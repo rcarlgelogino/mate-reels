@@ -1,0 +1,75 @@
+{
+ "reel": "0029_tu_abuela_cebaba_lento",
+ "style": "pixel8",
+ "technical": [
+  "duration 37s",
+  "loudness -13.1 LUFS, peak -0.9 dBFS",
+  "voice gemini"
+ ],
+ "vision": {
+  "ran": true,
+  "model": "gemini-3.5-flash-lite"
+ },
+ "summary": "The pixel-art explainer reel successfully maintains a cohesive 8-bit style with charming characters and props. However, it suffers from missing arm and hand limbs on the floating ball hands, and occasional scale inconsistencies in close-up macro shots.",
+ "scores": {
+  "visual_logic": 7,
+  "graphics": 8,
+  "overall": 7
+ },
+ "logic": {
+  "clean": [
+   "Shot 0: Grandmother holding the gourd correctly with floating hands.",
+   "Shot 3: Thermos tilting accurately to pour water over the mate.",
+   "Shot 14: Interactive poll UI elements rendered cleanly at the bottom."
+  ],
+  "unclean": [
+   "Shot 4: Close-up of the mate cross-section lacks physical context or hands.",
+   "Shot 9: Floating hands appear detached from bodies due to missing arms."
+  ]
+ },
+ "graphics": {
+  "clean": [
+   "Consistent pixel-art color palette and clean outlines on all main characters.",
+   "Yellow top captions remain legible and match the spoken text.",
+   "Background kitchen interior maintains proper perspective and warm lighting."
+  ],
+  "unclean": [
+   "Shot 4: Macro view of the yerba transitions abruptly out of character scale."
+  ]
+ },
+ "issues": [
+  {
+   "severity": "medium",
+   "fault": "scale",
+   "category": "scale",
+   "problem": "Extreme close-up macro view of the mate gourd breaks the environmental scale.",
+   "fix": "Keep the mate gourd at consistent hand-held proportions instead of filling the frame.",
+   "shot": 4,
+   "time": 14.1,
+   "template": "pix"
+  },
+  {
+   "severity": "low",
+   "fault": "floating",
+   "category": "hands",
+   "problem": "Floating ball hands lack connecting arms to the torso.",
+   "fix": "Ensure simple pixel lines connect the floating hands to the body bounds.",
+   "shot": 9,
+   "time": 26.8,
+   "template": "pix"
+  }
+ ],
+ "learnings": [
+  {
+   "type": "avoid",
+   "area": "scale",
+   "rule": "Avoid extreme macro shots of small objects that completely break the established scene scale."
+  },
+  {
+   "type": "do",
+   "area": "hands",
+   "rule": "Maintain clear attachment lines or consistent proximity for floating hands to avoid detached artifacts."
+  }
+ ],
+ "checked": "2026-11-30T08:55:43.330Z"
+}

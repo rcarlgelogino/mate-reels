@@ -26,5 +26,19 @@
   "agent": "tornado",
   "absurd": "ya no podés seguir tomando mate?",
   "id": "tornado_moore"
+ },
+ {
+  "day": "2026-11-30",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si soplás la bombilla en vez de chupar, la yerba sale volando por todo el patio",
+  "id": "soplar_bombilla"
+ },
+ {
+  "day": "2026-11-30",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para cebar mate lo recomendable es agua de la canilla y no el agua de un tsunami?",
+  "id": "tsunami_sal"
  }
 ]

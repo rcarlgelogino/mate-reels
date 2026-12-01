@@ -3,7 +3,7 @@
 Every reel is analysed after it is built (scripts/qa.js), for its VISUAL representation only. Pacing, hook, wording and sound are not learned here; they come from the reference reels (docs/WATCHTIME.md).
 The rules below are collected from all analyses, most frequent first. scripts/improve.js uses them to choose the visuals of the next script; recurring drawing problems get fixed in the style (styles/*.js, engine). Nothing here blocks a release.
 
-Reels analysed: 56 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-11-30
+Reels analysed: 57 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-01
 
 ## Do more of
 
@@ -91,6 +91,11 @@ Reels analysed: 56 · average scores: visual logic 6.6 · graphics 7.2 · overal
 
 ## Latest reels
 
+### 0033_senales_tu_pareja_es_la_indicada (2026-12-01)
+
+- clean: –
+- unclean: –
+
 ### 0029_tu_abuela_cebaba_lento (2026-11-30)
 The pixel-art explainer reel successfully maintains a cohesive 8-bit style with charming characters and props. However, it suffers from missing arm and hand limbs on the floating ball hands, and occasional scale inconsistencies in close-up macro shots.
 - clean: Shot 0: Grandmother holding the gourd correctly with floating hands.; Shot 3: Thermos tilting accurately to pour water over the mate.; Shot 14: Interactive poll UI elements rendered cleanly at the bottom.; Consistent pixel-art color palette and clean outlines on all main characters.; Yellow top captions remain legible and match the spoken text.
@@ -115,9 +120,4 @@ The flat 2D visuals are colourful and follow the domestic kitchen setting consis
 
 - clean: –
 - unclean: –
-
-### 0028_si_tu_mate_se_tapa (2026-11-27)
-The visual representation generally adheres to the flat 2D style with clear character illustrations and diagrams. Minor scaling and positioning inconsistencies occur during character transitions.
-- clean: Diagrams for dust layer and thumb placement are clearly presented.; Kitchen counter scale and character placement are mostly consistent.; Text captions and instructional overlays are legible and properly positioned.; Prop illustrations follow standard flat 2D guidelines.
-- unclean: shot 3: Character scale shrinks unnaturally low behind the counter in frame 10.; shot 3: Sudden framing drop creates visual imbalance.
 

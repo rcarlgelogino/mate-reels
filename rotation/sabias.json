@@ -40,5 +40,19 @@
   "src": "claude",
   "label": "¿Sabías que para cebar mate lo recomendable es agua de la canilla y no el agua de un tsunami?",
   "id": "tsunami_sal"
+ },
+ {
+  "day": "2026-12-01",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para cebar mate lo recomendable es agua caliente y no hielo de la Antártida?",
+  "id": "hielo_antartida"
+ },
+ {
+  "day": "2026-12-01",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si le das el primer mate a tu suegra, ella se ofende para siempre?",
+  "id": "primer_mate_suegra"
  }
 ]

@@ -1,0 +1,20 @@
+{
+ "reel": "0031p_pov_sos_el_cebador",
+ "style": "pixel8",
+ "technical": [
+  "duration 24.167s",
+  "loudness -12.3 LUFS, peak -0.9 dBFS",
+  "voice gemini"
+ ],
+ "vision": {
+  "ran": false,
+  "model": null
+ },
+ "summary": "",
+ "scores": {},
+ "logic": {},
+ "graphics": {},
+ "issues": [],
+ "learnings": [],
+ "checked": "2026-12-02T06:24:30.403Z"
+}

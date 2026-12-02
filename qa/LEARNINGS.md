@@ -3,7 +3,7 @@
 Every reel is analysed after it is built (scripts/qa.js), for its VISUAL representation only. Pacing, hook, wording and sound are not learned here; they come from the reference reels (docs/WATCHTIME.md).
 The rules below are collected from all analyses, most frequent first. scripts/improve.js uses them to choose the visuals of the next script; recurring drawing problems get fixed in the style (styles/*.js, engine). Nothing here blocks a release.
 
-Reels analysed: 57 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-01
+Reels analysed: 58 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-02
 
 ## Do more of
 
@@ -91,6 +91,11 @@ Reels analysed: 57 · average scores: visual logic 6.6 · graphics 7.2 · overal
 
 ## Latest reels
 
+### 0031p_pov_sos_el_cebador (2026-12-02)
+
+- clean: –
+- unclean: –
+
 ### 0033_senales_tu_pareja_es_la_indicada (2026-12-01)
 
 - clean: –
@@ -112,11 +117,6 @@ The flat 2D visuals are colourful and follow the domestic kitchen setting consis
 - unclean: Shot 5: Character holding his head does not illustrate the dry yerba waiting its turn.; Shot 9: Both grandmother and grandchild hold separate mates during a mate-sharing scene.; Shot 8: Figures appear significantly underscaled behind an overly dominant counter.; Shot 12: Identical close-up asset of grandmother with heart eyes repeated from shot 10.
 
 ### 0028_si_tu_mate_se_tapa (2026-11-28)
-
-- clean: –
-- unclean: –
-
-### 0026_el_mate_nunca_se_toma_solo (2026-11-28)
 
 - clean: –
 - unclean: –

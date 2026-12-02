@@ -1,0 +1,14 @@
+{
+ "id": "0031p_pov_sos_el_cebador",
+ "file": "work/0031p_pov_sos_el_cebador/final.mp4",
+ "voice": "gemini",
+ "duration": 24.167,
+ "inTarget": false,
+ "target": [
+  35,
+  45
+ ],
+ "loudness": "-12.3 LUFS, peak -0.9 dBFS",
+ "shots": 11,
+ "minutes": 1.7
+}

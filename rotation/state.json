@@ -1,11 +1,4 @@
 {
- "0031p_pov_sos_el_cebador": {
-  "first": "2026-11-28",
-  "styles": [
-   "flat2d",
-   "build3d"
-  ]
- },
  "0033_senales_tu_pareja_es_la_indicada": {
   "first": "2026-11-30",
   "styles": [
@@ -15,6 +8,12 @@
  },
  "0034_los_seis_de_toda_ronda": {
   "first": "2026-12-01",
+  "styles": [
+   "build3d"
+  ]
+ },
+ "0035_tu_abuela_vs_vos": {
+  "first": "2026-12-02",
   "styles": [
    "build3d"
   ]

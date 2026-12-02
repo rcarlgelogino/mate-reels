@@ -54,5 +54,19 @@
   "src": "claude",
   "label": "¿Sabías que si le das el primer mate a tu suegra, ella se ofende para siempre?",
   "id": "primer_mate_suegra"
+ },
+ {
+  "day": "2026-12-02",
+  "kind": "recomendable",
+  "src": "gemini",
+  "label": "¿Sabías que para calentar el agua del mate lo recomendable es una hornalla, y no la bomba Zar de cincuenta megatones?",
+  "id": "bomba_zar"
+ },
+ {
+  "day": "2026-12-02",
+  "kind": "si",
+  "src": "gemini",
+  "label": "¿Sabías que si estás tomando mate en el patio y te impacta el tsunami de Japón de dos mil once, ya no podés seguir tomando mate?",
+  "id": "tsunami_japon_2011"
  }
 ]

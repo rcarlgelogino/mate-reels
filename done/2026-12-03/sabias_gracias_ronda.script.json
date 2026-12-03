@@ -1,0 +1,1678 @@
+{
+ "id": "2026-12-03_gracias_ronda",
+ "title": "Decir gracias en la ronda",
+ "thumb": {
+  "lines": [
+   "NUNCA DIGAS",
+   "GRACIAS"
+  ]
+ },
+ "caption": "¿Sabías que si en la ronda de mate decís gracias, ya no te ceban nunca más? 🧉👵\nSeguime para más datos de mate.",
+ "hashtags": [
+  "#mate",
+  "#ronda",
+  "#argentina",
+  "#humor",
+  "#sabiasque"
+ ],
+ "story": {
+  "logline": "Chain reaction from one word: saying \"gracias\" in the ronda means you want no more; abuela Pocha skips you for your cousin for fifty years; when you finally ask she says \"¿no habías dicho gracias?\"; rewind: the gracias goes only with the last one.",
+  "timeline": [
+   "One sunny afternoon in the patio; then the same patio fifty years later; then a rewind to the start."
+  ],
+  "links": [
+   "1 he says gracias -> 2 Pocha takes it as final",
+   "2 -> 3 the rule explained",
+   "3 -> 4 she serves Lucas and skips him",
+   "4 -> 5 fifty years pass",
+   "5 -> 6 still waiting, now old",
+   "6 -> 7 he asks, she answers",
+   "7 -> 8 rewind, the right way",
+   "8 -> 9 call to action"
+  ],
+  "objects": [
+   "gourd: Tomás -> Pocha (1-3) -> Lucas (4-7) -> Tomás again after the rewind (8-9)",
+   "termo: always in Pocha's hands",
+   "hair: Tomás and Lucas young in 1-4 and 8-9, white in 5-7; Pocha never changes"
+  ],
+  "facts": [
+   "By rioplatense mate custom, saying \"gracias\" when you hand back the gourd means you do not want any more."
+  ],
+  "places": {
+   "patio": "family patio with the round table"
+  }
+ },
+ "cast": {
+  "vos": "Tomás, about 25 (75 after the time jump: white hair, white moustache, glasses), short dark hair, light blue shirt",
+  "pocha": "abuela Pocha, the cebadora: grey bun, glasses, purple blouse, green scarf",
+  "lucas": "cousin Lucas: curly brown hair (grey later), green shirt, jeans"
+ },
+ "segments": [
+  {
+   "text": "¿Sabías que si en la ronda de mate decís gracias,",
+   "emo": "tense",
+   "shots": [
+    {
+     "f": 1.3,
+     "direction": "Family patio, sunny afternoon: Tomás (short dark hair, light blue shirt) at the round table finishes his mate with a slurp and hands the gourd back to abuela Pocha (grey bun, glasses, purple blouse, green scarf), who stands beside him with the termo. Cousin Lucas (curly hair, green shirt) waits on the other side. Labels ABUELA POCHA · CEBADORA, then a big GRACIAS pops over Tomás' head.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.15,
+        "type": "suck"
+       },
+       {
+        "u": 0.6,
+        "type": "lib:pop_2"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "R": [
+           45,
+           -300
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "happy",
+          "look": "pocha"
+         },
+         {
+          "u": 0.15,
+          "act": "drink",
+          "face": "suck"
+         },
+         {
+          "u": 0.4,
+          "act": null,
+          "face": "happy",
+          "R": "pocha.R",
+          "dur": 0.25
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "vos"
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#7a4a22",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "pocha"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.1,
+        "text": "ABUELA POCHA · CEBADORA",
+        "at": "pocha.head",
+        "dy": -190
+       },
+       {
+        "u0": 0.6,
+        "text": "\"GRACIAS\"",
+        "at": "vos.head",
+        "dy": -190,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.8,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 4.2,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "ya no te ceban nunca más?",
+   "emo": "surprised",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Close on abuela Pocha, now holding the termo and the gourd: her smile freezes, her eyes go wide, then narrow; she slowly turns her head away from Tomás. Label NUNCA MÁS slams in. Record scratch.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.25,
+        "type": "lib:record_scratch_1",
+        "gain": 0.8
+       },
+       {
+        "u": 0.5,
+        "type": "lib:vine_boom_1",
+        "gain": 0.8
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": null,
+          "R": [
+           45,
+           -260
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "happy",
+          "look": "pocha"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "vos"
+         },
+         {
+          "u": 0.25,
+          "face": "shock"
+         },
+         {
+          "u": 0.55,
+          "face": "angry",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#7a4a22",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "pocha"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.5,
+        "text": "NUNCA MÁS",
+        "at": "pocha.head",
+        "dy": -190,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "pocha.head",
+        "a": 67.6,
+        "r": 2.8,
+        "h": -0.1,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 2.4,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Porque en la ronda, gracias quiere decir que no querés más.",
+   "emo": "neutral",
+   "shots": [
+    {
+     "f": 1.3,
+     "direction": "Wide on the table: Pocha nods to herself, she understood: he does not want more. Tomás smiles, clueless. A label explains the rule over the gourd in Pocha's hand: GRACIAS = NO QUIERO MÁS. A ding.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.25,
+        "type": "lib:ding_2"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": null,
+          "R": [
+           45,
+           -260
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "happy",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "proud",
+          "look": "cam"
+         },
+         {
+          "u": 0.2,
+          "nod": 1,
+          "dur": 0.4
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#7a4a22",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "sly",
+          "look": "vos"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.25,
+        "text": "GRACIAS = NO QUIERO MÁS",
+        "at": "pocha.mate",
+        "dy": -170,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.6,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 3.9999999999999996,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "La abuela le ceba a tu primo Lucas, y a vos te saltea.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Pocha pours from the termo and hands the steaming gourd straight to cousin Lucas, who takes it with a grin. Label PRIMO LUCAS ✔. Tomás stretches out his hand, too late.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "stream",
+        "u0": 0.12,
+        "u1": 0.35,
+        "at": "pocha.spout",
+        "to": "pocha.mate",
+        "color": "#cfeeff",
+        "w": 6
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.12,
+        "type": "pour"
+       },
+       {
+        "u": 0.55,
+        "type": "lib:correct_1",
+        "gain": 0.6
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": null,
+          "R": [
+           45,
+           -300
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "happy",
+          "look": "pocha"
+         },
+         {
+          "u": 0.5,
+          "R": "pocha.R",
+          "dur": 0.2,
+          "face": "confused"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "lucas",
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "lucas"
+         },
+         {
+          "u": 0.1,
+          "pour": 0.6,
+          "dur": 0.1
+         },
+         {
+          "u": 0.35,
+          "pour": 0,
+          "dur": 0.1
+         },
+         {
+          "u": 0.45,
+          "R": "lucas.R",
+          "dur": 0.25
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#7a4a22",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "pocha"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.55,
+        "text": "PRIMO LUCAS ✔",
+        "at": "lucas.head",
+        "dy": -190
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.4,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 3.8000000000000003,
+        "dur": 1
+       }
+      ]
+     }
+    },
+    {
+     "f": 0.9,
+     "direction": "Close on Tomás with his empty hand out in the air, his smile fading into a sad face. Label VOS ✖ over him. Lucas drinks loudly in the background.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.15,
+        "type": "lib:disappointed_1",
+        "gain": 0.6
+       },
+       {
+        "u": 0.5,
+        "type": "suck"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": null,
+          "R": [
+           60,
+           -330
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "sad",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "lucas"
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#7a4a22",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "sip",
+          "look": "vos",
+          "hold": "mate",
+          "act": "drink"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.15,
+        "text": "VOS ✖",
+        "at": "vos.head",
+        "dy": -190,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "vos.head",
+        "a": -15,
+        "r": 2.6,
+        "h": -0.1,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 2.2,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Pasan cincuenta años.",
+   "emo": "sad",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Same patio, same table: time-lapse. Tomás' hair turns white, a white moustache and glasses appear; Lucas too is grey now and still drinking. Only abuela Pocha is exactly the same, still pouring. A yellow counter runs 0 → 50 AÑOS.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.05,
+        "type": "lib:tape_rewind_1",
+        "gain": 0.6
+       },
+       {
+        "u": 0.85,
+        "type": "lib:ding_2"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#eeeeee",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a",
+         "mustache": true,
+         "glasses": true
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": null,
+          "R": [
+           60,
+           -330
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "sad",
+          "look": "pocha"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "lucas",
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "lucas"
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#e2e2e2",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a",
+         "mustache": true
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "sip",
+          "look": "pocha",
+          "hold": "mate",
+          "act": "drink"
+         }
+        ]
+       }
+      ],
+      "counter": {
+       "u0": 0.08,
+       "u1": 0.85,
+       "from": 0,
+       "to": 50,
+       "unit": " AÑOS",
+       "label": "ESPERANDO",
+       "lin": true
+      },
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 5,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 4.4,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Vos ya tenés bigote blanco, y seguís con la mano estirada.",
+   "emo": "sad",
+   "shots": [
+    {
+     "f": 1.2,
+     "direction": "Close on old Tomás: white hair, white moustache, glasses, his trembling hand still held out towards the termo. A tear runs down. Label ESPERANDO EL 2° MATE.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "drops",
+        "u0": 0.3,
+        "u1": 1,
+        "at": "vos.head",
+        "n": 2,
+        "fall": 80
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.25,
+        "type": "lib:pop_1"
+       },
+       {
+        "u": 0.6,
+        "type": "lib:slow_motion_1",
+        "gain": 0.5
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#eeeeee",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a",
+         "mustache": true,
+         "glasses": true
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": null,
+          "R": [
+           60,
+           -330
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "cry",
+          "look": "pocha"
+         },
+         {
+          "u": 0.5,
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "lucas",
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "lucas"
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#e2e2e2",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a",
+         "mustache": true
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "pocha",
+          "hold": "mate"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.25,
+        "text": "ESPERANDO EL 2° MATE",
+        "at": "vos.head",
+        "dy": -200,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "vos.head",
+        "a": -15,
+        "r": 2.5,
+        "h": -0.1,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 2.1,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Y cuando por fin pedís uno, la abuela te dice: ¿no habías dicho gracias?",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Old Tomás raises a finger and asks, hopeful. Pocha turns to him slowly, looks over her glasses with a sly smile and holds the termo tight against her chest. Label ¿NO HABÍAS DICHO GRACIAS? slams in.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.5,
+        "type": "lib:vine_boom_1",
+        "gain": 0.8
+       },
+       {
+        "u": 0.7,
+        "type": "lib:bruh_1",
+        "gain": 0.6
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#eeeeee",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a",
+         "mustache": true,
+         "glasses": true
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": null,
+          "R": [
+           60,
+           -330
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "worried",
+          "look": "pocha"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "neutral",
+          "look": "lucas"
+         },
+         {
+          "u": 0.35,
+          "look": "vos",
+          "faceTo": "vos",
+          "dur": 0.2
+         },
+         {
+          "u": 0.5,
+          "face": "sly"
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#e2e2e2",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a",
+         "mustache": true
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "laugh",
+          "look": "vos",
+          "hold": "mate"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.5,
+        "text": "¿NO HABÍAS DICHO GRACIAS?",
+        "at": "pocha.head",
+        "dy": -190,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "pocha.head",
+        "a": 67.6,
+        "r": 3,
+        "h": -0.1,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 2.6,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Así que el gracias, solo con el último.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1.3,
+     "direction": "Rewind: tape lines and ◀◀ on screen, the white hair turns dark again, fifty years run back. Young Tomás hands back the gourd without a word, Pocha pours and gives him the next one at once. Both smile. Label GRACIAS: SOLO CON EL ÚLTIMO.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.02,
+        "type": "lib:tape_rewind_1"
+       },
+       {
+        "u": 0.55,
+        "type": "lib:ding_2"
+       }
+      ],
+      "rewind": {
+       "u0": 0,
+       "u1": 0.45
+      },
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "R": [
+           45,
+           -300
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "happy",
+          "look": "pocha"
+         },
+         {
+          "u": 0.5,
+          "R": "pocha.R",
+          "dur": 0.15
+         },
+         {
+          "u": 0.75,
+          "R": [
+           45,
+           -300
+          ],
+          "dur": 0.15,
+          "face": "laugh",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "vos"
+         },
+         {
+          "u": 0.6,
+          "nod": 1,
+          "dur": 0.3
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#7a4a22",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "cam"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.55,
+        "text": "GRACIAS: SOLO CON EL ÚLTIMO",
+        "xy": [
+         520,
+         760
+        ],
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.6,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 3.9999999999999996,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Seguime para más datos de mate.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "Wide on the patio: the three of them in the ronda, Tomás with a fresh mate, Pocha with the termo, Lucas waving. Slow pull back, then hold.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.05,
+        "type": "lib:pop_1"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "R": [
+           45,
+           -300
+          ],
+          "L": [
+           -45,
+           -235
+          ],
+          "face": "happy",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "pocha",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "scarf": "#2f7a4a",
+         "shirt": "#7a4fa0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "lucas",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#7a4a22",
+         "hairStyle": "curly",
+         "shirt": "#4caf6a",
+         "pants": "#3b5b9a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 540,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "laugh",
+          "look": "cam"
+         }
+        ]
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -6,
+        "r": 4.4,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 5.4,
+        "h": 2.2,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

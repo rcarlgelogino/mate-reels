@@ -68,5 +68,19 @@
   "src": "gemini",
   "label": "¿Sabías que si estás tomando mate en el patio y te impacta el tsunami de Japón de dos mil once, ya no podés seguir tomando mate?",
   "id": "tsunami_japon_2011"
+ },
+ {
+  "day": "2026-12-03",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para cebar mate lo recomendable es un termo, y no el géiser Old Faithful de Yellowstone?",
+  "id": "geiser_old_faithful"
+ },
+ {
+  "day": "2026-12-03",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si en la ronda de mate decís gracias, ya no te ceban nunca más?",
+  "id": "gracias_ronda"
  }
 ]

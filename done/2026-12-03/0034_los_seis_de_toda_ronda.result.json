@@ -1,0 +1,36 @@
+{
+ "id": "0034_los_seis_de_toda_ronda",
+ "guard": {
+  "2d_zoomout": [
+   0,
+   1,
+   14
+  ],
+  "text_over_picture": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ "file": "work/0034_los_seis_de_toda_ronda/final.mp4",
+ "voice": "gemini",
+ "duration": 39.467,
+ "inTarget": true,
+ "target": [
+  35,
+  45
+ ],
+ "loudness": "-12.1 LUFS, peak -0.8 dBFS",
+ "shots": 16,
+ "minutes": 1.7
+}

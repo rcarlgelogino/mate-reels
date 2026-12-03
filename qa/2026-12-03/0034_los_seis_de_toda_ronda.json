@@ -1,0 +1,71 @@
+{
+ "reel": "0034_los_seis_de_toda_ronda",
+ "style": "flat2d",
+ "technical": [
+  "duration 39.467s",
+  "loudness -12.1 LUFS, peak -0.8 dBFS",
+  "voice gemini"
+ ],
+ "vision": {
+  "ran": true,
+  "model": "gemini-3.5-flash-lite"
+ },
+ "summary": "The flat 2D explainer reel maintains a consistent vector art style and successfully illustrates the characters and scenarios mentioned in the script. Minor layout adjustments for captions and text contrast would improve visual readability.",
+ "scores": {
+  "visual_logic": 9,
+  "graphics": 8,
+  "overall": 8
+ },
+ "logic": {
+  "clean": [
+   "Shot 3: The cebador character correctly holds the mate and thermos showing the role.",
+   "Shot 8: The engineer character accurately depicts moving the bombilla as mentioned in the text."
+  ],
+  "unclean": [
+   "Shot 15: Some character overlapping occurs within the grouped line-up."
+  ]
+ },
+ "graphics": {
+  "clean": [
+   "Consistent flat 2D vector style throughout all 16 shots.",
+   "Background city skyline and color palette remain cohesive."
+  ],
+  "unclean": [
+   "Shot 0: Caption text boxes occasionally blend into the light background clouds."
+  ]
+ },
+ "issues": [
+  {
+   "severity": "low",
+   "fault": "text_over_face",
+   "category": "labels",
+   "problem": "Caption placement slightly overlaps the top visual elements.",
+   "fix": "Ensure captions sit strictly inside the dark top banner area.",
+   "shot": 0,
+   "time": 0,
+   "template": "flat"
+  },
+  {
+   "severity": "low",
+   "fault": "edge_cut",
+   "category": "guard",
+   "problem": "zoom too close (zoomed out by the guard) in 3 shot(s)",
+   "fix": "fix it at the source in the style (layout, camera plan, visual choice)",
+   "shot": 0,
+   "source": "guard"
+  }
+ ],
+ "learnings": [
+  {
+   "type": "do",
+   "area": "labels",
+   "rule": "Keep all dynamic text inside the designated dark container at the top of the 9:16 frame."
+  },
+  {
+   "type": "avoid",
+   "area": "people",
+   "rule": "Avoid placing too many characters too close together in group shots to prevent visual clutter."
+  }
+ ],
+ "checked": "2026-12-03T08:59:25.224Z"
+}

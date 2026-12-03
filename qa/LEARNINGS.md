@@ -3,13 +3,14 @@
 Every reel is analysed after it is built (scripts/qa.js), for its VISUAL representation only. Pacing, hook, wording and sound are not learned here; they come from the reference reels (docs/WATCHTIME.md).
 The rules below are collected from all analyses, most frequent first. scripts/improve.js uses them to choose the visuals of the next script; recurring drawing problems get fixed in the style (styles/*.js, engine). Nothing here blocks a release.
 
-Reels analysed: 58 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-02
+Reels analysed: 59 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-03
 
 ## Do more of
 
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | hands | Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism. | 2026-11-20 |
+| 1 | labels | Keep all dynamic text inside the designated dark container at the top of the 9:16 frame. | 2026-12-03 |
 | 1 | hands | Maintain clear attachment lines or consistent proximity for floating hands to avoid detached artifacts. | 2026-11-30 |
 | 1 | hands | Maintain consistent side-grip illustration on gourd props. | 2026-11-28 |
 | 1 | scale | Maintain consistent counter-to-character proportions across wide kitchen shots. | 2026-11-28 |
@@ -53,6 +54,7 @@ Reels analysed: 58 · average scores: visual logic 6.6 · graphics 7.2 · overal
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | match | Avoid repeating static character poses across consecutive frames without subtle movement | 2026-11-23 |
+| 1 | people | Avoid placing too many characters too close together in group shots to prevent visual clutter. | 2026-12-03 |
 | 1 | scale | Avoid extreme macro shots of small objects that completely break the established scene scale. | 2026-11-30 |
 | 1 | scene | Avoid repeating identical multi-character framing across consecutive shots. | 2026-11-28 |
 | 1 | objects | Avoid showing multiple mate gourds in sharing scenes where one shared mate is culturally appropriate. | 2026-11-28 |
@@ -91,6 +93,11 @@ Reels analysed: 58 · average scores: visual logic 6.6 · graphics 7.2 · overal
 
 ## Latest reels
 
+### 0034_los_seis_de_toda_ronda (2026-12-03)
+The flat 2D explainer reel maintains a consistent vector art style and successfully illustrates the characters and scenarios mentioned in the script. Minor layout adjustments for captions and text contrast would improve visual readability.
+- clean: Shot 3: The cebador character correctly holds the mate and thermos showing the role.; Shot 8: The engineer character accurately depicts moving the bombilla as mentioned in the text.; Consistent flat 2D vector style throughout all 16 shots.; Background city skyline and color palette remain cohesive.
+- unclean: Shot 15: Some character overlapping occurs within the grouped line-up.; Shot 0: Caption text boxes occasionally blend into the light background clouds.
+
 ### 0031p_pov_sos_el_cebador (2026-12-02)
 
 - clean: –
@@ -115,9 +122,4 @@ The pixel-art explainer reel successfully maintains a cohesive 8-bit style with 
 The flat 2D visuals are colourful and follow the domestic kitchen setting consistently. However, several shots suffer from awkward scaling, repeated assets, and minor logic mismatches in mate handling.
 - clean: Pouring action and cross-section diagrams illustrate yerba moisture concept clearly.; Grandmother and grandchild character designs remain consistent across scenes.; Vector styling, outlines, and palette match flat2d specifications.; Captions and diagram labels remain legible in the upper third.
 - unclean: Shot 5: Character holding his head does not illustrate the dry yerba waiting its turn.; Shot 9: Both grandmother and grandchild hold separate mates during a mate-sharing scene.; Shot 8: Figures appear significantly underscaled behind an overly dominant counter.; Shot 12: Identical close-up asset of grandmother with heart eyes repeated from shot 10.
-
-### 0028_si_tu_mate_se_tapa (2026-11-28)
-
-- clean: –
-- unclean: –
 

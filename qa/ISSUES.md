@@ -2,13 +2,13 @@
 
 Found by the analysis after every build. Nothing is blocked; fix the most frequent ones in the style (styles/*.js, engine) or the script rules.
 
-Reels analysed: 28 · issues: 136 · updated 2026-12-02
+Reels analysed: 29 · issues: 138 · updated 2026-12-03
 
 | times | severity | category | problem (latest example) | suggested fix | last seen |
 |---|---|---|---|---|---|
 | 12 | medium | objects | "camion" is named but pixel8 has no drawing for it (0027_cinco_paradas_antes_de_tu_mate) | add a camion drawing to pixel8 and its column in styles/lexicon.js | 2026-11-27 |
 | 6 | low | guard | camera too close (backed off by the guard) in 2 shot(s) (0026_el_mate_nunca_se_toma_solo, shot 0) | fix it at the source in the style (layout, camera plan, visual choice) | 2026-11-28 |
-| 4 | low | guard | zoom too close (zoomed out by the guard) in 1 shot(s) (0033_senales_tu_pareja_es_la_indicada, shot 10) | fix it at the source in the style (layout, camera plan, visual choice) | 2026-12-01 |
+| 5 | low | guard | zoom too close (zoomed out by the guard) in 3 shot(s) (0034_los_seis_de_toda_ronda, shot 0) | fix it at the source in the style (layout, camera plan, visual choice) | 2026-12-03 |
 | 1 | high | labels | Headline graphic covers character eyes and glasses in cell 14. (0007_team_calabaza_o_acero, shot 6) | Shift the headline card upward or adjust camera framing. | 2026-11-15 |
 | 1 | high | hands | Mate gourd floats on the character's chest with bombilla while both arms hang down at her sides. (0011_con_palo_o_sin_palo, shot 6) | Attach character holding hand to mate gourd using the f2grip pose, curling fingers around the side. | 2026-11-16 |
 | 1 | high | match | Character drinks with a bombilla when narration says before the bombilla existed. (0012_de_donde_viene_bombilla, shot 0) | Remove the straw and depict the character sipping directly from the rim of the gourd. | 2026-11-17 |

@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-02T06:24:30.440Z",
- "reels": 58,
+ "updated": "2026-12-03T08:59:25.264Z",
+ "reels": 59,
  "do": [
   {
    "n": 2,
    "area": "hands",
    "rule": "Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism."
+  },
+  {
+   "n": 1,
+   "area": "labels",
+   "rule": "Keep all dynamic text inside the designated dark container at the top of the 9:16 frame."
   },
   {
    "n": 1,
@@ -71,11 +76,6 @@
    "n": 1,
    "area": "labels",
    "rule": "Keep informational charts and text pills well-aligned above or below key visual elements to maintain clarity."
-  },
-  {
-   "n": 1,
-   "area": "scene",
-   "rule": "Ensure background elements remain entirely inside camera viewport bounds."
   }
  ],
  "avoid": [
@@ -83,6 +83,11 @@
    "n": 2,
    "area": "match",
    "rule": "Avoid repeating static character poses across consecutive frames without subtle movement"
+  },
+  {
+   "n": 1,
+   "area": "people",
+   "rule": "Avoid placing too many characters too close together in group shots to prevent visual clutter."
   },
   {
    "n": 1,
@@ -173,14 +178,11 @@
    "n": 1,
    "area": "layering",
    "rule": "Never place graphic warning marks, text, or crosses over character faces."
-  },
-  {
-   "n": 1,
-   "area": "scene",
-   "rule": "Do not mix flat vector templates into pixel8 reels."
   }
  ],
  "recentBad": [
+  "Shot 15: Some character overlapping occurs within the grouped line-up.",
+  "Shot 0: Caption text boxes occasionally blend into the light background clouds.",
   "Shot 4: Close-up of the mate cross-section lacks physical context or hands.",
   "Shot 9: Floating hands appear detached from bodies due to missing arms.",
   "Shot 4: Macro view of the yerba transitions abruptly out of character scale.",

@@ -9,11 +9,18 @@
  "0034_los_seis_de_toda_ronda": {
   "first": "2026-12-01",
   "styles": [
-   "build3d"
+   "build3d",
+   "flat2d"
   ]
  },
  "0035_tu_abuela_vs_vos": {
   "first": "2026-12-02",
+  "styles": [
+   "build3d"
+  ]
+ },
+ "0036_confieso_tomo_mate_tibio": {
+  "first": "2026-12-03",
   "styles": [
    "build3d"
   ]

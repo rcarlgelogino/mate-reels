@@ -1,12 +1,12 @@
 {
- "read": "2026-12-03T11:17:12.445Z",
+ "read": "2026-12-03T16:18:07.789Z",
  "insights": true,
  "reels": [
   {
-   "id": "17994500159858673",
-   "posted": "2026-12-03T11:15:10+0000",
-   "link": "https://www.instagram.com/reel/Dge_3pCNHHA/",
-   "title": "En tu ronda de mate hay seis personas. Siempre las mismas. 🧉",
+   "id": "18125704009943284",
+   "posted": "2026-12-03T16:16:17+0000",
+   "link": "https://www.instagram.com/reel/DgfiVOcMTqo/",
+   "title": "¿Sabías que para cebar mate lo recomendable es un termo y no el géiser Old Faithful de Yel",
    "likes": 0,
    "comments": 0,
    "reach": 0,
@@ -18,34 +18,49 @@
    "ig_reels_video_view_total_time": 0
   },
   {
+   "id": "17994500159858673",
+   "posted": "2026-12-03T11:15:10+0000",
+   "link": "https://www.instagram.com/reel/Dge_3pCNHHA/",
+   "title": "En tu ronda de mate hay seis personas. Siempre las mismas. 🧉",
+   "likes": 49,
+   "comments": 0,
+   "reach": 1200,
+   "views": 1446,
+   "saved": 1,
+   "shares": 7,
+   "total_interactions": 59,
+   "ig_reels_avg_watch_time": 19757,
+   "ig_reels_video_view_total_time": 24024768
+  },
+  {
    "id": "18137293942664297",
    "posted": "2026-12-02T23:16:09+0000",
    "link": "https://www.instagram.com/reel/DgdtlwZx8ZP/",
    "title": "¿Sabías que si te agarra una ola de cuarenta metros se complica la mateada? 🌊 Seguime par",
-   "likes": 47,
+   "likes": 50,
    "comments": 0,
-   "reach": 1203,
-   "views": 1558,
+   "reach": 1227,
+   "views": 1581,
    "saved": 4,
-   "shares": 2,
-   "total_interactions": 56,
-   "ig_reels_avg_watch_time": 14705,
-   "ig_reels_video_view_total_time": 18543963
+   "shares": 3,
+   "total_interactions": 60,
+   "ig_reels_avg_watch_time": 14665,
+   "ig_reels_video_view_total_time": 18757497
   },
   {
    "id": "18204484063380844",
    "posted": "2026-12-02T16:16:30+0000",
    "link": "https://www.instagram.com/reel/Dgc9iTYgykT/",
    "title": "¿Sabías que para calentar el agua no conviene una bomba de cincuenta megatones? 💣 Seguime",
-   "likes": 63,
+   "likes": 64,
    "comments": 0,
    "reach": 1194,
-   "views": 1450,
+   "views": 1456,
    "saved": 3,
    "shares": 12,
-   "total_interactions": 80,
-   "ig_reels_avg_watch_time": 17467,
-   "ig_reels_video_view_total_time": 21152660
+   "total_interactions": 81,
+   "ig_reels_avg_watch_time": 17432,
+   "ig_reels_video_view_total_time": 21214987
   },
   {
    "id": "18151674322572970",
@@ -54,13 +69,13 @@
    "title": "POV: sos el que ceba en la ronda 🧉",
    "likes": 52,
    "comments": 0,
-   "reach": 1374,
-   "views": 1788,
+   "reach": 1377,
+   "views": 1792,
    "saved": 2,
    "shares": 9,
    "total_interactions": 63,
-   "ig_reels_avg_watch_time": 14332,
-   "ig_reels_video_view_total_time": 19836282
+   "ig_reels_avg_watch_time": 14321,
+   "ig_reels_video_view_total_time": 19863502
   },
   {
    "id": "18114149471182740",
@@ -70,12 +85,12 @@
    "likes": 56,
    "comments": 0,
    "reach": 1460,
-   "views": 1911,
+   "views": 1912,
    "saved": 4,
    "shares": 3,
    "total_interactions": 63,
-   "ig_reels_avg_watch_time": 14006,
-   "ig_reels_video_view_total_time": 20800101
+   "ig_reels_avg_watch_time": 14001,
+   "ig_reels_video_view_total_time": 20806593
   },
   {
    "id": "18236740972326071",
@@ -84,13 +99,13 @@
    "title": "¿Sabías que para cebar mate lo recomendable es agua caliente y no hielo de la Antártida? \ud83e",
    "likes": 50,
    "comments": 0,
-   "reach": 1279,
-   "views": 1630,
+   "reach": 1280,
+   "views": 1631,
    "saved": 1,
    "shares": 7,
    "total_interactions": 60,
-   "ig_reels_avg_watch_time": 13062,
-   "ig_reels_video_view_total_time": 16837362
+   "ig_reels_avg_watch_time": 13053,
+   "ig_reels_video_view_total_time": 16838475
   },
   {
    "id": "18645820258058986",
@@ -100,12 +115,12 @@
    "likes": 77,
    "comments": 0,
    "reach": 1575,
-   "views": 1867,
+   "views": 1868,
    "saved": 3,
    "shares": 16,
    "total_interactions": 101,
-   "ig_reels_avg_watch_time": 17368,
-   "ig_reels_video_view_total_time": 28536195
+   "ig_reels_avg_watch_time": 17381,
+   "ig_reels_video_view_total_time": 28574441
   },
   {
    "id": "18013222358781257",
@@ -114,13 +129,13 @@
    "title": "¿Sabías que para cebar mate lo recomendable es agua de la canilla y no el agua de un tsuna",
    "likes": 112,
    "comments": 1,
-   "reach": 1747,
-   "views": 2134,
+   "reach": 1752,
+   "views": 2139,
    "saved": 7,
-   "shares": 18,
-   "total_interactions": 142,
-   "ig_reels_avg_watch_time": 11697,
-   "ig_reels_video_view_total_time": 20845527
+   "shares": 19,
+   "total_interactions": 143,
+   "ig_reels_avg_watch_time": 11708,
+   "ig_reels_video_view_total_time": 20922747
   },
   {
    "id": "18325528846303127",
@@ -129,13 +144,13 @@
    "title": "¿Sabías que si soplás la bombilla en vez de chupar, pasa esto? 🧉💨🏟️",
    "likes": 63,
    "comments": 0,
-   "reach": 1569,
-   "views": 2027,
+   "reach": 1571,
+   "views": 2028,
    "saved": 2,
    "shares": 1,
    "total_interactions": 66,
-   "ig_reels_avg_watch_time": 14776,
-   "ig_reels_video_view_total_time": 23893083
+   "ig_reels_avg_watch_time": 14767,
+   "ig_reels_video_view_total_time": 23894103
   },
   {
    "id": "18095341283235293",
@@ -144,13 +159,13 @@
    "title": "Tu abuela no cebaba lento por vieja: lo hacía a propósito 🧉",
    "likes": 85,
    "comments": 0,
-   "reach": 1732,
-   "views": 2086,
+   "reach": 1733,
+   "views": 2087,
    "saved": 3,
    "shares": 14,
    "total_interactions": 102,
-   "ig_reels_avg_watch_time": 17764,
-   "ig_reels_video_view_total_time": 31122549
+   "ig_reels_avg_watch_time": 17766,
+   "ig_reels_video_view_total_time": 31144604
   },
   {
    "id": "17979122313168317",
@@ -202,15 +217,15 @@
    "posted": "2026-11-28T16:15:41+0000",
    "link": "https://www.instagram.com/reel/DgSqQPuIbm9/",
    "title": "Tu abuela no cebaba lento por vieja: lo hacía a propósito 🧉",
-   "likes": 253,
+   "likes": 254,
    "comments": 0,
    "reach": 3678,
-   "views": 4471,
+   "views": 4474,
    "saved": 20,
    "shares": 3,
-   "total_interactions": 283,
-   "ig_reels_avg_watch_time": 17817,
-   "ig_reels_video_view_total_time": 67992247
+   "total_interactions": 284,
+   "ig_reels_avg_watch_time": 17813,
+   "ig_reels_video_view_total_time": 68028808
   },
   {
    "id": "18108406904370236",
@@ -264,13 +279,13 @@
    "title": "¿Con qué calentás el agua del mate? 🌋 Cebá tranquilo y cuidá la temperatura. Seguime para",
    "likes": 90,
    "comments": 0,
-   "reach": 1527,
-   "views": 1946,
+   "reach": 1528,
+   "views": 1947,
    "saved": 1,
    "shares": 22,
    "total_interactions": 115,
-   "ig_reels_avg_watch_time": 17328,
-   "ig_reels_video_view_total_time": 26859810
+   "ig_reels_avg_watch_time": 17320,
+   "ig_reels_video_view_total_time": 26864756
   },
   {
    "id": "18133526678510711",
@@ -292,15 +307,15 @@
    "posted": "2026-11-27T18:01:55+0000",
    "link": "https://www.instagram.com/reel/DgQRpU2MoNg/",
    "title": "Sabias esto?",
-   "likes": 1806,
+   "likes": 1807,
    "comments": 6,
    "reach": 36245,
-   "views": 55918,
+   "views": 55954,
    "saved": 88,
    "shares": 258,
-   "total_interactions": 2221,
-   "ig_reels_avg_watch_time": 22206,
-   "ig_reels_video_view_total_time": 808001316
+   "total_interactions": 2222,
+   "ig_reels_avg_watch_time": 22201,
+   "ig_reels_video_view_total_time": 808383487
   },
   {
    "id": "17910038781598274",
@@ -325,12 +340,12 @@
    "likes": 116,
    "comments": 3,
    "reach": 1995,
-   "views": 2331,
+   "views": 2335,
    "saved": 8,
    "shares": 9,
    "total_interactions": 139,
-   "ig_reels_avg_watch_time": 20654,
-   "ig_reels_video_view_total_time": 41763839
+   "ig_reels_avg_watch_time": 20648,
+   "ig_reels_video_view_total_time": 41813671
   },
   {
    "id": "18118369238162591",
@@ -412,15 +427,15 @@
    "posted": "2026-11-26T00:22:46+0000",
    "link": "https://www.instagram.com/reel/DgLzl1DPSyL/",
    "title": "Sabias esto?",
-   "likes": 7687,
+   "likes": 7699,
    "comments": 25,
-   "reach": 69591,
-   "views": 90465,
+   "reach": 69666,
+   "views": 90612,
    "saved": 346,
-   "shares": 4539,
-   "total_interactions": 12968,
-   "ig_reels_avg_watch_time": 14210,
-   "ig_reels_video_view_total_time": 1008300563
+   "shares": 4546,
+   "total_interactions": 12988,
+   "ig_reels_avg_watch_time": 14205,
+   "ig_reels_video_view_total_time": 1009644016
   },
   {
    "id": "18034881284681303",
@@ -580,12 +595,12 @@
    "likes": 67,
    "comments": 29,
    "reach": 1571,
-   "views": 2115,
+   "views": 2116,
    "saved": 0,
    "shares": 0,
    "total_interactions": 96,
-   "ig_reels_avg_watch_time": 19168,
-   "ig_reels_video_view_total_time": 30286408
+   "ig_reels_avg_watch_time": 19159,
+   "ig_reels_video_view_total_time": 30291561
   },
   {
    "id": "18077056313759283",
@@ -729,13 +744,13 @@
    "title": "¿Qué hacés si tu suegra te pasa el mate hirviendo? 🧉",
    "likes": 228,
    "comments": 2,
-   "reach": 5982,
-   "views": 7822,
+   "reach": 5983,
+   "views": 7823,
    "saved": 8,
    "shares": 15,
    "total_interactions": 262,
-   "ig_reels_avg_watch_time": 20838,
-   "ig_reels_video_view_total_time": 123009052
+   "ig_reels_avg_watch_time": 20841,
+   "ig_reels_video_view_total_time": 123045353
   },
   {
    "id": "17954688126338284",
@@ -745,12 +760,12 @@
    "likes": 2455,
    "comments": 26,
    "reach": 49092,
-   "views": 71071,
+   "views": 71077,
    "saved": 58,
    "shares": 119,
    "total_interactions": 2699,
    "ig_reels_avg_watch_time": 25029,
-   "ig_reels_video_view_total_time": 1257620285
+   "ig_reels_video_view_total_time": 1257757788
   },
   {
    "id": "17945097024385575",
@@ -886,21 +901,6 @@
    "total_interactions": 88,
    "ig_reels_avg_watch_time": 19705,
    "ig_reels_video_view_total_time": 32119578
-  },
-  {
-   "id": "18169120354491757",
-   "posted": "2026-11-16T23:14:55+0000",
-   "link": "https://www.instagram.com/reel/Df0gtHCD4-t/",
-   "title": "¿Yerba con palo o sin palo? Tu elección dice algo de vos 🧉",
-   "likes": 48,
-   "comments": 0,
-   "reach": 1193,
-   "views": 1418,
-   "saved": 1,
-   "shares": 1,
-   "total_interactions": 50,
-   "ig_reels_avg_watch_time": 14488,
-   "ig_reels_video_view_total_time": 17806762
   }
  ]
 }

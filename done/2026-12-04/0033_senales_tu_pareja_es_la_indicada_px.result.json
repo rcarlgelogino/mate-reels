@@ -1,0 +1,14 @@
+{
+ "id": "0033_senales_tu_pareja_es_la_indicada",
+ "file": "work/0033_senales_tu_pareja_es_la_indicada/final.mp4",
+ "voice": "gemini",
+ "duration": 44.067,
+ "inTarget": true,
+ "target": [
+  35,
+  45
+ ],
+ "loudness": "-12.2 LUFS, peak -0.9 dBFS",
+ "shots": 21,
+ "minutes": 2.5
+}

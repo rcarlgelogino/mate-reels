@@ -2,7 +2,7 @@
 
 Found by the analysis after every build. Nothing is blocked; fix the most frequent ones in the style (styles/*.js, engine) or the script rules.
 
-Reels analysed: 29 · issues: 138 · updated 2026-12-03
+Reels analysed: 29 · issues: 143 · updated 2026-12-04
 
 | times | severity | category | problem (latest example) | suggested fix | last seen |
 |---|---|---|---|---|---|
@@ -26,6 +26,7 @@ Reels analysed: 29 · issues: 138 · updated 2026-12-03
 | 1 | high | match | Narrative continues describing the shaking technique while the image remains static upright. (0025_llenas_el_mate_hasta_arriba, shot 10) | Include motion lines/pixel dust particles showing the shaking action in progress. | 2026-11-26 |
 | 1 | high | match | Voiceover details covering and shaking the mate, but character remains static holding it upright. (0025_llenas_el_mate_hasta_arriba, shot 8) | Animate character placing palm over top, turning gourd upside down, and shaking it. | 2026-11-27 |
 | 1 | high | match | Voiceover says 'lo inclinás' (tilt it), but the mate stays standing straight up on the table. (0025_llenas_el_mate_hasta_arriba, shot 12) | Animate the mate tilting at 45 degrees to show yerba sloping to one side. | 2026-11-27 |
+| 1 | high | match | The line specifically highlights wiping the bombilla on the t-shirt, but the girl holds no bombilla and makes an unrelated waving gesture. (0033_senales_tu_pareja_es_la_indicada, shot 9) | Draw a pixel bombilla held in hand rubbing against the shirt front. | 2026-12-04 |
 | 1 | medium | labels | Board template contains only text without visual props or characters. (0004_mate_argentino_o_uruguayo, shot 1) | Add relevant background illustrations or icons to board templates instead of text-only slides. | 2026-11-14 |
 | 1 | medium | labels | Board text is tiny and placed near bottom margin. (0006_de_donde_viene_mate, shot 8) | Center and enlarge lower graphic text for better legibility. | 2026-11-14 |
 | 1 | medium | scale | Grandma character appears undersized in a vast interior. (0007_team_calabaza_o_acero, shot 3) | Scale character up to occupy roughly one-half to two-thirds of frame height. | 2026-11-15 |
@@ -65,4 +66,3 @@ Reels analysed: 29 · issues: 138 · updated 2026-12-03
 | 1 | medium | scene | Background props clipped at frame border (0023_el_termo_hasta_la_playa, shot 3) | Adjust camera bounds or prop position to avoid visual hard cuts. | 2026-11-24 |
 | 1 | medium | match | Visual repeat of yerba blowing instead of showing new scene (0023_el_termo_hasta_la_playa, shot 12) | Add distinct visual asset representing the spoken line. | 2026-11-24 |
 | 1 | medium | objects | Dialogue mentions carrying cooler and thermos, but characters are empty-handed. (0023_el_termo_hasta_la_playa, shot 4) | Add 3D props of cooler and thermos to character hands. | 2026-11-25 |
-| 1 | medium | match | Dialogue describes wind blowing yerba on face, but no particle effect or reaction is drawn. (0023_el_termo_hasta_la_playa, shot 11) | Add wind particle effects and yerba flying toward character face. | 2026-11-25 |

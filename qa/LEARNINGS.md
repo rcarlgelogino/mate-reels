@@ -3,13 +3,14 @@
 Every reel is analysed after it is built (scripts/qa.js), for its VISUAL representation only. Pacing, hook, wording and sound are not learned here; they come from the reference reels (docs/WATCHTIME.md).
 The rules below are collected from all analyses, most frequent first. scripts/improve.js uses them to choose the visuals of the next script; recurring drawing problems get fixed in the style (styles/*.js, engine). Nothing here blocks a release.
 
-Reels analysed: 59 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-03
+Reels analysed: 60 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-04
 
 ## Do more of
 
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | hands | Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism. | 2026-11-20 |
+| 1 | match | Whenever a specific physical gesture is stated in the script (wiping a straw, pouring water, handing an object), draw the specific prop in the hand performing that exact action. | 2026-12-04 |
 | 1 | labels | Keep all dynamic text inside the designated dark container at the top of the 9:16 frame. | 2026-12-03 |
 | 1 | hands | Maintain clear attachment lines or consistent proximity for floating hands to avoid detached artifacts. | 2026-11-30 |
 | 1 | hands | Maintain consistent side-grip illustration on gourd props. | 2026-11-28 |
@@ -54,6 +55,7 @@ Reels analysed: 59 · average scores: visual logic 6.6 · graphics 7.2 · overal
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | match | Avoid repeating static character poses across consecutive frames without subtle movement | 2026-11-23 |
+| 1 | people | Avoid placing dual characters near the outer horizontal margins of the 9:16 frame where camera cuts cause severe edge clipping. | 2026-12-04 |
 | 1 | people | Avoid placing too many characters too close together in group shots to prevent visual clutter. | 2026-12-03 |
 | 1 | scale | Avoid extreme macro shots of small objects that completely break the established scene scale. | 2026-11-30 |
 | 1 | scene | Avoid repeating identical multi-character framing across consecutive shots. | 2026-11-28 |
@@ -93,6 +95,11 @@ Reels analysed: 59 · average scores: visual logic 6.6 · graphics 7.2 · overal
 
 ## Latest reels
 
+### 0033_senales_tu_pareja_es_la_indicada (2026-12-04)
+The pixel-art characters and color palette are consistent and charming throughout the reel. However, several key narrative actions (cebar, wiping the straw on a shirt, returning a cold mate) lack the required props and animations, leaving characters merely standing or idling.
+- clean: Shot 0 establishes the couple and mate gourd clearly with pixel-art styling.; Shot 3 and 15 show the girl properly holding the mate gourd up to drink.; Shot 5 and 6 feature the girl holding the thermos flask upright.; Faithful retro 8-bit aesthetic with crisp outlines, unified palette, and clear pixel font captions.; Facial expressions (hearts, squinting, questioning) effectively convey emotion within pixel constraints.
+- unclean: Shot 2: The line mentions 'tu novia te deja cebar', but neither mate nor thermos is shown, and frame 7 splits the characters across opposite borders.; Shot 9: The spoken line warns against cleaning the straw with the shirt ('si limpia la bombilla con la remera'), but the girl simply raises an empty hand with no straw or cleaning motion.; Shot 14: 'Y si te devuelve el mate frío' has no mate present; the gourd disappeared completely from the previous shot.; Shot 20: Both characters disappear entirely, leaving only an empty room behind the poll interface.; Shot 2: Both figures are harshly clipped by left and right frame borders in frame 7.; Shot 6: Figure on the left edge is clipped awkwardly in frame 19.
+
 ### 0034_los_seis_de_toda_ronda (2026-12-03)
 The flat 2D explainer reel maintains a consistent vector art style and successfully illustrates the characters and scenarios mentioned in the script. Minor layout adjustments for captions and text contrast would improve visual readability.
 - clean: Shot 3: The cebador character correctly holds the mate and thermos showing the role.; Shot 8: The engineer character accurately depicts moving the bombilla as mentioned in the text.; Consistent flat 2D vector style throughout all 16 shots.; Background city skyline and color palette remain cohesive.
@@ -117,9 +124,4 @@ The pixel-art explainer reel successfully maintains a cohesive 8-bit style with 
  The 2D reel generally follows the flat character design and layout rules. Some repeated poses and minor caption placements reduce visual dynamics.
 - clean: Mate grips and bombilla positioning follow the hand-to-mouth standard.; Character proportions remain consistent relative to the plaza backdrop.; Flat design vectors are consistent across characters and props.; Top dark banner framing is maintained across most frames.
 - unclean: shot 1: Repeats character layout from shot 0 without significant visual action change.; shot 12: End screen template shifts visual layout abruptly.
-
-### 0029_tu_abuela_cebaba_lento (2026-11-28)
-The flat 2D visuals are colourful and follow the domestic kitchen setting consistently. However, several shots suffer from awkward scaling, repeated assets, and minor logic mismatches in mate handling.
-- clean: Pouring action and cross-section diagrams illustrate yerba moisture concept clearly.; Grandmother and grandchild character designs remain consistent across scenes.; Vector styling, outlines, and palette match flat2d specifications.; Captions and diagram labels remain legible in the upper third.
-- unclean: Shot 5: Character holding his head does not illustrate the dry yerba waiting its turn.; Shot 9: Both grandmother and grandchild hold separate mates during a mate-sharing scene.; Shot 8: Figures appear significantly underscaled behind an overly dominant counter.; Shot 12: Identical close-up asset of grandmother with heart eyes repeated from shot 10.
 

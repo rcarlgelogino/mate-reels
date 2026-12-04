@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-03T08:59:25.264Z",
- "reels": 59,
+ "updated": "2026-12-04T08:57:51.455Z",
+ "reels": 60,
  "do": [
   {
    "n": 2,
    "area": "hands",
    "rule": "Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism."
+  },
+  {
+   "n": 1,
+   "area": "match",
+   "rule": "Whenever a specific physical gesture is stated in the script (wiping a straw, pouring water, handing an object), draw the specific prop in the hand performing that exact action."
   },
   {
    "n": 1,
@@ -71,11 +76,6 @@
    "n": 1,
    "area": "match",
    "rule": "Ensure literal visual actions directly depict key nouns and verbs spoken in the voiceover."
-  },
-  {
-   "n": 1,
-   "area": "labels",
-   "rule": "Keep informational charts and text pills well-aligned above or below key visual elements to maintain clarity."
   }
  ],
  "avoid": [
@@ -83,6 +83,11 @@
    "n": 2,
    "area": "match",
    "rule": "Avoid repeating static character poses across consecutive frames without subtle movement"
+  },
+  {
+   "n": 1,
+   "area": "people",
+   "rule": "Avoid placing dual characters near the outer horizontal margins of the 9:16 frame where camera cuts cause severe edge clipping."
   },
   {
    "n": 1,
@@ -173,24 +178,19 @@
    "n": 1,
    "area": "layering",
    "rule": "Avoid overlapping held hero objects directly on body centerlines without offset."
-  },
-  {
-   "n": 1,
-   "area": "layering",
-   "rule": "Never place graphic warning marks, text, or crosses over character faces."
   }
  ],
  "recentBad": [
+  "Shot 2: The line mentions 'tu novia te deja cebar', but neither mate nor thermos is shown, and frame 7 splits the characters across opposite borders.",
+  "Shot 9: The spoken line warns against cleaning the straw with the shirt ('si limpia la bombilla con la remera'), but the girl simply raises an empty hand with no straw or cleaning motion.",
+  "Shot 14: 'Y si te devuelve el mate frío' has no mate present; the gourd disappeared completely from the previous shot.",
+  "Shot 20: Both characters disappear entirely, leaving only an empty room behind the poll interface.",
   "Shot 15: Some character overlapping occurs within the grouped line-up.",
   "Shot 0: Caption text boxes occasionally blend into the light background clouds.",
   "Shot 4: Close-up of the mate cross-section lacks physical context or hands.",
   "Shot 9: Floating hands appear detached from bodies due to missing arms.",
   "Shot 4: Macro view of the yerba transitions abruptly out of character scale.",
   "shot 1: Repeats character layout from shot 0 without significant visual action change.",
-  "shot 12: End screen template shifts visual layout abruptly.",
-  "Shot 5: Character holding his head does not illustrate the dry yerba waiting its turn.",
-  "Shot 9: Both grandmother and grandchild hold separate mates during a mate-sharing scene.",
-  "Shot 8: Figures appear significantly underscaled behind an overly dominant counter.",
-  "Shot 12: Identical close-up asset of grandmother with heart eyes repeated from shot 10."
+  "shot 12: End screen template shifts visual layout abruptly."
  ]
 }

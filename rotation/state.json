@@ -1,11 +1,4 @@
 {
- "0033_senales_tu_pareja_es_la_indicada": {
-  "first": "2026-11-30",
-  "styles": [
-   "build3d",
-   "flat2d"
-  ]
- },
  "0034_los_seis_de_toda_ronda": {
   "first": "2026-12-01",
   "styles": [
@@ -21,6 +14,12 @@
  },
  "0036_confieso_tomo_mate_tibio": {
   "first": "2026-12-03",
+  "styles": [
+   "build3d"
+  ]
+ },
+ "0037_mi_termo_en_montevideo": {
+  "first": "2026-12-04",
   "styles": [
    "build3d"
   ]

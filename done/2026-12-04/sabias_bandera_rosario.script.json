@@ -1,0 +1,1470 @@
+{
+ "id": "2026-12-04_bandera_rosario",
+ "title": "Mate patrio en Rosario",
+ "thumb": {
+  "lines": [
+   "ROSARIO + 20 DE JUNIO",
+   "MATE CELESTE Y BLANCO"
+  ]
+ },
+ "caption": "¿Sabías que si sos de Rosario, cebás con agua del Paraná y es veinte de junio, Día de la Bandera, el mate te sale celeste y blanco? 🧉🇦🇷\nSeguime para más datos de mate.",
+ "hashtags": [
+  "#mate",
+  "#rosario",
+  "#diadelabandera",
+  "#humor",
+  "#sabiasque"
+ ],
+ "story": {
+  "logline": "An over-specific \"did you know\": Rosario ✔, Paraná water ✔, 20 June Día de la Bandera ✔, so the mate comes out sky-blue and white, the bombilla rises like a flagpole, everyone sings Aurora, and while they salute Tío Coco drinks her mate.",
+  "timeline": [
+   "One sunny 20 June morning in the patio, one continuous moment."
+  ],
+  "links": [
+   "1-3 three conditions, each with a tick",
+   "3 -> 4 the mate turns sky-blue and white",
+   "4 -> 5 the bombilla rises like a flagpole",
+   "5 -> 6 everyone salutes and sings",
+   "6 -> 7 while they salute, Coco takes the gourd",
+   "7 -> 8 result and call to action"
+  ],
+  "objects": [
+   "termo + mate: Flor until 6 (bombilla gone from 5)",
+   "mate: taken by Tío Coco in 7, he keeps it in 8"
+  ],
+  "facts": [
+   "Rosario lies on the Paraná river, whose water is brown with sediment.",
+   "20 June is Día de la Bandera in Argentina; the national flag monument is in Rosario.",
+   "\"Aurora\" (\"Alta en el cielo\") is sung when the flag is raised."
+  ],
+  "places": {
+   "patio": "family patio with a round table, sunny morning"
+  }
+ },
+ "cast": {
+  "flor": "Flor, rosarina, about 25: brown ponytail, sky-blue shirt, white trousers",
+  "tio": "Tío Coco: moustache, blue cap, cream shirt",
+  "vecina": "doña Elsa, the neighbour: grey bun, glasses, red blouse"
+ },
+ "segments": [
+  {
+   "text": "¿Sabías que si sos de Rosario,",
+   "emo": "neutral",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "Family patio on a sunny winter morning: Flor (brown ponytail, sky-blue shirt) sits at the round table with her termo and gourd and smiles at the camera. Tío Coco (moustache, blue cap) and the neighbour doña Elsa (grey bun, glasses, red blouse) stand around the table. Label ROSARIO ✔ over Flor.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.3,
+        "type": "lib:correct_1",
+        "gain": 0.6
+       }
+      ],
+      "people": [
+       {
+        "id": "flor",
+        "look": {
+         "skin": "#f3d0b0",
+         "hair": "#6b3e1e",
+         "hairStyle": "ponytail",
+         "shirt": "#74acdf",
+         "pants": "#f2f2f2"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "happy",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "tio",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2e",
+         "hairStyle": "short",
+         "mustache": true,
+         "hat": "cap",
+         "hatColor": "#1d3f8f",
+         "shirt": "#f2ece0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "flor",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "vecina",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "shirt": "#c0392b",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "flor",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "cam"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "ROSARIO ✔",
+        "at": "flor.head",
+        "dy": -190,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.8,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 4.2,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "cebás con agua del Paraná",
+   "emo": "tense",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Close on the gourd: Flor tips the termo and a thick brown stream of river water pours into the mate. Label AGUA DEL PARANÁ ✔ at the spout. Tío Coco leans in, curious.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "stream",
+        "u0": 0.15,
+        "u1": 0.9,
+        "at": "flor.spout",
+        "to": "flor.mate",
+        "color": "#b08a5a",
+        "w": 8
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.15,
+        "type": "pour"
+       },
+       {
+        "u": 0.3,
+        "type": "lib:correct_1",
+        "gain": 0.6
+       }
+      ],
+      "people": [
+       {
+        "id": "flor",
+        "look": {
+         "skin": "#f3d0b0",
+         "hair": "#6b3e1e",
+         "hairStyle": "ponytail",
+         "shirt": "#74acdf",
+         "pants": "#f2f2f2"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "proud",
+          "look": "center"
+         },
+         {
+          "u": 0.1,
+          "pour": 0.6,
+          "dur": 0.12
+         },
+         {
+          "u": 0.9,
+          "pour": 0,
+          "dur": 0.1
+         }
+        ]
+       },
+       {
+        "id": "tio",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2e",
+         "hairStyle": "short",
+         "mustache": true,
+         "hat": "cap",
+         "hatColor": "#1d3f8f",
+         "shirt": "#f2ece0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "flor",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "confused",
+          "look": "flor"
+         }
+        ]
+       },
+       {
+        "id": "vecina",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "shirt": "#c0392b",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "flor",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "flor"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "AGUA DEL PARANÁ ✔",
+        "at": "flor.spout",
+        "dy": -80,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "flor.mate",
+        "a": 10,
+        "r": 1.9,
+        "h": 0.3,
+        "ax": 0,
+        "ay": 0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 1.6,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "y es veinte de junio, Día de la Bandera,",
+   "emo": "tense",
+   "shots": [
+    {
+     "f": 1.2,
+     "direction": "Wide on the patio from above, the three of them around the table. Two labels pop in one after the other over the scene: 20 DE JUNIO ✔ and DÍA DE LA BANDERA ✔. Doña Elsa claps her hands together, Tío Coco straightens up. Camera slowly rises.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.15,
+        "type": "lib:correct_1",
+        "gain": 0.6
+       },
+       {
+        "u": 0.5,
+        "type": "lib:correct_1",
+        "gain": 0.6
+       }
+      ],
+      "people": [
+       {
+        "id": "flor",
+        "look": {
+         "skin": "#f3d0b0",
+         "hair": "#6b3e1e",
+         "hairStyle": "ponytail",
+         "shirt": "#74acdf",
+         "pants": "#f2f2f2"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "happy",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "tio",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2e",
+         "hairStyle": "short",
+         "mustache": true,
+         "hat": "cap",
+         "hatColor": "#1d3f8f",
+         "shirt": "#f2ece0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "flor",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "proud",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "vecina",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "shirt": "#c0392b",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "flor",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "cam"
+         },
+         {
+          "u": 0.5,
+          "L": "vecina.R",
+          "R": "vecina.L",
+          "dur": 0.15
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.15,
+        "text": "20 DE JUNIO ✔",
+        "xy": [
+         520,
+         620
+        ],
+        "big": true
+       },
+       {
+        "u0": 0.5,
+        "text": "DÍA DE LA BANDERA ✔",
+        "xy": [
+         520,
+         760
+        ],
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 5,
+        "h": 2.4,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 6,
+        "h": 3.6,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "el mate te sale celeste y blanco?",
+   "emo": "surprised",
+   "shots": [
+    {
+     "f": 1.2,
+     "direction": "Extreme close on the gourd: the brown water bubbles, then a fountain of sky-blue and white flakes with a few golden sparks (the Sol de Mayo) rises out of the mate, a sparkle on top. Flor stares at it, starstruck. Label CELESTE Y BLANCO.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "bubbles",
+        "u0": 0,
+        "u1": 0.4,
+        "at": "flor.mate",
+        "n": 5,
+        "r": 8,
+        "rise": 120,
+        "speed": 1
+       },
+       {
+        "kind": "burst",
+        "u0": 0.25,
+        "u1": 1,
+        "at": "flor.mate",
+        "n": 70,
+        "speed": 0.9,
+        "secs": 1.5,
+        "colors": [
+         "#74acdf",
+         "#ffffff",
+         "#74acdf",
+         "#ffffff",
+         "#f6b40e"
+        ],
+        "dir": [
+         0,
+         1.4,
+         0.2
+        ]
+       },
+       {
+        "kind": "sparkle",
+        "u0": 0.4,
+        "u1": 0.95,
+        "at": "flor.mate"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.05,
+        "type": "lib:bubble_1"
+       },
+       {
+        "u": 0.3,
+        "type": "lib:magical_healing_1",
+        "gain": 0.7
+       }
+      ],
+      "people": [
+       {
+        "id": "flor",
+        "look": {
+         "skin": "#f3d0b0",
+         "hair": "#6b3e1e",
+         "hairStyle": "ponytail",
+         "shirt": "#74acdf",
+         "pants": "#f2f2f2"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "surprised",
+          "look": "center"
+         },
+         {
+          "u": 0.35,
+          "face": "starstruck"
+         }
+        ]
+       },
+       {
+        "id": "tio",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2e",
+         "hairStyle": "short",
+         "mustache": true,
+         "hat": "cap",
+         "hatColor": "#1d3f8f",
+         "shirt": "#f2ece0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "flor",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "shock",
+          "look": "flor"
+         }
+        ]
+       },
+       {
+        "id": "vecina",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "shirt": "#c0392b",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "flor",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "shock",
+          "look": "flor"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.35,
+        "text": "CELESTE Y BLANCO",
+        "at": "flor.mate",
+        "dy": -180,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "flor.mate",
+        "a": -12,
+        "r": 1.8,
+        "h": 0.3,
+        "ax": 0,
+        "ay": 0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 1.5,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "La bombilla sube como un mástil,",
+   "emo": "excited",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "The bombilla slides out of the gourd and rises slowly and solemnly straight up into the sky like a flagpole, a trail of sky-blue and white behind it. Everybody looks up. Label MÁSTIL.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "rocket",
+        "u0": 0.1,
+        "u1": 1,
+        "at": "flor.mate",
+        "h": 6
+       },
+       {
+        "kind": "burst",
+        "u0": 0.1,
+        "u1": 1,
+        "at": "flor.mate",
+        "n": 30,
+        "speed": 0.9,
+        "secs": 1.5,
+        "colors": [
+         "#74acdf",
+         "#ffffff",
+         "#74acdf",
+         "#ffffff",
+         "#f6b40e"
+        ],
+        "dir": [
+         0,
+         1.4,
+         0.2
+        ]
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.1,
+        "type": "lib:riser_1",
+        "gain": 0.7
+       }
+      ],
+      "people": [
+       {
+        "id": "flor",
+        "look": {
+         "skin": "#f3d0b0",
+         "hair": "#6b3e1e",
+         "hairStyle": "ponytail",
+         "shirt": "#74acdf",
+         "pants": "#f2f2f2"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "proud",
+          "look": null
+         },
+         {
+          "u": 0.1,
+          "mateNoBomb": true
+         }
+        ]
+       },
+       {
+        "id": "tio",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2e",
+         "hairStyle": "short",
+         "mustache": true,
+         "hat": "cap",
+         "hatColor": "#1d3f8f",
+         "shirt": "#f2ece0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "flor",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "surprised",
+          "look": null
+         }
+        ]
+       },
+       {
+        "id": "vecina",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "shirt": "#c0392b",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "flor",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "surprised",
+          "look": null
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "MÁSTIL",
+        "xy": [
+         520,
+         600
+        ],
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.6,
+        "h": 1.2,
+        "ax": -0.2,
+        "ay": 1,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "ay": 4.5,
+        "h": 2,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "y todo el barrio se para a cantar Aurora.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1.4,
+     "direction": "Tío Coco and doña Elsa stand to attention and salute, hands to their foreheads, singing with proud faces; music notes float up from their heads. Flor sits stiff and salutes too, the gourd still in her other hand. Label ♪ ALTA EN EL CIELO ♪.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "notes",
+        "u0": 0,
+        "u1": 1,
+        "at": "tio.head"
+       },
+       {
+        "kind": "notes",
+        "u0": 0.1,
+        "u1": 1,
+        "at": "vecina.head"
+       },
+       {
+        "kind": "burst",
+        "u0": 0,
+        "u1": 1,
+        "at": "flor.mate",
+        "n": 20,
+        "speed": 0.9,
+        "secs": 1.5,
+        "colors": [
+         "#74acdf",
+         "#ffffff",
+         "#74acdf",
+         "#ffffff",
+         "#f6b40e"
+        ],
+        "dir": [
+         0,
+         1.4,
+         0.2
+        ]
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.05,
+        "type": "lib:party_horn_1",
+        "gain": 0.5
+       },
+       {
+        "u": 0.3,
+        "type": "lib:ding_2"
+       }
+      ],
+      "people": [
+       {
+        "id": "flor",
+        "look": {
+         "skin": "#f3d0b0",
+         "hair": "#6b3e1e",
+         "hairStyle": "ponytail",
+         "shirt": "#74acdf",
+         "pants": "#f2f2f2"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "L": "flor.head",
+          "R": [
+           60,
+           -280
+          ],
+          "face": "proud",
+          "look": "cam",
+          "mateNoBomb": true
+         }
+        ]
+       },
+       {
+        "id": "tio",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2e",
+         "hairStyle": "short",
+         "mustache": true,
+         "hat": "cap",
+         "hatColor": "#1d3f8f",
+         "shirt": "#f2ece0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "flor",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": "tio.head",
+          "face": "proud",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "vecina",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "shirt": "#c0392b",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "flor",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": "vecina.head",
+          "face": "proud",
+          "look": "cam"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.2,
+        "text": "♪ ALTA EN EL CIELO ♪",
+        "xy": [
+         520,
+         600
+        ],
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.4,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 3.8000000000000003,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Y mientras todos saludan, tu tío Coco se toma tu mate.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1.4,
+     "direction": "Close on Tío Coco: while Flor and Elsa keep saluting with their eyes on the sky, Coco slips the gourd out of Flor's hand and drinks it with a sly face. Label TÍO COCO, then Flor's head snaps round, outraged. Record scratch.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "notes",
+        "u0": 0,
+        "u1": 1,
+        "at": "vecina.head"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.4,
+        "type": "suck"
+       },
+       {
+        "u": 0.65,
+        "type": "lib:record_scratch_1",
+        "gain": 0.8
+       }
+      ],
+      "people": [
+       {
+        "id": "flor",
+        "look": {
+         "skin": "#f3d0b0",
+         "hair": "#6b3e1e",
+         "hairStyle": "ponytail",
+         "shirt": "#74acdf",
+         "pants": "#f2f2f2"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "L": "flor.head",
+          "R": [
+           60,
+           -280
+          ],
+          "face": "proud",
+          "look": "cam",
+          "mateNoBomb": true
+         },
+         {
+          "u": 0.3,
+          "hold": null,
+          "R": [
+           60,
+           -260
+          ],
+          "dur": 0.1
+         },
+         {
+          "u": 0.65,
+          "look": "tio",
+          "face": "outraged"
+         }
+        ]
+       },
+       {
+        "id": "tio",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2e",
+         "hairStyle": "short",
+         "mustache": true,
+         "hat": "cap",
+         "hatColor": "#1d3f8f",
+         "shirt": "#f2ece0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "flor",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": "flor.mate",
+          "face": "sly",
+          "look": "flor"
+         },
+         {
+          "u": 0.3,
+          "hold": "mate",
+          "R": [
+           60,
+           -240
+          ],
+          "dur": 0.12,
+          "mateNoBomb": true
+         },
+         {
+          "u": 0.4,
+          "act": "drink",
+          "face": "sip",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "vecina",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "shirt": "#c0392b",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "flor",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": "vecina.head",
+          "face": "proud",
+          "look": "cam"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.15,
+        "text": "TÍO COCO",
+        "at": "tio.head",
+        "dy": -190
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "tio.head",
+        "a": 92.6,
+        "r": 3.4,
+        "h": -0.2,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 2.8,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Seguime para más datos de mate.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Wide on the table: Coco keeps sipping with a sly smile, Elsa still saluting, Flor with empty hands and an angry face. The four ticks stacked on the side: ROSARIO ✔, AGUA DEL PARANÁ ✔, 20 DE JUNIO ✔, SIN MATE. Slow push-in.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.3,
+        "type": "lib:vine_boom_1",
+        "gain": 0.7
+       },
+       {
+        "u": 0.6,
+        "type": "lib:bruh_1",
+        "gain": 0.7
+       }
+      ],
+      "people": [
+       {
+        "id": "flor",
+        "look": {
+         "skin": "#f3d0b0",
+         "hair": "#6b3e1e",
+         "hairStyle": "ponytail",
+         "shirt": "#74acdf",
+         "pants": "#f2f2f2"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": null,
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -260
+          ],
+          "face": "angry",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "tio",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2e",
+         "hairStyle": "short",
+         "mustache": true,
+         "hat": "cap",
+         "hatColor": "#1d3f8f",
+         "shirt": "#f2ece0",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "flor",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "sip",
+          "look": "cam",
+          "hold": "mate",
+          "mateNoBomb": true,
+          "act": "drink"
+         }
+        ]
+       },
+       {
+        "id": "vecina",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#d9d9d9",
+         "hairStyle": "bun",
+         "glasses": true,
+         "shirt": "#c0392b",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "flor",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": "vecina.head",
+          "face": "proud",
+          "look": "cam"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.05,
+        "text": "ROSARIO ✔",
+        "xy": [
+         520,
+         520
+        ]
+       },
+       {
+        "u0": 0.12,
+        "text": "AGUA DEL PARANÁ ✔",
+        "xy": [
+         520,
+         620
+        ]
+       },
+       {
+        "u0": 0.19,
+        "text": "20 DE JUNIO ✔",
+        "xy": [
+         520,
+         720
+        ]
+       },
+       {
+        "u0": 0.3,
+        "text": "SIN MATE",
+        "xy": [
+         520,
+         840
+        ],
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.8,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 4.2,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

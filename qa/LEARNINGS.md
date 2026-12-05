@@ -3,13 +3,14 @@
 Every reel is analysed after it is built (scripts/qa.js), for its VISUAL representation only. Pacing, hook, wording and sound are not learned here; they come from the reference reels (docs/WATCHTIME.md).
 The rules below are collected from all analyses, most frequent first. scripts/improve.js uses them to choose the visuals of the next script; recurring drawing problems get fixed in the style (styles/*.js, engine). Nothing here blocks a release.
 
-Reels analysed: 60 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-04
+Reels analysed: 61 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-05
 
 ## Do more of
 
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | hands | Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism. | 2026-11-20 |
+| 1 | scene | Maintain consistent counter and background layers across sequential character shots. | 2026-12-05 |
 | 1 | match | Whenever a specific physical gesture is stated in the script (wiping a straw, pouring water, handing an object), draw the specific prop in the hand performing that exact action. | 2026-12-04 |
 | 1 | labels | Keep all dynamic text inside the designated dark container at the top of the 9:16 frame. | 2026-12-03 |
 | 1 | hands | Maintain clear attachment lines or consistent proximity for floating hands to avoid detached artifacts. | 2026-11-30 |
@@ -48,13 +49,13 @@ Reels analysed: 60 · average scores: visual logic 6.6 · graphics 7.2 · overal
 | 1 | objects | Model featured prop assets with recognizable silhouettes instead of basic geometric primitives. | 2026-11-15 |
 | 1 | match | Ensure featured material types are directly depicted rather than abstracted as numbered cards. | 2026-11-15 |
 | 1 | labels | Keep graphic text centered and safely within vertical UI margins. | 2026-11-14 |
-| 1 | scale | Keep all props such as gourds, bombillas, and thermoses correctly proportioned relative to the figures holding them. | 2026-11-14 |
 
 ## Avoid
 
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | match | Avoid repeating static character poses across consecutive frames without subtle movement | 2026-11-23 |
+| 1 | scale | Avoid scaling prop close-ups inside wide room environments without contextual cutaways. | 2026-12-05 |
 | 1 | people | Avoid placing dual characters near the outer horizontal margins of the 9:16 frame where camera cuts cause severe edge clipping. | 2026-12-04 |
 | 1 | people | Avoid placing too many characters too close together in group shots to prevent visual clutter. | 2026-12-03 |
 | 1 | scale | Avoid extreme macro shots of small objects that completely break the established scene scale. | 2026-11-30 |
@@ -95,6 +96,11 @@ Reels analysed: 60 · average scores: visual logic 6.6 · graphics 7.2 · overal
 
 ## Latest reels
 
+### 0035_tu_abuela_vs_vos (2026-12-05)
+The flat 2D graphic style maintains consistent character design and legible text throughout the reel. However, several shots suffer from jarring prop scaling and disappearing foreground furniture.
+- clean: Consistent character models across kitchen and office scenes.; Clear visual contrast between the grandmother and grandson routines.; Palettes and asset styling remain uniform across scenes.; Text labels and captions stay well inside top margins.
+- unclean: Shot 1: Kitchen counter suddenly disappears leaving the figure floating.; Shot 6: Giant mate gourd floats at room scale in an office background.; Shot 2: Foreground counter geometry shifts abruptly between frames.; Shot 6: Gourd asset is excessively enlarged relative to scene props.
+
 ### 0033_senales_tu_pareja_es_la_indicada (2026-12-04)
 The pixel-art characters and color palette are consistent and charming throughout the reel. However, several key narrative actions (cebar, wiping the straw on a shirt, returning a cold mate) lack the required props and animations, leaving characters merely standing or idling.
 - clean: Shot 0 establishes the couple and mate gourd clearly with pixel-art styling.; Shot 3 and 15 show the girl properly holding the mate gourd up to drink.; Shot 5 and 6 feature the girl holding the thermos flask upright.; Faithful retro 8-bit aesthetic with crisp outlines, unified palette, and clear pixel font captions.; Facial expressions (hearts, squinting, questioning) effectively convey emotion within pixel constraints.
@@ -119,9 +125,4 @@ The flat 2D explainer reel maintains a consistent vector art style and successfu
 The pixel-art explainer reel successfully maintains a cohesive 8-bit style with charming characters and props. However, it suffers from missing arm and hand limbs on the floating ball hands, and occasional scale inconsistencies in close-up macro shots.
 - clean: Shot 0: Grandmother holding the gourd correctly with floating hands.; Shot 3: Thermos tilting accurately to pour water over the mate.; Shot 14: Interactive poll UI elements rendered cleanly at the bottom.; Consistent pixel-art color palette and clean outlines on all main characters.; Yellow top captions remain legible and match the spoken text.
 - unclean: Shot 4: Close-up of the mate cross-section lacks physical context or hands.; Shot 9: Floating hands appear detached from bodies due to missing arms.; Shot 4: Macro view of the yerba transitions abruptly out of character scale.
-
-### 0031p_pov_sos_el_cebador (2026-11-28)
- The 2D reel generally follows the flat character design and layout rules. Some repeated poses and minor caption placements reduce visual dynamics.
-- clean: Mate grips and bombilla positioning follow the hand-to-mouth standard.; Character proportions remain consistent relative to the plaza backdrop.; Flat design vectors are consistent across characters and props.; Top dark banner framing is maintained across most frames.
-- unclean: shot 1: Repeats character layout from shot 0 without significant visual action change.; shot 12: End screen template shifts visual layout abruptly.
 

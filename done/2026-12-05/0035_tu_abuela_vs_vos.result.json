@@ -1,0 +1,32 @@
+{
+ "id": "0035_tu_abuela_vs_vos",
+ "guard": {
+  "text_over_picture": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "2d_zoomout": [
+   8
+  ]
+ },
+ "file": "work/0035_tu_abuela_vs_vos/final.mp4",
+ "voice": "gemini",
+ "duration": 44.767,
+ "inTarget": true,
+ "target": [
+  35,
+  45
+ ],
+ "loudness": "-12.6 LUFS, peak -0.7 dBFS",
+ "shots": 12,
+ "minutes": 2.3
+}

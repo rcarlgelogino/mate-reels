@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-04T08:57:51.455Z",
- "reels": 60,
+ "updated": "2026-12-05T08:56:06.693Z",
+ "reels": 61,
  "do": [
   {
    "n": 2,
    "area": "hands",
    "rule": "Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism."
+  },
+  {
+   "n": 1,
+   "area": "scene",
+   "rule": "Maintain consistent counter and background layers across sequential character shots."
   },
   {
    "n": 1,
@@ -71,11 +76,6 @@
    "n": 1,
    "area": "match",
    "rule": "When a specific tool or action (like a spoon or scraping motion) is named in the narration, ensure that specific hero object is drawn in the hand and animated."
-  },
-  {
-   "n": 1,
-   "area": "match",
-   "rule": "Ensure literal visual actions directly depict key nouns and verbs spoken in the voiceover."
   }
  ],
  "avoid": [
@@ -83,6 +83,11 @@
    "n": 2,
    "area": "match",
    "rule": "Avoid repeating static character poses across consecutive frames without subtle movement"
+  },
+  {
+   "n": 1,
+   "area": "scale",
+   "rule": "Avoid scaling prop close-ups inside wide room environments without contextual cutaways."
   },
   {
    "n": 1,
@@ -173,14 +178,13 @@
    "n": 1,
    "area": "objects",
    "rule": "Do not repeat identical static object shots across consecutive dialogue lines without changing camera perspective or character action."
-  },
-  {
-   "n": 1,
-   "area": "layering",
-   "rule": "Avoid overlapping held hero objects directly on body centerlines without offset."
   }
  ],
  "recentBad": [
+  "Shot 1: Kitchen counter suddenly disappears leaving the figure floating.",
+  "Shot 6: Giant mate gourd floats at room scale in an office background.",
+  "Shot 2: Foreground counter geometry shifts abruptly between frames.",
+  "Shot 6: Gourd asset is excessively enlarged relative to scene props.",
   "Shot 2: The line mentions 'tu novia te deja cebar', but neither mate nor thermos is shown, and frame 7 splits the characters across opposite borders.",
   "Shot 9: The spoken line warns against cleaning the straw with the shirt ('si limpia la bombilla con la remera'), but the girl simply raises an empty hand with no straw or cleaning motion.",
   "Shot 14: 'Y si te devuelve el mate frío' has no mate present; the gourd disappeared completely from the previous shot.",
@@ -188,9 +192,6 @@
   "Shot 15: Some character overlapping occurs within the grouped line-up.",
   "Shot 0: Caption text boxes occasionally blend into the light background clouds.",
   "Shot 4: Close-up of the mate cross-section lacks physical context or hands.",
-  "Shot 9: Floating hands appear detached from bodies due to missing arms.",
-  "Shot 4: Macro view of the yerba transitions abruptly out of character scale.",
-  "shot 1: Repeats character layout from shot 0 without significant visual action change.",
-  "shot 12: End screen template shifts visual layout abruptly."
+  "Shot 9: Floating hands appear detached from bodies due to missing arms."
  ]
 }

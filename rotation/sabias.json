@@ -96,5 +96,19 @@
   "src": "claude",
   "label": "¿Sabías que para cebar mate lo recomendable es un termo de un litro y no las Cataratas del Iguazú?",
   "id": "cataratas_iguazu"
+ },
+ {
+  "day": "2026-12-05",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para cargar el mate lo recomendable es llenarlo hasta dos tercios con yerba y no tirarle encima toda la cosecha de Misiones?",
+  "id": "cosecha_misiones"
+ },
+ {
+  "day": "2026-12-05",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si en la ronda agarrás el mate como si fuera un micrófono y te cantás «Muchachos» entera,",
+  "id": "mate_microfono"
  }
 ]

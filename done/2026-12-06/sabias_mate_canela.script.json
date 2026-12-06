@@ -1,0 +1,1579 @@
+{
+ "id": "2026-12-06_mate_canela",
+ "title": "El mate con canela",
+ "thumb": {
+  "lines": [
+   "NUNCA LE PONGAS",
+   "CANELA AL MATE"
+  ]
+ },
+ "caption": "¿Sabías que si le cebás un mate con canela a tu vecina, le estás declarando tu amor? 🧉❤️\nSeguime para más datos de mate.",
+ "hashtags": [
+  "#mate",
+  "#lenguajedelmate",
+  "#argentina",
+  "#humor",
+  "#sabiasque"
+ ],
+ "story": {
+  "logline": "Chain reaction through the old \"lenguaje del mate\": cinnamon in the neighbour's mate means \"solo pienso en vos\"; she answers with orange peel (\"vení a buscarme\"); her husband serves a cold mate (contempt), then a boiling one (\"yo también ardo de amor\") and falls for Tomás too.",
+  "facts": [
+   "Traditional Río de la Plata \"lenguaje del mate\": mate con canela = \"solo pienso en vos\"; con cáscara de naranja = \"vení a buscarme\"; frío = desprecio; muy caliente / hirviendo = \"yo también ardo de amor\"."
+  ],
+  "places": {
+   "patio": "family patio with the round table, one sunny afternoon, one continuous scene"
+  }
+ },
+ "cast": {
+  "vos": "Tomás, about 25, short dark hair, light blue shirt",
+  "mirta": "neighbour Mirta: curly red hair, glasses, pink blouse",
+  "ruben": "Rubén, Mirta's husband: navy boina, thick moustache, white shirt"
+ },
+ "segments": [
+  {
+   "text": "¿Sabías que si le cebás un mate con canela a tu vecina Mirta,",
+   "emo": "tense",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Family patio, sunny afternoon: Tomás (short dark hair, light blue shirt) at the round table pours from the green termo into his gourd. Over the fence-side stands the neighbour Mirta (curly red hair, glasses, pink blouse). Label VECINA MIRTA over her. Camera high front, slow push-in.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "stream",
+        "u0": 0.25,
+        "u1": 0.6,
+        "at": "vos.spout",
+        "to": "vos.mate",
+        "color": "#cfeeff",
+        "w": 6
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.25,
+        "type": "pour"
+       },
+       {
+        "u": 0.3,
+        "type": "lib:pop_2"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "happy",
+          "look": "cam"
+         },
+         {
+          "u": 0.2,
+          "pour": 0.6,
+          "dur": 0.12
+         },
+         {
+          "u": 0.6,
+          "pour": 0,
+          "dur": 0.1
+         }
+        ]
+       },
+       {
+        "id": "mirta",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#b5462a",
+         "hairStyle": "curly",
+         "glasses": true,
+         "shirt": "#e86a9a",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "smile",
+          "look": "vos"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "VECINA MIRTA",
+        "at": "mirta.head",
+        "dy": -190
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 5,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 4.4,
+        "dur": 1
+       }
+      ]
+     }
+    },
+    {
+     "f": 0.9,
+     "direction": "Close on the gourd: a shower of brown cinnamon flakes rains into it from above, a little cloud of spice. Label CANELA.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "burst",
+        "u0": 0.1,
+        "u1": 1,
+        "at": "vos.mate",
+        "n": 40,
+        "speed": 0.6,
+        "secs": 1.2,
+        "colors": [
+         "#8a4b22",
+         "#a8622e",
+         "#6e3a18"
+        ],
+        "dir": [
+         0,
+         0.8,
+         0
+        ]
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.1,
+        "type": "rustle"
+       },
+       {
+        "u": 0.25,
+        "type": "lib:pop_1"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "sly",
+          "look": null
+         }
+        ]
+       },
+       {
+        "id": "mirta",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#b5462a",
+         "hairStyle": "curly",
+         "glasses": true,
+         "shirt": "#e86a9a",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "happy",
+          "look": "vos"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.25,
+        "text": "CANELA",
+        "at": "vos.mate",
+        "dy": -170,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "vos.mate",
+        "a": 10,
+        "r": 1.9,
+        "h": 0.3,
+        "ax": 0,
+        "ay": 0.18,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 1.6,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "le estás declarando tu amor?",
+   "emo": "surprised",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Tomás hands the gourd to Mirta. She takes it, sips, and her face melts: heart eyes, sparkles all around her head. Label TE AMO slams in. Tomás freezes, he only wanted to be nice.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "sparkle",
+        "u0": 0.32,
+        "u1": 1,
+        "at": "mirta.head"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.1,
+        "type": "suck"
+       },
+       {
+        "u": 0.35,
+        "type": "lib:magical_healing_1",
+        "gain": 0.6
+       },
+       {
+        "u": 0.55,
+        "type": "lib:vine_boom_1",
+        "gain": 0.8
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "happy",
+          "look": "mirta"
+         },
+         {
+          "u": 0.1,
+          "R": "mirta.R",
+          "dur": 0.2
+         },
+         {
+          "u": 0.55,
+          "face": "shock"
+         }
+        ]
+       },
+       {
+        "id": "mirta",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#b5462a",
+         "hairStyle": "curly",
+         "glasses": true,
+         "shirt": "#e86a9a",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "sip",
+          "look": "vos",
+          "hold": "mate",
+          "act": "drink"
+         },
+         {
+          "u": 0.3,
+          "act": null,
+          "face": "love",
+          "look": "vos"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.4,
+        "text": "TE AMO",
+        "at": "mirta.head",
+        "dy": -200,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "mirta.head",
+        "a": -114.2,
+        "r": 3.2,
+        "h": -0.1,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 2.8000000000000003,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "En el viejo lenguaje del mate, canela quiere decir: solo pienso en vos.",
+   "emo": "neutral",
+   "shots": [
+    {
+     "f": 1.3,
+     "direction": "Wide on the table: Mirta hugs the gourd to her chest, sparkles around her. A label spells out the old code over the gourd: CANELA = SOLO PIENSO EN VOS. Tomás looks into the camera, sweating. A ding.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "sparkle",
+        "u0": 0,
+        "u1": 1,
+        "at": "mirta.head"
+       },
+       {
+        "kind": "sweat",
+        "u0": 0.3,
+        "u1": 1,
+        "at": "vos.head"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.2,
+        "type": "lib:ding_2"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "worried",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "mirta",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#b5462a",
+         "hairStyle": "curly",
+         "glasses": true,
+         "shirt": "#e86a9a",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "love",
+          "look": "vos",
+          "hold": "mate"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.2,
+        "text": "CANELA = SOLO PIENSO EN VOS",
+        "at": "mirta.mate",
+        "dy": -180,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.6,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 3.9999999999999996,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Mirta te devuelve uno con cáscara de naranja: vení a buscarme.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1.2,
+     "direction": "Mirta drops bright orange peel flakes into the gourd and hands it back to Tomás with a wink. Label NARANJA = VENÍ A BUSCARME. Tomás takes it with a shaking hand.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "burst",
+        "u0": 0.05,
+        "u1": 0.7,
+        "at": "mirta.mate",
+        "n": 30,
+        "speed": 0.6,
+        "secs": 1.1,
+        "colors": [
+         "#ff8a1c",
+         "#ffb02a",
+         "#f26a0f"
+        ],
+        "dir": [
+         0,
+         0.8,
+         0
+        ]
+       },
+       {
+        "kind": "sparkle",
+        "u0": 0,
+        "u1": 1,
+        "at": "mirta.head"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.05,
+        "type": "rustle"
+       },
+       {
+        "u": 0.3,
+        "type": "lib:pop_2"
+       },
+       {
+        "u": 0.6,
+        "type": "lib:huh_cat_1",
+        "gain": 0.5
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "termo",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "worried",
+          "look": "mirta"
+         }
+        ]
+       },
+       {
+        "id": "mirta",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#b5462a",
+         "hairStyle": "curly",
+         "glasses": true,
+         "shirt": "#e86a9a",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "wink",
+          "look": "vos",
+          "hold": "mate"
+         },
+         {
+          "u": 0.45,
+          "R": "vos.R",
+          "dur": 0.25
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "NARANJA = VENÍ A BUSCARME",
+        "at": "mirta.head",
+        "dy": -200,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "mirta.head",
+        "a": -119.2,
+        "r": 3.4,
+        "h": -0.1,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 3,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Pero aparece Rubén, el marido, y te ceba un mate frío: desprecio.",
+   "emo": "tense",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "Record scratch: Rubén, Mirta's husband (navy boina, thick moustache, white shirt), steps in on the other side of the table, termo in his hand. Label RUBÉN · EL MARIDO. Mirta jumps.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.02,
+        "type": "lib:record_scratch_1",
+        "gain": 0.8
+       },
+       {
+        "u": 0.2,
+        "type": "lib:suspense_1",
+        "gain": 0.6
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "scared",
+          "look": "ruben"
+         }
+        ]
+       },
+       {
+        "id": "mirta",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#b5462a",
+         "hairStyle": "curly",
+         "glasses": true,
+         "shirt": "#e86a9a",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "shock",
+          "look": "ruben"
+         },
+         {
+          "u": 0.1,
+          "jump": 0.05
+         }
+        ]
+       },
+       {
+        "id": "ruben",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2c",
+         "hairStyle": "short",
+         "hat": "boina",
+         "hatColor": "#24324a",
+         "mustache": true,
+         "shirt": "#f2ece0",
+         "pants": "#5a4636"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "angry",
+          "look": "vos",
+          "hold": "termo"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.2,
+        "text": "RUBÉN · EL MARIDO",
+        "at": "ruben.head",
+        "dy": -200
+       }
+      ],
+      "shake": [
+       {
+        "u0": 0.05,
+        "u1": 0.25,
+        "a": 3
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "ruben.head",
+        "a": 87.6,
+        "r": 3.4,
+        "h": -0.1,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 3,
+        "dur": 1
+       }
+      ]
+     }
+    },
+    {
+     "f": 1,
+     "direction": "Rubén pours an ice-cold pale blue stream from his termo into Tomás' gourd, staring him down; cold drops drip off the rim. Label MATE FRÍO = DESPRECIO.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "stream",
+        "u0": 0.05,
+        "u1": 0.8,
+        "at": "ruben.spout",
+        "to": "vos.mate",
+        "color": "#bfe6ff",
+        "w": 6
+       },
+       {
+        "kind": "drops",
+        "u0": 0.3,
+        "u1": 1,
+        "at": "vos.mate",
+        "n": 4,
+        "color": "#bfe6ff",
+        "size": 0.02,
+        "fall": 90
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.05,
+        "type": "pour"
+       },
+       {
+        "u": 0.3,
+        "type": "lib:glass_crack_1",
+        "gain": 0.5
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "scared",
+          "look": "ruben"
+         }
+        ]
+       },
+       {
+        "id": "ruben",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2c",
+         "hairStyle": "short",
+         "hat": "boina",
+         "hatColor": "#24324a",
+         "mustache": true,
+         "shirt": "#f2ece0",
+         "pants": "#5a4636"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": "vos.mate",
+          "face": "angry",
+          "look": "vos",
+          "hold": "termo",
+          "pour": 0.6
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "MATE FRÍO = DESPRECIO",
+        "at": "vos.mate",
+        "dy": -180,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "vos.mate",
+        "a": -15,
+        "r": 1.9,
+        "h": 0.3,
+        "ax": 0,
+        "ay": 0.18,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 1.6,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Y después, uno hirviendo: yo también ardo de amor.",
+   "emo": "surprised",
+   "shots": [
+    {
+     "f": 1.2,
+     "direction": "Rubén pours again, now a glowing boiling stream, steam bursts out of the gourd. His angry face melts into heart eyes, sparkles around his boina. Label HIRVIENDO = YO TAMBIÉN ARDO. Tomás: shock, then mindblown.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "stream",
+        "u0": 0,
+        "u1": 0.7,
+        "at": "ruben.spout",
+        "to": "vos.mate",
+        "color": "#fff3e0",
+        "glow": "#ff7a2a",
+        "w": 7
+       },
+       {
+        "kind": "burst",
+        "u0": 0.2,
+        "u1": 1,
+        "at": "vos.mate",
+        "n": 30,
+        "speed": 0.7,
+        "secs": 1.2,
+        "colors": [
+         "#e8e8e8",
+         "#cfcfcf",
+         "#ffffff"
+        ],
+        "dir": [
+         0,
+         1,
+         0
+        ]
+       },
+       {
+        "kind": "sparkle",
+        "u0": 0.35,
+        "u1": 1,
+        "at": "ruben.head"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0,
+        "type": "hiss"
+       },
+       {
+        "u": 0.35,
+        "type": "lib:magical_healing_1",
+        "gain": 0.6
+       },
+       {
+        "u": 0.6,
+        "type": "lib:vine_boom_1",
+        "gain": 0.9
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "shock",
+          "look": "ruben"
+         },
+         {
+          "u": 0.6,
+          "face": "mindblown",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "ruben",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2c",
+         "hairStyle": "short",
+         "hat": "boina",
+         "hatColor": "#24324a",
+         "mustache": true,
+         "shirt": "#f2ece0",
+         "pants": "#5a4636"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": "vos.mate",
+          "face": "angry",
+          "look": "vos",
+          "hold": "termo",
+          "pour": 0.6
+         },
+         {
+          "u": 0.35,
+          "face": "love"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.35,
+        "text": "HIRVIENDO = YO TAMBIÉN ARDO",
+        "at": "ruben.head",
+        "dy": -200,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4.4,
+        "h": 1.7,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 3.8000000000000003,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Así que la canela, solo en el arroz con leche.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1.2,
+     "direction": "Close on Tomás between them: Mirta on one side and Rubén on the other both stare at him with heart eyes, sparkles over both heads. He holds the steaming gourd, dizzy, and slowly looks into the camera. Label CANELA ✖.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "sparkle",
+        "u0": 0,
+        "u1": 1,
+        "at": "mirta.head"
+       },
+       {
+        "kind": "sparkle",
+        "u0": 0,
+        "u1": 1,
+        "at": "ruben.head"
+       },
+       {
+        "kind": "stars",
+        "u0": 0.2,
+        "u1": 1,
+        "at": "vos.head"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.3,
+        "type": "lib:awkward_pause_3",
+        "gain": 0.6
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "dizzy",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "mirta",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#b5462a",
+         "hairStyle": "curly",
+         "glasses": true,
+         "shirt": "#e86a9a",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "love",
+          "look": "vos"
+         }
+        ]
+       },
+       {
+        "id": "ruben",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2c",
+         "hairStyle": "short",
+         "hat": "boina",
+         "hatColor": "#24324a",
+         "mustache": true,
+         "shirt": "#f2ece0",
+         "pants": "#5a4636"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "love",
+          "look": "vos"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "CANELA ✖",
+        "at": "vos.head",
+        "dy": -190,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "vos.head",
+        "a": -8,
+        "r": 3.6,
+        "h": -0.1,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 3.2,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Seguime para más datos de mate.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "Wide on the patio table: the three of them, Tomás in the middle with the gourd, the two neighbours in love. Four labels stacked: CANELA = AMOR, NARANJA = VENÍ, FRÍO = DESPRECIO, HIRVIENDO = ARDO. Slow pull back.",
+     "anim": {
+      "world": "patio",
+      "light": "sun",
+      "seats": [
+       {
+        "x": 0.246,
+        "z": -0.918
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "sparkle",
+        "u0": 0,
+        "u1": 1,
+        "at": "mirta.head"
+       },
+       {
+        "kind": "sparkle",
+        "u0": 0,
+        "u1": 1,
+        "at": "ruben.head"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.05,
+        "type": "lib:bruh_1",
+        "gain": 0.7
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0.246,
+          "pz": -0.918,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "mate",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "derp",
+          "look": "cam"
+         }
+        ]
+       },
+       {
+        "id": "mirta",
+        "look": {
+         "skin": "#f1c9a5",
+         "hair": "#b5462a",
+         "hairStyle": "curly",
+         "glasses": true,
+         "shirt": "#e86a9a",
+         "pants": "#3a3a4a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 1.545,
+          "pz": -0.822,
+          "faceTo": "vos",
+          "s": 520,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "love",
+          "look": "vos"
+         }
+        ]
+       },
+       {
+        "id": "ruben",
+        "look": {
+         "skin": "#e9b98f",
+         "hair": "#4a3a2c",
+         "hairStyle": "short",
+         "hat": "boina",
+         "hatColor": "#24324a",
+         "mustache": true,
+         "shirt": "#f2ece0",
+         "pants": "#5a4636"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": -1.004,
+          "pz": -1.434,
+          "faceTo": "vos",
+          "s": 560,
+          "L": [
+           -60,
+           -240
+          ],
+          "R": [
+           60,
+           -240
+          ],
+          "face": "love",
+          "look": "vos"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.05,
+        "text": "CANELA = AMOR",
+        "xy": [
+         520,
+         560
+        ]
+       },
+       {
+        "u0": 0.12,
+        "text": "NARANJA = VENÍ",
+        "xy": [
+         520,
+         660
+        ]
+       },
+       {
+        "u0": 0.19,
+        "text": "FRÍO = DESPRECIO",
+        "xy": [
+         520,
+         760
+        ]
+       },
+       {
+        "u0": 0.26,
+        "text": "HIRVIENDO = ARDO",
+        "xy": [
+         520,
+         860
+        ]
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": -8,
+        "r": 4,
+        "h": 1.5,
+        "ax": -0.2,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 5,
+        "h": 1.9,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

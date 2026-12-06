@@ -110,5 +110,19 @@
   "src": "claude",
   "label": "¿Sabías que si en la ronda agarrás el mate como si fuera un micrófono y te cantás «Muchachos» entera,",
   "id": "mate_microfono"
+ },
+ {
+  "day": "2026-12-06",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si le cebás un mate con canela a tu vecina Mirta, le estás declarando tu amor?",
+  "id": "mate_canela"
+ },
+ {
+  "day": "2026-12-06",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para armar una ronda de mate lo recomendable es tres o cuatro amigos y no la Bombonera llena?",
+  "id": "ronda_bombonera"
  }
 ]

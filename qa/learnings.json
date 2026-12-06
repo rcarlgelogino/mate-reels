@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-05T08:56:06.693Z",
- "reels": 61,
+ "updated": "2026-12-06T08:56:41.104Z",
+ "reels": 62,
  "do": [
   {
    "n": 2,
    "area": "hands",
    "rule": "Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism."
+  },
+  {
+   "n": 1,
+   "area": "match",
+   "rule": "Ensure character model IDs switch precisely on shot boundaries so wrong character sprites do not flash mid-sentence."
   },
   {
    "n": 1,
@@ -71,11 +76,6 @@
    "n": 1,
    "area": "labels",
    "rule": "Maintain clear separation between top caption bars and character head outlines."
-  },
-  {
-   "n": 1,
-   "area": "match",
-   "rule": "When a specific tool or action (like a spoon or scraping motion) is named in the narration, ensure that specific hero object is drawn in the hand and animated."
   }
  ],
  "avoid": [
@@ -83,6 +83,16 @@
    "n": 2,
    "area": "match",
    "rule": "Avoid repeating static character poses across consecutive frames without subtle movement"
+  },
+  {
+   "n": 1,
+   "area": "scene",
+   "rule": "Avoid repeating identical camera zoom cycles or static duplicates across consecutive split shots."
+  },
+  {
+   "n": 1,
+   "area": "people",
+   "rule": "Avoid claiming a specific headcount in narration (e.g. six people) without rendering the exact count in group shots."
   },
   {
    "n": 1,
@@ -168,19 +178,13 @@
    "n": 1,
    "area": "match",
    "rule": "Avoid reusing particle animation loops across distinct spoken context changes."
-  },
-  {
-   "n": 1,
-   "area": "scale",
-   "rule": "Avoid exaggerated object scaling that distorts the physical logic of everyday items."
-  },
-  {
-   "n": 1,
-   "area": "objects",
-   "rule": "Do not repeat identical static object shots across consecutive dialogue lines without changing camera perspective or character action."
   }
  ],
  "recentBad": [
+  "shot 0: Narration states 'seis personas' (six people), but only three people appear in the shot.",
+  "shot 9: The transition to the engineer is delayed; the sad teal-shirt girl persists across cells 28 and 29 despite the text introducing 'Pero el peor'.",
+  "shot 10: Severe continuity jump: cells 31-32 show the brown-shirt cebador while text says 'es el ingeniero', then cell 33 abruptly switches to the white-shirt engineer.",
+  "shot 10: 'Mueve la bombilla y tapa todo' is described, but the character merely stands smiling without touching the bombilla.",
   "Shot 1: Kitchen counter suddenly disappears leaving the figure floating.",
   "Shot 6: Giant mate gourd floats at room scale in an office background.",
   "Shot 2: Foreground counter geometry shifts abruptly between frames.",
@@ -188,10 +192,6 @@
   "Shot 2: The line mentions 'tu novia te deja cebar', but neither mate nor thermos is shown, and frame 7 splits the characters across opposite borders.",
   "Shot 9: The spoken line warns against cleaning the straw with the shirt ('si limpia la bombilla con la remera'), but the girl simply raises an empty hand with no straw or cleaning motion.",
   "Shot 14: 'Y si te devuelve el mate frío' has no mate present; the gourd disappeared completely from the previous shot.",
-  "Shot 20: Both characters disappear entirely, leaving only an empty room behind the poll interface.",
-  "Shot 15: Some character overlapping occurs within the grouped line-up.",
-  "Shot 0: Caption text boxes occasionally blend into the light background clouds.",
-  "Shot 4: Close-up of the mate cross-section lacks physical context or hands.",
-  "Shot 9: Floating hands appear detached from bodies due to missing arms."
+  "Shot 20: Both characters disappear entirely, leaving only an empty room behind the poll interface."
  ]
 }

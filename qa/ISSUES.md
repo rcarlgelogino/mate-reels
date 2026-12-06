@@ -2,13 +2,14 @@
 
 Found by the analysis after every build. Nothing is blocked; fix the most frequent ones in the style (styles/*.js, engine) or the script rules.
 
-Reels analysed: 30 · issues: 148 · updated 2026-12-05
+Reels analysed: 30 · issues: 155 · updated 2026-12-06
 
 | times | severity | category | problem (latest example) | suggested fix | last seen |
 |---|---|---|---|---|---|
 | 12 | medium | objects | "camion" is named but pixel8 has no drawing for it (0027_cinco_paradas_antes_de_tu_mate) | add a camion drawing to pixel8 and its column in styles/lexicon.js | 2026-11-27 |
 | 6 | low | guard | camera too close (backed off by the guard) in 2 shot(s) (0026_el_mate_nunca_se_toma_solo, shot 0) | fix it at the source in the style (layout, camera plan, visual choice) | 2026-11-28 |
 | 6 | low | guard | zoom too close (zoomed out by the guard) in 1 shot(s) (0035_tu_abuela_vs_vos, shot 8) | fix it at the source in the style (layout, camera plan, visual choice) | 2026-12-05 |
+| 2 | medium | people | A bystander character is sliced in half along the right frame edge. (0034_los_seis_de_toda_ronda, shot 3) | Adjust staging coordinates so background figures are either fully visible or positioned off-camera. | 2026-12-06 |
 | 1 | high | labels | Headline graphic covers character eyes and glasses in cell 14. (0007_team_calabaza_o_acero, shot 6) | Shift the headline card upward or adjust camera framing. | 2026-11-15 |
 | 1 | high | hands | Mate gourd floats on the character's chest with bombilla while both arms hang down at her sides. (0011_con_palo_o_sin_palo, shot 6) | Attach character holding hand to mate gourd using the f2grip pose, curling fingers around the side. | 2026-11-16 |
 | 1 | high | match | Character drinks with a bombilla when narration says before the bombilla existed. (0012_de_donde_viene_bombilla, shot 0) | Remove the straw and depict the character sipping directly from the rim of the gourd. | 2026-11-17 |
@@ -28,6 +29,7 @@ Reels analysed: 30 · issues: 148 · updated 2026-12-05
 | 1 | high | match | Voiceover says 'lo inclinás' (tilt it), but the mate stays standing straight up on the table. (0025_llenas_el_mate_hasta_arriba, shot 12) | Animate the mate tilting at 45 degrees to show yerba sloping to one side. | 2026-11-27 |
 | 1 | high | match | The line specifically highlights wiping the bombilla on the t-shirt, but the girl holds no bombilla and makes an unrelated waving gesture. (0033_senales_tu_pareja_es_la_indicada, shot 9) | Draw a pixel bombilla held in hand rubbing against the shirt front. | 2026-12-04 |
 | 1 | high | scale | Mate gourd is scaled up to giant proportions in office. (0035_tu_abuela_vs_vos, shot 6) | Show calabaza held by grandmother or close-up on counter. | 2026-12-05 |
+| 1 | high | people | Cells 31-32 accidentally display the brown-shirt character before flashing to the white-shirt engineer in cell 33. (0034_los_seis_de_toda_ronda, shot 10) | Ensure the engineer model (white shirt) is consistently mounted throughout shot 10. | 2026-12-06 |
 | 1 | medium | labels | Board template contains only text without visual props or characters. (0004_mate_argentino_o_uruguayo, shot 1) | Add relevant background illustrations or icons to board templates instead of text-only slides. | 2026-11-14 |
 | 1 | medium | labels | Board text is tiny and placed near bottom margin. (0006_de_donde_viene_mate, shot 8) | Center and enlarge lower graphic text for better legibility. | 2026-11-14 |
 | 1 | medium | scale | Grandma character appears undersized in a vast interior. (0007_team_calabaza_o_acero, shot 3) | Scale character up to occupy roughly one-half to two-thirds of frame height. | 2026-11-15 |
@@ -64,5 +66,3 @@ Reels analysed: 30 · issues: 148 · updated 2026-12-05
 | 1 | medium | scene | Shot 9 reuses the exact same static shot of the mate on the table as shot 8 (0021a_alguien_te_mueve_la_bombilla, shot 9) | Change camera angle to a tight close-up or add character interaction | 2026-11-23 |
 | 1 | medium | scale | Gourd sprouts an unrealistically large plant relative to its size. (0022_olor_a_detergente, shot 3) | Keep the plant scale proportional to the gourd object. | 2026-11-24 |
 | 1 | medium | objects | Water droplets float detached while rinsing the mate. (0022_olor_a_detergente, shot 10) | Anchor particle effects directly to the pouring stream and gourd opening. | 2026-11-24 |
-| 1 | medium | scene | Background props clipped at frame border (0023_el_termo_hasta_la_playa, shot 3) | Adjust camera bounds or prop position to avoid visual hard cuts. | 2026-11-24 |
-| 1 | medium | match | Visual repeat of yerba blowing instead of showing new scene (0023_el_termo_hasta_la_playa, shot 12) | Add distinct visual asset representing the spoken line. | 2026-11-24 |

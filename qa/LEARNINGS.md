@@ -3,13 +3,14 @@
 Every reel is analysed after it is built (scripts/qa.js), for its VISUAL representation only. Pacing, hook, wording and sound are not learned here; they come from the reference reels (docs/WATCHTIME.md).
 The rules below are collected from all analyses, most frequent first. scripts/improve.js uses them to choose the visuals of the next script; recurring drawing problems get fixed in the style (styles/*.js, engine). Nothing here blocks a release.
 
-Reels analysed: 61 · average scores: visual logic 6.6 · graphics 7.2 · overall 6.7 · updated 2026-12-05
+Reels analysed: 62 · average scores: visual logic 6.5 · graphics 7.1 · overall 6.6 · updated 2026-12-06
 
 ## Do more of
 
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | hands | Maintain correct side-gripping of the gourd for all characters handling mate to preserve physical realism. | 2026-11-20 |
+| 1 | match | Ensure character model IDs switch precisely on shot boundaries so wrong character sprites do not flash mid-sentence. | 2026-12-06 |
 | 1 | scene | Maintain consistent counter and background layers across sequential character shots. | 2026-12-05 |
 | 1 | match | Whenever a specific physical gesture is stated in the script (wiping a straw, pouring water, handing an object), draw the specific prop in the hand performing that exact action. | 2026-12-04 |
 | 1 | labels | Keep all dynamic text inside the designated dark container at the top of the 9:16 frame. | 2026-12-03 |
@@ -48,13 +49,14 @@ Reels analysed: 61 · average scores: visual logic 6.6 · graphics 7.2 · overal
 | 1 | hands | Ensure character hands clearly clasp the gourd contour rather than floating as simple discs. | 2026-11-15 |
 | 1 | objects | Model featured prop assets with recognizable silhouettes instead of basic geometric primitives. | 2026-11-15 |
 | 1 | match | Ensure featured material types are directly depicted rather than abstracted as numbered cards. | 2026-11-15 |
-| 1 | labels | Keep graphic text centered and safely within vertical UI margins. | 2026-11-14 |
 
 ## Avoid
 
 | times | area | rule | last seen |
 |---|---|---|---|
 | 2 | match | Avoid repeating static character poses across consecutive frames without subtle movement | 2026-11-23 |
+| 1 | scene | Avoid repeating identical camera zoom cycles or static duplicates across consecutive split shots. | 2026-12-06 |
+| 1 | people | Avoid claiming a specific headcount in narration (e.g. six people) without rendering the exact count in group shots. | 2026-12-06 |
 | 1 | scale | Avoid scaling prop close-ups inside wide room environments without contextual cutaways. | 2026-12-05 |
 | 1 | people | Avoid placing dual characters near the outer horizontal margins of the 9:16 frame where camera cuts cause severe edge clipping. | 2026-12-04 |
 | 1 | people | Avoid placing too many characters too close together in group shots to prevent visual clutter. | 2026-12-03 |
@@ -92,9 +94,13 @@ Reels analysed: 61 · average scores: visual logic 6.6 · graphics 7.2 · overal
 | 1 | scale | Avoid placing isolated, shrunken full-body figures in oversized empty rooms. | 2026-11-15 |
 | 1 | hands | Avoid T-pose or wide floating hand placements when characters hold no props. | 2026-11-14 |
 | 1 | labels | Avoid reusing the exact same static close-up frame multiple times consecutively without a change in expression, angle, or action. | 2026-11-14 |
-| 1 | labels | Avoid using board templates that display only plain text without any visual icons, props, or characters. | 2026-11-14 |
 
 ## Latest reels
+
+### 0034_los_seis_de_toda_ronda (2026-12-06)
+The pixel-art visual style is clean and consistent with the engine's aesthetic, but several shots suffer from character continuity glitches, repeated animations, and count mismatches. Key narrative actions like moving the bombilla or pouring are absent, leaving characters standing static with mates.
+- clean: Characters follow the specified floating-ball hands and legless pixel-art anatomy.; Captions properly display Pixelify Sans with active word highlighted.; Consistent color palette, street background, and unified pixel density throughout.; Facial expressions on the sad girl (shots 7-8) nicely convey being skipped in the round.
+- unclean: shot 0: Narration states 'seis personas' (six people), but only three people appear in the shot.; shot 9: The transition to the engineer is delayed; the sad teal-shirt girl persists across cells 28 and 29 despite the text introducing 'Pero el peor'.; shot 10: Severe continuity jump: cells 31-32 show the brown-shirt cebador while text says 'es el ingeniero', then cell 33 abruptly switches to the white-shirt engineer.; shot 10: 'Mueve la bombilla y tapa todo' is described, but the character merely stands smiling without touching the bombilla.; shot 15: Narration concludes with 'Sin los seis' (without the six), but only four characters are rendered on screen.; shot 1 & 2: Shot 2 repeats the exact static framing and pose of shot 1 with no variation.
 
 ### 0035_tu_abuela_vs_vos (2026-12-05)
 The flat 2D graphic style maintains consistent character design and legible text throughout the reel. However, several shots suffer from jarring prop scaling and disappearing foreground furniture.
@@ -120,9 +126,4 @@ The flat 2D explainer reel maintains a consistent vector art style and successfu
 
 - clean: –
 - unclean: –
-
-### 0029_tu_abuela_cebaba_lento (2026-11-30)
-The pixel-art explainer reel successfully maintains a cohesive 8-bit style with charming characters and props. However, it suffers from missing arm and hand limbs on the floating ball hands, and occasional scale inconsistencies in close-up macro shots.
-- clean: Shot 0: Grandmother holding the gourd correctly with floating hands.; Shot 3: Thermos tilting accurately to pour water over the mate.; Shot 14: Interactive poll UI elements rendered cleanly at the bottom.; Consistent pixel-art color palette and clean outlines on all main characters.; Yellow top captions remain legible and match the spoken text.
-- unclean: Shot 4: Close-up of the mate cross-section lacks physical context or hands.; Shot 9: Floating hands appear detached from bodies due to missing arms.; Shot 4: Macro view of the yerba transitions abruptly out of character scale.
 

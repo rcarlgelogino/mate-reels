@@ -1,11 +1,4 @@
 {
- "0034_los_seis_de_toda_ronda": {
-  "first": "2026-12-01",
-  "styles": [
-   "build3d",
-   "flat2d"
-  ]
- },
  "0035_tu_abuela_vs_vos": {
   "first": "2026-12-02",
   "styles": [
@@ -27,6 +20,12 @@
  },
  "0038_nunca_en_casa_ajena": {
   "first": "2026-12-05",
+  "styles": [
+   "build3d"
+  ]
+ },
+ "0039p_pov_tu_viejo_te_ensena_a_cebar": {
+  "first": "2026-12-06",
   "styles": [
    "build3d"
   ]

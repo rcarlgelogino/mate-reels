@@ -114,7 +114,7 @@ say('Ronda treinta: el de Pochi, lavado. Ronda cuarenta: Nico le pasa al jurado 
   { f: 1.4, direction: 'Counter 30 → 40. The jury drinks Nico\'s mate, his eyes turn to stars; the crowd cheers.',
     anim: patio({ people: [nico({ face: 'proud', hold: 'termo' }), pochi({ face: 'sad', hold: 'both' }), jur({ face: 'smile', hold: 'mate' }, [{ u: 0.55, act: 'drink', face: 'sip' }, { u: 0.8, act: null, face: 'starstruck' }]), ...crowd('surprised', [{ u: 0.8, face: 'happy' }])],
       counter: { u0: 0.02, u1: 0.5, from: 30, to: 40, label: 'RONDAS', lin: true },
-      cam3: [{ u: 0, a: 0, r: 3.6, h: 1.2, ax: 0, ay: 0.8, az: -0.2 }, { u: 0.5, on: 'jur.head', a: 0, r: 1.9, h: 0, ax: 0, ay: -0.2, az: 0, dur: 0.4 }],
+      cam3: [{ u: 0, on: 'jur.head', a: 0, r: 4.2, h: 0.1, ax: 0, ay: -0.6, az: 0 }, { u: 0.5, on: 'jur.head', a: 0, r: 4.2, h: 0.1, ax: 0, ay: -0.6, az: 0 }, { u: 0.75, on: 'jur.head', a: 0, r: 1.9, h: 0, ax: 0, ay: -0.2, az: 0, dur: 0.25 }],
       fx: [{ kind: 'stars', u0: 0.8, u1: 1, at: 'jur.head' }],
       sounds: [{ u: 0.05, type: 'tick' }, { u: 0.3, type: 'tick' }, { u: 0.8, type: 'lib:correct_1', gain: 0.6 }] }) });
 

@@ -3097,8 +3097,10 @@ E.frame=(T_)=>{
   if(tl.style?.mblur!==false&&!SOFT&&!E._thumb&&!inst.no3d&&inst.camera){ const cp=inst.camera.position, cq=inst.camera.quaternion, pv=E._pc; let mv=0;
     if(pv&&pv.k===k&&Math.abs(T_-pv.T-1/(tl.fps||30))<1e-3) mv=cp.distanceTo(pv.p)/Math.max(0.6,foc3||2)+2*Math.acos(Math.min(1,Math.abs(cq.dot(pv.q))));
     E._pc={k,T:T_,p:cp.clone(),q:cq.clone()};
-    if(mv>0.012){ const span=Math.min(1,mv/0.012)*0.5/(tl.fps||30), n=Math.max(3,Math.min(16,Math.ceil(mv*span*(tl.fps||30)*1500/3))); if(!E._mb){ E._mb=document.createElement("canvas"); E._mb.width=W; E._mb.height=H; } const mb=E._mb.getContext("2d"); mb.globalAlpha=1; mb.drawImage(canvas,0,0);
-      for(let i=1;i<n;i++){ const ts=tt3-span*i/(n-1); render3D(inst,clamp((L-span*i/(n-1))/sh.dur),ts); mb.globalAlpha=1/(i+1); mb.drawImage(canvas,0,0); } mb.globalAlpha=1; inst.update(u,tt3); src3=E._mb; } }
+    if(mv>0.012){ const span=Math.min(1,mv/0.012)*0.5/(tl.fps||30), n=Math.max(3,Math.min(16,Math.ceil(mv*span*(tl.fps||30)*1500/3))); if(!E._mb){ E._mb=document.createElement("canvas"); E._mb.width=W; E._mb.height=H; } if(!E._mb0){ E._mb0=document.createElement("canvas"); E._mb0.width=W; E._mb0.height=H; } E._mb0.getContext("2d").drawImage(canvas,0,0); const mb=E._mb.getContext("2d"); mb.globalAlpha=1; mb.drawImage(canvas,0,0); const cps=[cp.clone()];
+      for(let i=1;i<n;i++){ const ts=tt3-span*i/(n-1); render3D(inst,clamp((L-span*i/(n-1))/sh.dur),ts); cps.push(inst.camera.position.clone()); mb.globalAlpha=1/(i+1); mb.drawImage(canvas,0,0); } mb.globalAlpha=1; inst.update(u,tt3);
+      // a jump (a snap of the tracked point, a key without easing) is not motion: blending it would show a double image, so keep the sharp frame
+      const st=cps.slice(1).map((q,i)=>q.distanceTo(cps[i])), avg=st.reduce((a2,b2)=>a2+b2,0)/st.length; src3=Math.max(...st)>3*avg+1e-4?E._mb0:E._mb; } }
   let z=(sh.zoom||1)*(1+0.05*u)*(1+0.1*Math.pow(1-clamp(L/0.28),3)); let sx=0,sy=0;
   for(const e of E.events.shake){ const d=T_-e; if(d>=0&&d<0.35){ const a=(1-d/0.35)*22; sx+=Math.sin(d*90)*a; sy+=Math.cos(d*77)*a; } }
   const sw=W/z, shh=H/z, c=sh.c||[0.5,0.5]; const x0=clamp(c[0]*W-sw/2,0,W-sw), y0=clamp(c[1]*H-shh/2,0,H-shh);

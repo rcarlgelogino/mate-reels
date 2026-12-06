@@ -2,8 +2,8 @@
 
 ## Active: "Segment" — stick figures in detailed 3D worlds
 Learned from @segmentzerostories (38 reels watched, the December look): 2D figures with a tall rounded body, a thick dark outline and clothing details,
-a round white head with a small face, **thin stick arms and legs with elbows and knees**, cartoon glove hands (fist, point, open, grip) and detailed boots,
-standing in rich 3D worlds. Poses snap quickly from one to the next; walking has wide strides with bent knees and arms swinging against the legs.
+a round white head with a small face, hat or hair, **sleeves in the clothing colour** with a cuff and **mitten gloves** (white by default, thumb out: fist, point, open, grip), **thin dark stick legs** and **front-view ankle boots** (round, coloured, no laces; like the People cards in reel DgfTRs4uOJa),
+standing in rich 3D worlds. Poses snap quickly from one to the next; walking faces the camera: the legs lift in turn (knee out), quick steps, a small sway, arms nearly still.
 
 Rules:
 - Figures are always seen from the front or slightly from the side (they turn to the camera); never profile, never from behind. Move the camera through the world, not around a figure.

@@ -17,9 +17,11 @@ Read those four generators first: they are the quality bar. The Gemini template 
 - Do not repeat topics or agents from the last 10 days: read rotation/sabias.json and docs/sabias/*/ before choosing.
 
 ## Figures: the Segment style (docs/STYLES.md)
-Every person is drawn as a 2D stick figure in the 3D world (thin stick arms and legs, glove hands, boots, thick outline). They always turn to the camera:
+Every person is drawn as a 2D figure in the 3D world (big white head with black oval eyes, egg-shaped body in a costume, black noodle arms with ball hands, noodle legs; see docs/FIGURES.md). They always turn to the camera:
 **never plan profile or back views**; keep cameras in front of people (cam3 `a` within about ±40° of the direction they face) and move the camera through the world.
-Use `pose` for gestures: idle, point, shrug, wave, hip, mate, both, arms_up, facepalm, think, drink, termo, pour, walk. Held things are real 3D objects via `hold` ('mate' | 'termo' | 'both'), `act: 'drink'` and `pour`. A fallen person: `lean: 1.5`. Figures are about 1.5 m tall: a close-up on a head needs r about 2.2–2.8.
+Use `pose` for gestures: idle, point, shrug, wave, hip, mate, both, arms_up, facepalm, think, drink, termo, pour, walk. Held things are real 3D objects via `hold` ('mate' | 'termo' | 'both'), `act: 'drink'` and `pour`. A fallen person: `lean: 1.5`.
+Sizes come from one scale system (docs/FIGURES.md): `look.size` man 1.65 m (default), woman, old, oldwoman, teen, tall, big, kid 1.10 m, small. A head close-up needs r about 1.6–2.8.
+Faces (docs/FIGURES.md) include rage (red face), cry (tears), dead (X eyes), dizzy, love, starstruck, sleepy, scream — use them for the gags.
 
 ## What you can use (engine/engine.js, template stage3d; look at the four examples for exact syntax)
 Worlds: `casita` (dollhouse kitchen; options `noTruck`, `volcano`, `sunDisc`, `agentKind: bomba|meteorito|tsunami|tornado` with `agent:[{u,ak,ab}]` keys, `pile:{n,u0,u1}` field of gourds, `breakAt` walls break, `truck:[{u,tz}]`),

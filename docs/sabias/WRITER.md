@@ -16,6 +16,11 @@ Read those four generators first: they are the quality bar. The Gemini template 
 - End: "Seguime para más datos de mate." 15–30 s. A new picture every 1–2 s. At least one laugh.
 - Do not repeat topics or agents from the last 10 days: read rotation/sabias.json and docs/sabias/*/ before choosing.
 
+## Figures: the Segment style (docs/STYLES.md)
+Every person is drawn as a 2D stick figure in the 3D world (thin stick arms and legs, glove hands, boots, thick outline). They always turn to the camera:
+**never plan profile or back views**; keep cameras in front of people (cam3 `a` within about ±40° of the direction they face) and move the camera through the world.
+Use `pose` for gestures: idle, point, shrug, wave, hip, mate, both, arms_up, facepalm, think, drink, termo, pour, walk. Held things are real 3D objects via `hold` ('mate' | 'termo' | 'both'), `act: 'drink'` and `pour`. A fallen person: `lean: 1.5`. Figures are about 1.5 m tall: a close-up on a head needs r about 2.2–2.8.
+
 ## What you can use (engine/engine.js, template stage3d; look at the four examples for exact syntax)
 Worlds: `casita` (dollhouse kitchen; options `noTruck`, `volcano`, `sunDisc`, `agentKind: bomba|meteorito|tsunami|tornado` with `agent:[{u,ak,ab}]` keys, `pile:{n,u0,u1}` field of gourds, `breakAt` walls break, `truck:[{u,tz}]`),
 `patio` (family patio, round table, chairs from `seats`, dog `dogUp`), `represa` (Yacyretá dam, `agent` ak 0..1: gate bursts, pouring water, breaking wave),

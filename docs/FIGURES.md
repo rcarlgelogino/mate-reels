@@ -1,6 +1,7 @@
-# Figure system (Segment stick figures), 2026-12-06
+# Figure system (Ricks look), 2026-12-07
 
-Code: `segPerson()`, `SEGSIZE`, `STICKFACE`, `SEGPOSE` in engine/engine.js; used by every person in template `stage3d` (unless `figures: 'toon'`).
+Code: `segPerson()`, `SEGSIZE`, `STICKFACE`, `SEGHAND` in engine/engine.js; every person in template `stage3d` is drawn this way (there is no other figure type).
+Check any change with the lab: `node scripts/lab.js [outDir] [--video]` (fixed test reel: poses, grips, pour, drink, faces, effects, walking).
 
 ## Scale: one system for everyone
 - Every figure stands on a plane of the same height, **2.3 m = 1024 canvas px (445 px per metre)**. Each figure is drawn at its real height, so the sizes always match each other and the 3D world.
@@ -29,12 +30,12 @@ Code: `segPerson()`, `SEGSIZE`, `STICKFACE`, `SEGPOSE` in engine/engine.js; used
 - **Arms:** black noodle arms with black ball hands. A pointing hand has a short finger stroke.
 - **Legs and feet:** black noodle legs with small black feet.
 - **Material:** a matte card (no shine), slightly self-lit (emissive 0.3). Bloom only catches real highlights (lava, sparks), never the white heads, so black stays black.
-- The older glove-and-boot look is still available with `look.figLook: 'seg'`.
 
 - **World:** toon-shaded (3 light steps) with dark ink lines around every object and figure (`ink: false` switches it off for a shot).
 
 ## Camera finish
-- **Shot sizes** (cam3 key `shot`, measured on Ricks Clips): `wide` (place), `full` (whole figure, about 45 % of the frame height), `two` (two people), `medium` (waist up), `close` (face), `insert` (the object in the hand). Use them with `on: '<id>.head'` or `'<id>.mate'`; extra keys (`a`, `r`, `h`, `ax`) override the preset. About 40 % of the shots should be wide or full; face close-ups only for punchlines. Push-ins take about 0.25 s (`dur`), cuts every 1.5–2.5 s.
+- **Shot sizes** (cam3 key `shot`, measured on Ricks Clips): `wide` (place), `full` (whole figure, about 45 % of the frame height), `two` (two people), `medium` (waist up), `close` (face), `insert` (the object in the hand), `low` (low hero angle, the figure towers), `ground` (camera on the ground, following an object).
+- **Ricks camera grammar:** establishing shots from 2–3 m high with figures at 10–15 % of the frame height; low hero angles for power (a king, a decision); ground-level follows of objects; interiors at eye or chest height with figures at 40–50 %; over-the-shoulder shots with the near figure soft in the foreground. Hold a cam key before a push (`{u:0.6, same as u:0}`) so the move starts on cue. Use them with `on: '<id>.head'` or `'<id>.mate'`; extra keys (`a`, `r`, `h`, `ax`) override the preset. About 40 % of the shots should be wide or full; face close-ups only for punchlines. Push-ins take about 0.25 s (`dur`), cuts every 1.5–2.5 s.
 - **Depth of field** on every story camera (`cam3`): the background goes soft. Use `dof: 0` to switch it off for a shot.
 - **Motion blur** like a real shutter, only when the camera moves fast (whip pans, quick swings). Still shots render at the same speed as before. It is skipped on the GitHub software renderer.
 
@@ -46,7 +47,9 @@ Three kinds, never mixed up:
   - `sparks`: tiny glowing dots in ballistic arcs; options `n`, `speed`, `rate`, `size`, `color`.
   - `smoke`: soft dark smoke above a fire; options `size`, `rate`, `drift`, `color`.
   - `stream`: a glossy liquid (with `glow` for lava).
-  - `drops`, `bubbles`, `flood` spray.
+  - `bubbles`: small glossy bubbles (clear inside, light rim, white glint) rising from the anchor; options `n`, `size` (m, default 0.018), `spread`, `rise`, `speed`. `bigbubble`: one big one.
+  - `drops`, `flood` spray.
+  - `sparkle`: a four-point glint; `size` (m, default 0.25 is for wide shots; use 0.06–0.08 on an insert).
 - **Comic marks on a figure stay flat 2D:** `sweat` (an outlined light-blue drop at the temple), tears, steam, the rage vein (faces).
 - Sprites and soft effects are left out of the ambient-occlusion pass (no dark squares behind them).
 
@@ -66,15 +69,23 @@ determined, disgusted, sip, sleepy (zzz), dead (X eyes), dizzy (spiral eyes), lo
 - **Walking** (`walk: true` or `pose: 'walk'`): the figure faces the camera, the legs lift in turn with the knee out, quick steps, a small sway. Another pose can be combined with walking (for example holding the mate).
 - **Fallen:** `lean: 1.5`. **Jumping:** `jump: <height>`.
 
-## Holding 3D objects
-- `hold: 'mate' | 'termo' | 'both'`, `act: 'drink'`, `pour: 0..1`.
-- The real 3D object sits between the figure and a second, front layer. That front layer carries the gripping hand, so the hand lies *over* the object. It is perspective-corrected, so it lines up from any camera angle.
-- **mate:** in the right hand at the chest.
-- **drink:** the mate is held up near the mouth.
-- **termo:** in the left hand, hanging low at the side.
-- **both:** mate in the right hand, termo in the left.
-- **pour:** the termo tilts around the hand.
+## Holding things (drawn in the figure, like Ricks Clips)
+- `hold: 'mate' | 'termo' | 'both'`, `act: 'drink'`, `pour: 0..1`, `mateEmpty`, `mateNoBomb`, `mateGlow`, `termoColor` (or `look.termo`).
+- Mate and termo are drawn on the figure card in the same ink-and-cel language as the figure, then the ball hand is drawn over the grip. So the hand always sits exactly on the object, from any camera, also while walking.
+- **mate:** cupped in the right hand from the lower outer side, in front of the chest. A held gourd never hangs: whatever the pose, a resting right hand that holds it goes to the chest.
+- **drink:** the gourd comes up and the bombilla tip reaches the lips; the head tips back.
+- **termo:** in the left hand, hanging at the side, gripped a little below the middle; a label band, never dots (dots read as hands).
+- **pour:** the termo hand comes up over the gourd and the termo turns around the hand, **only once the hand has arrived**.
+- **Picking up:** when a hold starts, the thing pops into the hand (0.18 s, small overshoot).
+- Anchors for effects and cameras: `<id>.mate` (rim of the gourd), `<id>.spout`, `<id>.L`, `<id>.R`, `<id>.head`, `<id>.mouth`. A world point is `[x, y, z]` in metres.
 
 ## Rules
 - Figures are seen from the front or slightly from the side (cameras within about ±40°). Move the camera through the world, not around a figure.
 - One figure system for all reels: no other figure styles in the daily reels (archived styles: docs/STYLES.md).
+
+## History kit (2026-12-07, for history reels like Ricks Clips)
+- **Worlds:** `mision` (Jesuit mission: red earth, sandstone church with niches and statues, bell tower, white arcades with tile roofs, yerba rows with fences, sacks, barrels, ox cart, well, palms, flowers, hills; agent `ak` 0..1 = the jungle eats the rows), `invernadero` (1890s iron-and-glass greenhouse: shelves of pots, hanging baskets, palms, desk with books and lamp, stove), `palacio` (royal court: damask walls, portraits, windows with curtains, columns, banners, throne under a canopy, chandeliers, armour, chequered marble, carpet).
+- **Props** (`props:[{id, kind, keys:[{u, px, py, pz, s3, at, ...}]}]`, world placement in metres, `s3` scale): bird (`xray`, `soft` 0..1, `peck`, `fly`), seed, seeds, pot (`grow` 0..1), magnifier, chest (`text`), scroll (`text`, `|` = new line), hammer, machete, caca, cookpot, sign (`text`, `w`, `wall`, `bg`, `fg`).
+- **Costumes:** hats `jesuit`, `bombin`, `crown` (plus `boina`, `sombrero`), `collar`, `dress` (a long robe when it equals the shirt).
+- Sets must be **full**: textured walls and ground, clutter on every edge, something in the far background. An empty plane reads as unfinished.
+

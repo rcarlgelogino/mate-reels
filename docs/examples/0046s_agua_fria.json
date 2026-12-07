@@ -841,8 +841,9 @@
                     "px": 0.75,
                     "pz": 0.35,
                     "face": "laugh",
-                    "hold": "mate",
-                    "pose": "point"
+                    "hold": "termo",
+                    "pose": "point",
+                    "talk": true
                   }
                 ]
               },

@@ -56,7 +56,7 @@ Respondé SOLO con JSON: {"topics":[{"kind":"recomendable","id":"<slug corto sin
     J.id = (J.id || 'tema').toLowerCase().replace(/[^a-z0-9_]+/g, '_').slice(0, 40); const name = 'sabias_' + J.id; const work = path.join(ROOT, 'work', name); fs.mkdirSync(work, { recursive: true });
     if (J.topic) fs.writeFileSync(path.join(work, 'topic.json'), JSON.stringify(J.topic, null, 1));
     fs.writeFileSync(path.join(work, 'script.json'), JSON.stringify(J.script, null, 1));
-    let r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/make.js'), path.join(work, 'script.json'), work, '--style', 'build3d'], { stdio: 'inherit' });
+    let r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/make.js'), path.join(work, 'script.json'), work], { stdio: 'inherit' });
     if (r.status === 0) r = spawnSync(process.execPath, [path.join(ROOT, 'pipeline/build.js'), path.join(work, 'spec.json')], { stdio: 'inherit', timeout: 150 * 60 * 1000 });
     const mp4 = path.join(work, 'final.mp4'); if (r.status !== 0 || !fs.existsSync(mp4)) { line('- ❌ ¿Sabías que? ' + J.id + ' (' + J.src + '): build failed'); continue; }
     const out = String(n++).padStart(2, '0') + '_' + name; fs.copyFileSync(mp4, path.join(OUT, out + '.mp4'));

@@ -14,7 +14,7 @@ const EL = require('./eleven'); const GEM = require('./gemini');
 const specPath = path.resolve(process.argv[2] || ''); if (!fs.existsSync(specPath)) { console.error('usage: node pipeline/build.js <spec.json>'); process.exit(2); }
 const SHEET_ONLY = process.argv.includes('--sheet-only');
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf8')); const OUT = path.dirname(specPath);
-// style presets: spec.preset = 'flat2d' loads styles/flat2d.json; the spec's own values win
+// style preset: spec.preset = 'ricks' loads styles/ricks.json; the spec's own values win
 if (spec.preset) { const pf = path.join(ROOT, 'styles', spec.preset + '.json'); if (!fs.existsSync(pf)) { console.error('unknown preset ' + spec.preset); process.exit(2); }
   const pr = JSON.parse(fs.readFileSync(pf, 'utf8')); spec.style = { ...(pr.style || {}), ...(spec.style || {}) }; for (const [k, v] of Object.entries(pr.spec || {})) if (spec[k] === undefined) spec[k] = v; }
 const log = (...a) => { const l = `[${new Date().toISOString().slice(11, 19)}] ${a.join(' ')}`; console.log(l); fs.appendFileSync(path.join(OUT, 'build.log'), l + '\n'); };
@@ -121,13 +121,7 @@ async function render(tl) {
     const page = await browser.newPage(); page.on('pageerror', e => log('pageerror', e.message)); page.on('console', m => { if (m.type() === 'error') log('console', m.text()); });
     await page.goto(`http://127.0.0.1:${port}/engine/index.html${spec.wide ? '?wide=1' : ''}`, { waitUntil: 'load' }); await page.waitForFunction('window.__engineReady===true', { timeout: 60000 });
     const gpu = await page.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'unknown'; }); log('gpu', gpu);
-    // spec checks (never block): an empty picture gets the people of the shot before; a shot that repeats the one before gets another camera
-    const specFix = {}; { const note = (k, i) => (specFix[k] = specFix[k] || []).push(i); let prev = null;
-      tl.shots.forEach((sh, i) => { const p = sh.p || {}; const ppl = (p.people || []).length, cast = (p.cast || []).length;
-        const empty = (sh.tpl === 'build' && !ppl && !p.stage && !p.board && !p.stunt && !p.hero && !p.pov) || (sh.tpl === 'flat' && !ppl && !(p.objs || []).length && !(p.labels || []).length && !p.map) || (sh.tpl === 'pix' && !cast && !p.big && !p.board && !p.map && !p.lit && p.place !== 'poros');
-        if (empty && prev && prev.tpl === sh.tpl) { const pp = prev.p || {}; if (sh.tpl === 'pix' && (pp.cast || []).length) { p.cast = JSON.parse(JSON.stringify(pp.cast)); note('empty_filled', i); } else if ((pp.people || []).length) { p.people = JSON.parse(JSON.stringify(pp.people)); note('empty_filled', i); } else note('empty', i); }
-        if (prev && prev.tpl === sh.tpl && sh.tpl === 'build') { const a = JSON.stringify({ ...prev.p, seed: 0 }), c = JSON.stringify({ ...p, seed: 0 }); if (a === c) { p.cam = { push: 'orbit', orbit: 'push', low: 'push', drone: 'push', diorama: 'push', face: 'push', follow: 'low', crash: 'orbit' }[p.cam] || 'push'; note('repeat_recam', i); } }
-        prev = sh; }); if (Object.keys(specFix).length) log('spec checks', JSON.stringify(specFix)); }
+    const specFix = {}; // (the old per-template spec checks are gone with the old templates)
     const info = await page.evaluate(t => window.__engine.init(t), tl);
     const mids = tl.shots.map(s => +(s.start + s.dur * 0.6).toFixed(3));
     const sheet = await page.evaluate(ts => window.__engine.sheet(ts, 5), mids); fs.writeFileSync(path.join(OUT, 'sheet.png'), Buffer.from(sheet.split(',')[1], 'base64'));

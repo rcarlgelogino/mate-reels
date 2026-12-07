@@ -55,7 +55,7 @@ say('Este año se anota Nico, quince años, con un termo de agua de la heladera.
 // 5 doubter line
 say('Pochi se ríe: ¿Agua fría? Nene, esto es un mate, no un tereré.', 'funny',
   { f: 1.1, direction: 'Close on Pochi laughing, pointing at the termo; slide sideways to Nico, unbothered.',
-    anim: patio({ people: [nico({ face: 'bored' }), pochi({ face: 'laugh', pose: 'point', hold: 'mate' }), jur({ face: 'laugh' }), ...crowd('laugh')],
+    anim: patio({ people: [nico({ face: 'bored' }), pochi({ face: 'laugh', pose: 'point', hold: 'termo', talk: true }), jur({ face: 'laugh' }), ...crowd('laugh')],
       cam3: [{ u: 0, on: 'pochi.head', a: -25, r: 2.0, h: -0.05, ax: 0, ay: -0.15, az: 0 }, { u: 0.65, on: 'pochi.head', a: -25, r: 2.0 }, { u: 1, on: 'nico.head', a: 20, r: 2.2, dur: 0.35 }],
       sounds: [{ u: 0.15, type: 'lib:huh_cat_1', gain: 0.5 }] }) });
 

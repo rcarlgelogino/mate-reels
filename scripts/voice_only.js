@@ -1,10 +1,10 @@
-// Records only the Charon voice for a script (no video): node scripts/voice_only.js <script.json> [style]
+// Records only the Charon voice for a script (no video): node scripts/voice_only.js <script.json>
 // Writes voice/<id>/take.wav + take.wav.json (Gemini take + Whisper word times). A local build then uses it with spec.takeFile,
 // so the video renders here on the PC and only the voice comes from GitHub (where GEMINI_API_KEY lives).
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const ROOT = path.join(__dirname, '..'); const src = path.resolve(process.argv[2]); const style = process.argv[3] || 'build3d';
+const ROOT = path.join(__dirname, '..'); const src = path.resolve(process.argv[2]);
 const work = path.join(ROOT, 'work', 'voice_only'); fs.mkdirSync(work, { recursive: true });
-execFileSync('node', [path.join(ROOT, 'scripts/make.js'), src, work, '--style', style], { stdio: 'inherit' });
+execFileSync('node', [path.join(ROOT, 'scripts/make.js'), src, work], { stdio: 'inherit' });
 const spec = JSON.parse(fs.readFileSync(path.join(work, 'spec.json'), 'utf8'));
 const out = path.join(ROOT, 'voice', spec.id); fs.mkdirSync(out, { recursive: true });
 (async () => { const GEM = require(path.join(ROOT, 'pipeline/gemini.js'));

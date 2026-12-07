@@ -19,6 +19,7 @@ Every improvement request the user sends is counted here, with the topic it belo
 | 11-23 | 7 | critical review, arms (2x), linear growth |
 | 11-24 | 3 | last pixel reel, last 3D reel, measure progress |
 | 11-25 | 8 | still very unhappy; cause = rules + scripts; scripts must detail every movement and background; rules fight the script (one person shown for several, one background) ; first stage reel: faces a bit strange, object interactions bad, object sizes odd, background needs more detail |
+| 12-07 | 4 | backgrounds too empty (history sheet), old movement patterns and effects still used, figure movement unclean (termo floating, arms not on objects, grey bubbles), clean up folders/files/code |
 | **total** | **71** | |
 
 ## Topics that keep coming back (no fix held)
@@ -52,3 +53,6 @@ Small gain (+21 % views, +1.9 s watch time), but the two outliers (primer mate 9
 | 11-24 | subtitles end on small words, single words | engine: a line never ends on la/de/que/a/cada …, a lone last word joins the line before, focus frames never on small words; pixel shrinks to one line before wrapping | bench captions (story, list, tiles) | yes: "tres segundos para decidir", "tapada con el pulgar" in one line |
 | 11-24 | particles in the air (3D) | butterflies and motes off (`AMBIENT=false`); effects on actions stay | not in the bench places (indoor); check the next 3D patio/meadow upload | open |
 | 11-24 | safe zone | object labels and pixel tags are clamped into SAFE; pixel compare uses a still, whole-frame camera | next pixel compare in an upload | open |
+
+| 12-07 | object interaction / hands not on objects (asked again: 11-13, 11-16, 11-17 3x, 11-25, 12-07) | held mate and termo are drawn in the figure card, the ball hand over the grip; the 3D objects + front hand layer are deleted; a held gourd stays at the chest, also while walking; pick-up pops in | `node scripts/lab.js <dir> --video` (sheet: sostener, tomar y cebar, cerca, cebar cerca, caminar; motion.png: pick up, drink, pour) | yes in the lab; check the next posted reel |
+| 12-07 | old style leaking into the new look | all old templates, figure types, styles, workflows and tools removed (engine 890 KB → 360 KB); one path: shooting script → stage3d | 0046s, 0047s and a ¿Sabías que? reel render without errors | yes |

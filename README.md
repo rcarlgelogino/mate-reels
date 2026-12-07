@@ -1,21 +1,23 @@
-# Mate reels (automated)
+# Mate reels (@todo.de.mate)
 
-Builds Spanish (rioplatense) Instagram reels about mate: 3D/2D scenes rendered with Three.js in headless Chrome, voice by Gemini TTS (voice Charon, Edge TTS fallback), captions from local Whisper word timings, music and SFX mixed with ffmpeg.
+Spanish (rioplatense) Instagram reels about mate in **one look: the Ricks Clips craft** (white-headed 2D figures on cards in toon-shaded,
+ink-lined 3D worlds). Three.js renders in headless Chrome, the voice is Gemini TTS (Charon), captions come from Whisper word timings, music and SFX are mixed with ffmpeg.
+
+## How a reel is made
+1. A **shooting script** (`docs/DIRECTING.md`): every sentence, every shot with its `anim` track (people, poses, held things, props, effects, camera). Generators live in `docs/examples/` and `docs/sabias/<day>/`.
+2. `node scripts/make.js <script.json> <outDir> [--build]` turns it into a spec (template `stage3d`, preset `styles/ricks.json`); `--build` renders it.
+3. `node pipeline/build.js <spec.json> [--sheet-only]` renders (voice, timeline, frames, mix). `--sheet-only` gives the contact sheet in seconds.
+4. `node scripts/check_script.js <script.json>` checks a script before rendering.
+
+## Design work
+- Look rules: `docs/FIGURES.md` (figures, grips, movement, effects, camera). Archived styles: `docs/STYLES.md`.
+- **Lab:** `node scripts/lab.js [outDir] [--video]` renders a fixed test reel (every pose, grip, pour, drink, face, effect, walking) for before/after checks of any change.
+- Engine: `engine/engine.js` (template `stage3d`, figures `segPerson`, worlds `s3<name>`, props `s3prop`, effects in the stage3d fx block).
 
 ## Daily automation (GitHub Actions)
-- `.github/workflows/daily-reels.yml` runs every day at 08:30 UTC (after the Gemini quota reset) and builds the next 3 specs from `queue/`.
-- Finished videos + captions are published as a **GitHub release** ("Reels YYYY-MM-DD"); built specs move to `done/<date>/`.
-- Manual run: Actions → daily-reels → *Run workflow* (option `test` builds `samples/test_reel.json` only).
+- `daily-reels.yml`: the two daily "¿Sabías que…?" reels (`scripts/sabias_daily.js`, writer rules `docs/sabias/WRITER.md`), published as a GitHub release.
+- `publish-reels.yml` posts at the slots (trigger file `trigger/post.txt`), `voice-only.yml` records only the Charon voice for a local render (`trigger/voice.txt`), `insights.yml` reads the numbers.
+- Secret `GEMINI_API_KEY` in the repository settings; locally in `.env` (never committed).
 
-## Layers (content and look are separate)
-- **Scripts** in `queue/`: what the reel says and shows, style-neutral (`docs/SCRIPT.md`).
-- **Watch-time rules**: `docs/WATCHTIME.md`, apply to every script.
-- **Styles** in `styles/`: `<name>.json` look + `<name>.js` translator. The active one is set in `styles/active.json` (one word). Current: `flat2d`.
-- Local test: `node scripts/make.js samples/script_cebador.json --build`.
-
-## Setup
-- Repository secret `GEMINI_API_KEY` (Settings → Secrets and variables → Actions). Free tier: 10 requests/day, 1 request per reel. Never enable billing.
-- Add reel scripts to `queue/` (format: `docs/SCRIPT.md`), named `0001_topic.json`, `0002_...` so they build in order. Raw render specs (`SPEC.md`) also work.
-
-## Local
-`npm ci --prefix tools` then `node pipeline/build.js <spec.json>` (key in `.env` as `GEMINI_API_KEY=...`).
+## Local setup
+`npm ci --prefix tools`, then the commands above.

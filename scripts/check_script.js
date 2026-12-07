@@ -1,7 +1,7 @@
 // Static check of a 3D shooting script (no rendering): node scripts/check_script.js <script.json> [...]
 // Used by the "¿Sabías que?" writer routine (docs/sabias/WRITER.md) before it pushes. Prints every problem; exit 1 if any.
 const fs = require('fs'), path = require('path'); const ROOT = path.join(__dirname, '..');
-const WORLDS = ['casita', 'patio', 'represa', 'yerbal', 'mapa', 'cancha'];
+const WORLDS = ['casita', 'patio', 'represa', 'yerbal', 'mapa', 'cancha', 'mision', 'invernadero', 'palacio'];
 const FACES = 'neutral smile happy laugh proud sly surprised shock scream angry outraged rage sad worried scared confused disgusted derp dizzy starstruck sip suck determined cry crylaugh mindblown bored pain love wink crazy sleepy'.split(' ');
 const FX = ['stream', 'bubbles', 'bigbubble', 'stars', 'notes', 'wavy', 'sparkle', 'sweat', 'drops', 'lump', 'burst', 'debris', 'flood', 'rocket', 'puff', 'fire', 'sparks', 'smoke'];
 const BUILTIN = ['whoosh', 'hit', 'boomSoft', 'snap', 'pop', 'popBig', 'beep', 'shutter', 'tick', 'ding', 'buzz', 'sparkle', 'blip', 'rise', 'suck', 'bag', 'swish', 'rustle', 'pour', 'hiss', 'shake', 'clink', 'clank', 'birds'];
@@ -30,7 +30,7 @@ for (const file of process.argv.slice(2)) {
       (a.sounds || []).forEach(s => { const t = String(s.type || 'pop'); if (t.startsWith('lib:')) { if (!libs.has(t.slice(4))) E(`${w}: sound ${t} not in assets/sfx`); } else if (!BUILTIN.includes(t)) E(`${w}: sound "${t}" unknown`); });
       (a.labels || []).forEach(L => { if (!L.text) E(`${w}: label without text`); else if (L.text.length > 28) E(`${w}: label "${L.text}" longer than 28`); if (L.at == null && !L.xy) E(`${w}: label "${L.text}" needs at or xy`); });
       if (a.counter && !(typeof a.counter.to === 'number')) E(`${w}: counter.to must be a number`); if (a.gauge && !(typeof a.gauge.to === 'number')) E(`${w}: gauge.to must be a number`); }); });
-  try { require(path.join(ROOT, 'styles', 'stage2d.js')).toSpec(j, 'build3d'); } catch (e) { E('cannot be turned into a spec: ' + e.message); }
+  try { require(path.join(ROOT, 'styles', 'shooting.js')).toSpec(j); } catch (e) { E('cannot be turned into a spec: ' + e.message); }
   if (!fb) console.log(`${path.basename(file)}: ok (${segs.length} segments, ~${secs.toFixed(0)} s)`);
 }
 process.exit(bad ? 1 : 0);

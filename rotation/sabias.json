@@ -124,5 +124,19 @@
   "src": "claude",
   "label": "¿Sabías que para armar una ronda de mate lo recomendable es tres o cuatro amigos y no la Bombonera llena?",
   "id": "ronda_bombonera"
+ },
+ {
+  "day": "2026-12-07",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si le decís a tu abuela Nélida que su mate está lavado,",
+  "id": "abuela_testamento"
+ },
+ {
+  "day": "2026-12-07",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para calentar el agua del mate lo recomendable es la hornalla de la cocina y no la llama olímpica?",
+  "id": "llama_olimpica"
  }
 ]

@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'); const ROOT = path.join(__dirname, '..');
 const WORLDS = ['casita', 'patio', 'represa', 'yerbal', 'mapa', 'cancha'];
 const FACES = 'neutral smile happy laugh proud sly surprised shock scream angry outraged rage sad worried scared confused disgusted derp dizzy starstruck sip suck determined cry crylaugh mindblown bored pain love wink crazy sleepy'.split(' ');
-const FX = ['stream', 'bubbles', 'bigbubble', 'stars', 'notes', 'wavy', 'sparkle', 'sweat', 'drops', 'lump', 'burst', 'debris', 'flood', 'rocket'];
+const FX = ['stream', 'bubbles', 'bigbubble', 'stars', 'notes', 'wavy', 'sparkle', 'sweat', 'drops', 'lump', 'burst', 'debris', 'flood', 'rocket', 'puff', 'fire', 'sparks', 'smoke'];
 const BUILTIN = ['whoosh', 'hit', 'boomSoft', 'snap', 'pop', 'popBig', 'beep', 'shutter', 'tick', 'ding', 'buzz', 'sparkle', 'blip', 'rise', 'suck', 'bag', 'swish', 'rustle', 'pour', 'hiss', 'shake', 'clink', 'clank', 'birds'];
 const libs = new Set(fs.readdirSync(path.join(ROOT, 'assets', 'sfx')).map(f => f.replace(/\.wav$/, '')));
 let bad = 0;

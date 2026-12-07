@@ -19,7 +19,8 @@ Read those four generators first: they are the quality bar. The Gemini template 
 ## Figures: the Segment style (docs/STYLES.md)
 Every person is drawn as a 2D figure in the 3D world (big white head with black oval eyes, egg-shaped body in a costume, black noodle arms with ball hands, noodle legs; see docs/FIGURES.md). They always turn to the camera:
 **never plan profile or back views**; keep cameras in front of people (cam3 `a` within about ±40° of the direction they face) and move the camera through the world.
-Use `pose` for gestures: idle, point, shrug, wave, hip, mate, both, arms_up, facepalm, think, drink, termo, pour, walk. Held things are real 3D objects via `hold` ('mate' | 'termo' | 'both'), `act: 'drink'` and `pour`. A fallen person: `lean: 1.5`.
+Use `pose` for gestures: idle, point, shrug, wave, hip, mate, both, arms_up, facepalm, think, drink, termo, pour, give, walk. Add `talk: true` on the key of whoever is speaking (beat gestures). Arms move like human arms with intended-use grips (docs/FIGURES.md), so only give poses and holds, never raw arm angles.
+Camera keys can use `shot`: wide, full, two, medium, close, insert (see docs/FIGURES.md, "Camera finish"); about 40 % wide or full, face close-ups only for punchlines, push-ins of about 0.25 s, a cut every 1.5–2.5 s. Held things are real 3D objects via `hold` ('mate' | 'termo' | 'both'), `act: 'drink'` and `pour`. A fallen person: `lean: 1.5`.
 Sizes come from one scale system (docs/FIGURES.md): `look.size` man 1.65 m (default), woman, old, oldwoman, teen, tall, big, kid 1.10 m, small. A head close-up needs r about 1.6–2.8.
 Faces (docs/FIGURES.md) include rage (red face), cry (tears), dead (X eyes), dizzy, love, starstruck, sleepy, scream — use them for the gags.
 
@@ -30,7 +31,8 @@ Worlds: `casita` (dollhouse kitchen; options `noTruck`, `volcano`, `sunDisc`, `a
 People: `{id, look:{skin,hair,hairStyle:short|curly|bun|ponytail,hat:boina|sombrero|cap|hardhat,hatColor,mustache,scarf,glasses,shirt,pants}, keys:[{u,px,pz,faceTo,sit,s,hold:'mate'|'termo'|'both',L,R (arm targets [x,y] or an anchor like 'vos.mate'),face,look,act:'drink',suck,lean (1.5 = fallen),bow,jump,hshake,nod,pour,termoColor,mateEmpty,mateNoBomb,mateGlow,wiggleL}]}`.
 Faces: neutral smile happy laugh proud sly surprised shock scream angry rage sad worried scared confused disgusted derp dizzy starstruck sip suck determined cry.
 Anchors: `<id>.head .mouth .mate .spout .L .R`, `valve`, `crater`, `agent`, `agent.label`, `sun`.
-Effects (`fx`): stream (glow for lava), bubbles, stars, sweat, drops (color, size), burst (colors, dir), debris, flood (moving water), rocket (bombilla shoots up), sparkle, notes.
+Effects (`fx`): stream (glow for lava), bubbles, stars, sweat, drops (color, size), burst (colors, dir), debris, flood (moving water), rocket (bombilla shoots up), sparkle, notes,
+puff (cartoon smoke cloud for explosions, bangs, a figure that vanishes), fire (cartoon flames with glow), sparks (glowing sparks), smoke (soft dark smoke over a fire). Rules: docs/FIGURES.md "Effects".
 On screen: `labels:[{u0,u1,text,at|xy,dy,big}]` (black pills), `counter:{u0,u1,from,to,unit,prefix,label,lin}`, `gauge:{u0,to,max,unit}`, `rewind:{u0,u1}`, `flash`, `freeze`, `vote`, `shake`.
 Camera: `cam3:[{u,a,r,h,ax,ay,az,on:'<anchor>'}]` (with `on`, h is relative to the anchor).
 Sounds: `sounds:[{u,type:'lib:<name>',gain}]` with the files in assets/sfx (ls it), plus built-ins pour, pop, tick, ding, whoosh, swish.

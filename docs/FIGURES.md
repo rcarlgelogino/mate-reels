@@ -69,9 +69,9 @@ determined, disgusted, sip, sleepy (zzz), dead (X eyes), dizzy (spiral eyes), lo
 - **Walking** (`walk: true` or `pose: 'walk'`): the figure faces the camera, the legs lift in turn with the knee out, quick steps, a small sway. Another pose can be combined with walking (for example holding the mate).
 - **Fallen:** `lean: 1.5`. **Jumping:** `jump: <height>`.
 
-## Holding things (drawn in the figure, like Ricks Clips)
+## Holding things: real 3D objects in the hand (as in Ricks Clips)
 - `hold: 'mate' | 'termo' | 'both'`, `act: 'drink'`, `pour: 0..1`, `mateEmpty`, `mateNoBomb`, `mateGlow`, `termoColor` (or `look.termo`).
-- Mate and termo are drawn on the figure card in the same ink-and-cel language as the figure, then the ball hand is drawn over the grip. So the hand always sits exactly on the object, from any camera, also while walking.
+- Mate and termo are **real 3D objects** (toon, ink lines), placed exactly at the hand point of the figure card, their back touching the card. The ball hand over the grip is a small black 3D ball in front of the object, so the hand sits on the object from any camera, also while walking. Never replace them with drawn objects (user, 2026-12-07: "3D objects were wanted, like Ricks style").
 - **mate:** cupped in the right hand from the lower outer side, in front of the chest. A held gourd never hangs: whatever the pose, a resting right hand that holds it goes to the chest.
 - **drink:** the gourd comes up and the bombilla tip reaches the lips; the head tips back.
 - **termo:** in the left hand, hanging at the side, gripped a little below the middle; a label band, never dots (dots read as hands).

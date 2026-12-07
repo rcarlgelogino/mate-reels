@@ -612,7 +612,7 @@ function s3prop(kind,o={}){ const g=new THREE.Group(); let top=V(0,0.3,0), h=0.3
     const lt=s3tex(256,256,(c,w,hh)=>{ c.fillStyle='#fffaf0'; c.fillRect(0,0,w,hh); c.fillStyle='#ffd83a'; c.beginPath(); c.ellipse(w/2,hh*0.5,w*0.28,hh*0.24,0,0,7); c.fill(); c.fillStyle='#4f9a45'; c.beginPath(); c.ellipse(w*0.66,hh*0.3,w*0.1,hh*0.06,0.5,0,7); c.fill(); }); put(g,mesh(new THREE.CylinderGeometry(0.0665,0.0665,L*0.34,24,1,true,-0.9,1.8),new THREE.MeshStandardMaterial({map:lt,roughness:0.5})),0,L*0.38,0); top=V(0,L,0); h=L; }
   else if(kind==='sponge'){ put(g,mesh(new THREE.BoxGeometry(0.2,0.1,0.13),s3m('#ffd84a',0.9)),0,0.05,0); put(g,mesh(new THREE.BoxGeometry(0.2,0.03,0.13),s3m('#3a9e4a',0.9)),0,0.115,0); for(let i=0;i<8;i++) put(g,mesh(new THREE.SphereGeometry(0.009,8,6),s3m('#c99a1a')),-0.08+(i%4)*0.05,0.03+Math.floor(i/4)*0.035,0.066); top=V(0,0.13,0); h=0.13; }
   else if(kind==='bigsponge'){ put(g,mesh(new THREE.BoxGeometry(0.55,0.34,0.3),s3m('#ffd84a',0.95)),0,0.17,0); for(let i=0;i<22;i++) put(g,mesh(new THREE.SphereGeometry(0.02+prand(i)*0.02,10,8),s3m('#c99a1a')),-0.24+prand(i+3)*0.48,0.03+prand(i+7)*0.28,0.151); h=0.34; }
-  else if(kind==='termo'){ const t=makeTermo(o.color||'#2f9e44'); t.scale.setScalar(0.24); g.add(t); for(const [y,c] of [[0.16,'#ffffff'],[0.22,'#3b82f6']]) put(g,mesh(new THREE.CircleGeometry(0.02,16),s3m(c)),0.02,y,0.049); top=V(0,0.35,0); h=0.35; }
+  else if(kind==='termo'){ const t=makeTermo(o.color||'#2f9e44'); t.scale.setScalar(0.24); g.add(t); { const sz=new THREE.Box3().setFromObject(t).getSize(V(0,0,0)), rr=Math.max(sz.x,sz.z)/2*1.03; put(g,mesh(new THREE.CylinderGeometry(rr,rr,0.05,28,1,true),s3m('#f4f1ea',0.6)),0,0.16,0); } /* a label band, never dots (dots read as hands) */ top=V(0,0.35,0); h=0.35; }
   else if(kind==='phone'){ put(g,new THREE.Mesh(new RoundedBoxGeometry3(0.08,0.16,0.012,0.005),s3m('#22252b',0.3)),0,0,0); const sc=put(g,mesh(new THREE.PlaneGeometry(0.068,0.14),new THREE.MeshStandardMaterial({color:'#bfe3ff',emissive:'#7fc3ff',emissiveIntensity:0.6,roughness:0.2}),false,false),0,0,0.0065); put(g,mesh(new THREE.CylinderGeometry(0.009,0.009,0.004,14),s3m('#0d0f12',0.1)),-0.022,0.058,-0.007).rotation.x=Math.PI/2; const rec=put(g,mesh(new THREE.SphereGeometry(0.007,10,8),new THREE.MeshStandardMaterial({color:'#ff2a2a',emissive:'#ff2a2a',emissiveIntensity:1.2}),false,false),0.022,0.06,-0.007); g.userData.rec=rec; g.scale.setScalar(1.6); top=V(0,0.13,0); h=0.26; }
   else if(kind==='bird'){ // cartoon bird (toucan-like); xray: see-through belly with the seed inside; k.soft 0..1 = the shell softens and cracks
     const C=o.color||'#24242c', bodyM=o.xray?new THREE.MeshStandardMaterial({color:'#9fdcff',emissive:'#4fa8e0',emissiveIntensity:0.3,transparent:true,opacity:0.22,roughness:0.3,depthWrite:false}):s3m(C,0.7); if(o.xray) bodyM.userData.keep=true; // x-ray: a light-blue glass body, so the seed inside reads
@@ -1014,28 +1014,7 @@ function segPerson(g,o,t){ const RK=true /* one look: Ricks */, OL=RK?'#26262b':
   if(o.scarf) S(()=>{ g.ellipse(X,bodyTop+14,bodyW*0.34,22,0,0,7); },o.scarf,6); else if(!o.tshirt) for(const sd of [-1,1]) S(()=>{ g.moveTo(X,bodyTop+8); g.lineTo(X+sd*50,bodyTop+4); g.lineTo(X+sd*24,bodyTop+46); g.closePath(); },lite(o.cardigan||sh,0.2),5);
   // arms: thin sticks from the shoulders, elbow, glove/skin hand
   const hands={}; const glove=o.gloves||'#f6f4ef', cuff=o.cuff||shade(o.cardigan||sh,0.25);
-  const PXM=SEG_PX_M/sc, HELD=side=>!!(RK&&o.held&&(side==='R'?o.held.mate:o.held.termo)), heldOut={}; // local px per metre; which hand holds a drawn object
-  const drawHeld=()=>{ const Hh=o.held; if(!Hh) return; g.lineJoin='round'; g.lineCap='round';
-    const pop=(sec,h)=>{ const x=Math.min(1,(sec??9)/0.18), k=x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2); g.translate(h[0],h[1]); g.scale(Math.max(0.01,k),Math.max(0.01,k)); g.translate(-h[0],-h[1]); }; // a picked-up thing pops into the hand
-    if(Hh.mate&&hands.R){ g.save(); pop(Hh.inM,hands.R); const h=hands.R, rr=0.088*PXM, cx=h[0]-rr*0.5, cy=h[1]-rr*0.3, ry=cy-rr*0.78; // the palm cups the gourd from the lower outer side
-      const body=()=>{ g.beginPath(); g.moveTo(cx-rr*0.55,ry); g.bezierCurveTo(cx-rr*1.18,cy-rr*0.5,cx-rr*1.12,cy+rr*0.98,cx,cy+rr*1.0); g.bezierCurveTo(cx+rr*1.12,cy+rr*0.98,cx+rr*1.18,cy-rr*0.5,cx+rr*0.55,ry); g.closePath(); };
-      body(); g.fillStyle=Hh.glow?'#8dff5a':'#e8843c'; g.fill(); g.save(); body(); g.clip(); g.fillStyle='rgba(110,35,10,0.25)'; g.beginPath(); g.ellipse(cx+rr*0.6,cy+rr*0.3,rr*0.75,rr*1.0,0,0,7); g.fill();
-      g.fillStyle='rgba(255,255,255,0.4)'; g.beginPath(); g.ellipse(cx-rr*0.52,cy-rr*0.15,rr*0.12,rr*0.3,0.3,0,7); g.fill(); g.restore(); body(); g.lineWidth=6; g.strokeStyle=OL; g.stroke();
-      g.beginPath(); g.ellipse(cx,ry,rr*0.57,rr*0.16,0,0,7); g.fillStyle=Hh.empty?'#3e2214':'#9cc94a'; g.fill(); g.lineWidth=5; g.stroke();
-      if(!Hh.nobomb){ const bx=cx+rr*0.16, by=ry; let tx2=bx+rr*0.5, ty2=ry-rr*1.5;
-        if(o.pose==='drink'){ const ang=-0.16, px=X, py=HY+headR*0.9, dy=(HY+50*Z.head)-py; tx2=px-dy*Math.sin(ang); ty2=py+dy*Math.cos(ang); } // the bombilla tip at the lips
-        for(const [w,c] of [[10,OL],[5,'#d6d9df']]){ g.beginPath(); g.moveTo(bx,by); g.lineTo(tx2,ty2); g.lineWidth=w; g.strokeStyle=c; g.stroke(); } }
-      heldOut.mate=[cx,ry]; g.restore(); }
-    if(Hh.termo&&hands.L){ const h=hands.L, H=0.33*PXM, W=0.1*PXM, a=(Hh.pour||0)*1.85*Math.pow(hands.mvL??1,2), y0=H*0.45, y1=-H*0.55, c=Hh.color||'#2f9e44'; // grip a bit below the middle; it tilts only once the hand has arrived
-      g.save(); pop(Hh.inT,h); g.translate(h[0],h[1]); g.rotate(a);
-      const bd=()=>{ g.beginPath(); g.roundRect(-W/2,y1+H*0.15,W,y0-(y1+H*0.15),[W*0.22,W*0.22,W*0.3,W*0.3]); };
-      bd(); g.fillStyle=c; g.fill(); g.save(); bd(); g.clip(); g.fillStyle='rgba(20,20,40,0.22)'; g.fillRect(W*0.18,y1,W,H); g.fillStyle='rgba(255,255,255,0.35)'; g.fillRect(-W*0.36,y1+H*0.22,W*0.1,H*0.5); g.restore();
-      g.fillStyle='rgba(255,255,255,0.85)'; g.fillRect(-W/2,-H*0.1,W,H*0.14); g.fillStyle=pmixHex(c,'#1d2238',0.2); g.fillRect(-W/2,-H*0.05,W,H*0.04); /* a label band, never dots that read as hands */
-      bd(); g.lineWidth=6; g.strokeStyle=OL; g.stroke();
-      g.beginPath(); g.roundRect(-W*0.4,y1+H*0.03,W*0.8,H*0.13,5); g.fillStyle=pmixHex(c,'#1d2238',0.35); g.fill(); g.lineWidth=5; g.stroke();
-      g.beginPath(); g.moveTo(-W*0.2,y1+H*0.035); g.lineTo(-W*0.13,y1); g.lineTo(W*0.13,y1); g.lineTo(W*0.2,y1+H*0.035); g.closePath(); g.fillStyle='#ececf0'; g.fill(); g.lineWidth=4; g.stroke();
-      g.restore(); heldOut.spout=[h[0]-y1*Math.sin(a),h[1]+y1*Math.cos(a)]; }
-    for(const sd of ['R','L']) if(HELD(sd)&&hands[sd]){ g.fillStyle=OL; g.beginPath(); g.arc(hands[sd][0],hands[sd][1],14,0,7); g.fill(); } }; // the hand over the grip
+  const HELD=side=>!!(RK&&o.held&&(side==='R'?o.held.mate:o.held.termo)); // a hand that holds a 3D object: the stage draws it as a 3D ball over the grip
   const EB=x=>{ const c1=1.25,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
   const LMK={ sh:bodyTop+(RK?96:58), hip:bodyBot, mouth:HY+48, eye:HY+4, chin:HY+headR*0.86 };
   const shX=bodyW*0.4-6, reach=218*Z.arm;
@@ -1157,9 +1136,8 @@ function segPerson(g,o,t){ const RK=true /* one look: Ricks */, OL=RK?'#26262b':
   if(fc.vein){ const x=HX+headR*0.5, y=HY-headR*0.55; L([[x-12,y-4],[x-3,y-4],[x-3,y-13]],5,'#c0262b'); L([[x+12,y+4],[x+3,y+4],[x+3,y+13]],5,'#c0262b'); }
   if(fc.zzz){ g.font='bold 30px sans-serif'; g.fillStyle=OL; g.fillText('z',HX+headR*0.8,HY-headR*0.8-((t*20)%20)); }
   g.restore();
-  drawHeld();
   g.restore(); g.restore();
-  return { mateTop:heldOut.mate?MAP(heldOut.mate[0],heldOut.mate[1]):null, spout:heldOut.spout?MAP(heldOut.spout[0],heldOut.spout[1]):null, L:MAP(hands.L[0],hands.L[1]), R:MAP(hands.R[0],hands.R[1]), head:MAP(X,HY+(1-Z.head)*0), mouth:MAP(X,HY+50*Z.head), top:MAP(X,HY-94*Z.head), feet:MAP(X,1000), mvL:hands.mvL, mvR:hands.mvR }; }
+  return { handR:14*sc, L:MAP(hands.L[0],hands.L[1]), R:MAP(hands.R[0],hands.R[1]), head:MAP(X,HY+(1-Z.head)*0), mouth:MAP(X,HY+50*Z.head), top:MAP(X,HY-94*Z.head), feet:MAP(X,1000), mvL:hands.mvL, mvR:hands.mvR }; }
 // Face table. eye: dot | ring | arc (happy closed) | closed | x | spiral | heart | star; pupil px; lid px (heavy upper lid); brow [inner, outer] or [[L],[R]];
 // mouth: smile grin laugh o O scream frown wavy flat smirk teeth tongue pucker; extras sweat tears vein zzz red (face flushes).
 const STICKFACE={
@@ -1481,7 +1459,10 @@ T.stage3d=(p={})=>{ const s=new THREE.Scene(); s.background=new THREE.Color('#e9
     // nearly self-lit matte card: bright and clean against the shaded world, no specular sheen, so black eyes and outlines stay black
     const pl=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:tx,alphaTest:0.5,side:THREE.DoubleSide,emissive:'#ffffff',emissiveMap:tx,emissiveIntensity:0.3,userData:{fig:true}}));
     pl.castShadow=true; pl.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tx,alphaTest:0.5}); s.add(pl);
-    return {q,flat:{pl,cv,ctx,tx,hgt},i}; });
+    return {q,flat:{pl,cv,ctx,tx,hgt},held:{},balls:{},i}; });
+  // held gourd / termo (hold: mate|termo|both): real 3D objects at the hand point
+  const heldMesh=(P,kind,st)=>{ const key=kind+JSON.stringify(st); if(P.held[kind]&&P.held[kind].key===key) return P.held[kind].o; if(P.held[kind]) s.remove(P.held[kind].o); const o=s3prop(kind,st); s.add(o); o.updateMatrixWorld(true); const sz=new THREE.Box3().setFromObject(o).getSize(V(0,0,0)); o.userData.rad=Math.max(sz.x,sz.z)/2; o.userData.hgt=sz.y; P.held[kind]={o,key}; return o; };
+  const ballOf=(P,side)=>P.balls[side]||(P.balls[side]=put(s,mesh(new THREE.SphereGeometry(1,20,14),s3m('#26262b',0.6),false,false)));
   // props
   const props=(p.props||[]).map(pp=>{ const k0=pp.keys[0]||{}; const o=s3prop(pp.kind,k0); s.add(o); return {pp,o,state:JSON.stringify({empty:!!k0.empty,nobomb:!!k0.nobomb,xray:!!k0.xray,text:k0.text||''})}; });
   // effects
@@ -1550,7 +1531,20 @@ T.stage3d=(p={})=>{ const s=new THREE.Scene(); s.background=new THREE.Color('#e9
         // anchors for effects, props and cameras: card pixels -> world
         const at=(fx,fy)=>F.pl.localToWorld(V((fx-256)/512*F.hgt*0.5,(1000-fy)/1024*F.hgt,0.02)), id=P.q.id;
         A[id+'.head']=at(H.head[0],H.head[1]); A[id+'.mouth']=at(H.mouth[0],H.mouth[1]); A[id+'.R']=at(H.R[0],H.R[1]); A[id+'.L']=at(H.L[0],H.L[1]);
-        A[id+'.mate']=H.mateTop?at(H.mateTop[0],H.mateTop[1]):at(H.R[0],H.R[1]+6); if(H.spout) A[id+'.spout']=at(H.spout[0],H.spout[1]); });
+        A[id+'.mate']=at(H.R[0],H.R[1]+6);
+        // the card's axes in the world: objects sit in front of the card (back touching it), the ball hand in front of the object's grip
+        const qc=F.pl.quaternion, rt=V(1,0,0).applyQuaternion(qc), upv=V(0,1,0).applyQuaternion(qc), nrm=V(0,0,1).applyQuaternion(qc), hr=H.handR/1024*F.hgt;
+        const pop=sec=>{ const x=Math.min(1,(sec??9)/0.18); return Math.max(0.01,x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)); }; // a picked-up thing pops into the hand
+        const ball=(side,on,p)=>{ const b=P.balls[side]; if(!on){ if(b) b.visible=false; return; } const m=ballOf(P,side); m.visible=!k.hide; m.position.copy(p); m.scale.setScalar(hr); };
+        if(holdM&&!k.hide){ const o=heldMesh(P,'mate',{empty:!!k.mateEmpty,nobomb:!!k.mateNoBomb,glow:!!k.mateGlow}); const sc=pop(inM), rr=o.userData.rad*sc, hh=o.userData.hgt*sc, hp=A[id+'.R'];
+          // the palm cups the gourd from the lower outer side: the hand is half a radius out from the middle, a third up from the bottom
+          o.visible=true; o.scale.setScalar(sc); o.quaternion.copy(qc); o.position.copy(hp).addScaledVector(rt,-rr*0.5).addScaledVector(upv,-hh*0.3).addScaledVector(nrm,rr+0.01); o.updateMatrixWorld(true);
+          A[id+'.mate']=o.localToWorld(o.userData.top.clone()); ball('R',true,hp.clone().addScaledVector(nrm,rr*1.9+0.01)); } else { if(P.held.mate) P.held.mate.o.visible=false; ball('R',false); }
+        if(holdT&&!k.hide){ const o=heldMesh(P,'termo',{color:k.termoColor||(P.q.look||{}).termo||'#2f9e44'}); const sc=pop(inT), rr=o.userData.rad*sc, hh=o.userData.hgt*sc, hp=A[id+'.L'];
+          // gripped a little below the middle; it turns around the hand, and only once the hand has arrived over the gourd
+          const mv=H.mvL??1, arr=clamp((mv-0.7)/0.3), ang=(k.pour||0)*1.85*arr*arr*(3-2*arr); /* no tilt until the hand is nearly there */ o.visible=true; o.scale.setScalar(sc); o.quaternion.copy(qc).multiply(new THREE.Quaternion().setFromAxisAngle(V(0,0,1),-ang));
+          const dn=V(0,-hh*0.45/sc,0).applyQuaternion(o.quaternion).multiplyScalar(sc); o.position.copy(hp).add(dn).addScaledVector(nrm,rr+0.01); o.updateMatrixWorld(true);
+          A[id+'.spout']=o.localToWorld(V(0,o.userData.top.y,0)); ball('L',true,hp.clone().addScaledVector(nrm,rr*2+0.01)); } else { if(P.held.termo) P.held.termo.o.visible=false; ball('L',false); } });
       // props: on the set or in a hand (side grip: the ball hand at the side of the thing)
       props.forEach(Q=>{ const k=stKeys(Q.pp.keys,u); const want=JSON.stringify({empty:!!k.empty,nobomb:!!k.nobomb,xray:!!k.xray,text:k.text||''}); if(want!==Q.state){ s.remove(Q.o); Q.o=s3prop(Q.pp.kind,k); s.add(Q.o); Q.state=want; }
         const o=Q.o; o.visible=!k.hide; if(k.hide) return; let pos;

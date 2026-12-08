@@ -138,5 +138,19 @@
   "src": "claude",
   "label": "¿Sabías que para calentar el agua del mate lo recomendable es la hornalla de la cocina y no la llama olímpica?",
   "id": "llama_olimpica"
+ },
+ {
+  "day": "2026-12-08",
+  "kind": "recomendable",
+  "src": "gemini",
+  "label": "¿Sabías que para calentar el agua del mate lo recomendable es una pava común, y no la bomba Zar de cincuenta megatones?",
+  "id": "bomba_zar"
+ },
+ {
+  "day": "2026-12-08",
+  "kind": "si",
+  "src": "gemini",
+  "label": "¿Sabías que si estás tomando mate y te impacta el tsunami de Tohoku de 2011, ya no podés seguir tomando mate?",
+  "id": "tsunami_tohoku"
  }
 ]

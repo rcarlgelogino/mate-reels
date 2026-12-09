@@ -152,5 +152,19 @@
   "src": "gemini",
   "label": "¿Sabías que si estás tomando mate y te impacta el tsunami de Tohoku de 2011, ya no podés seguir tomando mate?",
   "id": "tsunami_tohoku"
+ },
+ {
+  "day": "2026-12-09",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para cebar mate lo recomendable es agua caliente, y no petróleo de Vaca Muerta?",
+  "id": "petroleo_vaca_muerta"
+ },
+ {
+  "day": "2026-12-09",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si hacés el ruidito de la bombilla en el Palacio Real de Madrid, delante del rey de España,",
+  "id": "ruidito_palacio_real"
  }
 ]

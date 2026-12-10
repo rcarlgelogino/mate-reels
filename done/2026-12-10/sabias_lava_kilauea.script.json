@@ -1,0 +1,1015 @@
+{
+ "id": "lava-kilauea",
+ "title": "VOLCÁN KILAUEA",
+ "caption": "¿Sabías que para cebar mate lo recomendable es agua caliente y no lava de volcán? 🌋🧉 Seguime para más datos de mate.",
+ "hashtags": [
+  "#mate",
+  "#datoscuriosos",
+  "#argentina",
+  "#humor",
+  "#sabiasque"
+ ],
+ "thumb": {
+  "lines": [
+   "CEBAR CON LAVA",
+   "¿ES BUENA IDEA?"
+  ]
+ },
+ "story": {
+  "logline": "¿Sabías que para cebar mate lo recomendable es agua a setenta y cinco grados, y no lava fresca del volcán Kilauea?",
+  "facts": [
+   "La lava de ese volcán sale a más de mil cien grados, unas quince veces más caliente que el agua del termo. (USGS)",
+   "A esa temperatura, el metal de la bombilla se derrite en apenas un segundo. (USGS)"
+  ],
+  "kind": "recomendable",
+  "agent": "lava"
+ },
+ "cast": {
+  "vos": "Tomás, about 25, short dark hair, light blue shirt"
+ },
+ "segments": [
+  {
+   "text": "¿Sabías que para cebar mate lo recomendable es agua a setenta y cinco grados,",
+   "emo": "neutral",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "Dollhouse kitchen in the sun: Tomás at the table pours water from the green termo into his gourd, calm and happy.",
+     "anim": {
+      "world": "casita",
+      "light": "sun",
+      "noTruck": true,
+      "volcano": true,
+      "agent": [
+       {
+        "u": 0,
+        "ak": 0,
+        "ab": 0
+       }
+      ],
+      "seats": [
+       {
+        "x": 0,
+        "z": -0.75
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "stream",
+        "u0": 0.25,
+        "u1": 0.85,
+        "at": "vos.spout",
+        "to": "vos.mate",
+        "color": "#cfeeff",
+        "w": 7
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.25,
+        "type": "pour"
+       },
+       {
+        "u": 0.4,
+        "type": "lib:pop_1"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0,
+          "pz": -0.75,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "happy",
+          "look": "cam"
+         },
+         {
+          "u": 0.2,
+          "pour": 0.6,
+          "dur": 0.12
+         },
+         {
+          "u": 0.85,
+          "pour": 0,
+          "dur": 0.1
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.4,
+        "text": "AGUA · 75 °C",
+        "at": "vos.spout",
+        "dy": -70
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": 6,
+        "r": 4.6,
+        "h": 2.6,
+        "ax": 0,
+        "ay": 0.7,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 4,
+        "h": 2.3,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "y no lava fresca del volcán Kilauea?",
+   "emo": "surprised",
+   "shots": [
+    {
+     "f": 1.1,
+     "direction": "Wide: the absurd thing (lava) appears next to the tiny house, at its true size. Label VOLCÁN KILAUEA.",
+     "anim": {
+      "world": "casita",
+      "light": "sun",
+      "noTruck": true,
+      "volcano": true,
+      "agent": [
+       {
+        "u": 0,
+        "ak": 0,
+        "ab": 0
+       },
+       {
+        "u": 0.9,
+        "ak": 0.75,
+        "ab": 0,
+        "dur": 0.9
+       }
+      ],
+      "seats": [
+       {
+        "x": 0,
+        "z": -0.75
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.05,
+        "type": "lib:whoosh_2"
+       },
+       {
+        "u": 0.3,
+        "type": "lib:vine_boom_1",
+        "gain": 0.8
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0,
+          "pz": -0.75,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "surprised",
+          "look": "center"
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "VOLCÁN KILAUEA",
+        "at": "crater",
+        "dy": -40,
+        "big": true
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": 28,
+        "r": 15,
+        "h": 5,
+        "ax": 0,
+        "ay": 2.5,
+        "az": -9
+       },
+       {
+        "u": 1,
+        "a": 22,
+        "r": 19,
+        "h": 7,
+        "ay": 4,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "La lava de ese volcán sale a más de mil cien grados, unas quince veces más caliente que el agua del termo.",
+   "emo": "neutral",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "Fact 1: La lava de ese volcán sale a más de mil cien grados, unas quince veces más caliente que el agua del termo. Shown as gauge.",
+     "anim": {
+      "world": "casita",
+      "light": "sun",
+      "noTruck": true,
+      "volcano": true,
+      "agent": [
+       {
+        "u": 0,
+        "ak": 0.75,
+        "ab": 0
+       },
+       {
+        "u": 1,
+        "ak": 0.9,
+        "ab": 0,
+        "dur": 1
+       }
+      ],
+      "seats": [
+       {
+        "x": 0,
+        "z": -0.75
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.12,
+        "type": "lib:charge_1",
+        "gain": 0.6
+       },
+       {
+        "u": 0.75,
+        "type": "lib:tik_tik_1"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0,
+          "pz": -0.75,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "worried",
+          "look": "center",
+          "termoColor": "#ff5a14"
+         }
+        ]
+       }
+      ],
+      "gauge": {
+       "u0": 0.12,
+       "to": 1100,
+       "max": 1265,
+       "unit": " °C"
+      },
+      "cam3": [
+       {
+        "u": 0,
+        "on": "crater",
+        "a": 20,
+        "r": 16,
+        "h": 3,
+        "ax": 0,
+        "ay": 0,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 13,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "A esa temperatura, el metal de la bombilla se derrite en apenas un segundo.",
+   "emo": "neutral",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "Fact 2: A esa temperatura, el metal de la bombilla se derrite en apenas un segundo. Shown as counter.",
+     "anim": {
+      "world": "casita",
+      "light": "sun",
+      "noTruck": true,
+      "volcano": true,
+      "agent": [
+       {
+        "u": 0,
+        "ak": 0.75,
+        "ab": 0
+       },
+       {
+        "u": 1,
+        "ak": 0.9,
+        "ab": 0,
+        "dur": 1
+       }
+      ],
+      "seats": [
+       {
+        "x": 0,
+        "z": -0.75
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "sweat",
+        "u0": 0.2,
+        "u1": 1,
+        "at": "vos.head"
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.12,
+        "type": "lib:cash_3",
+        "gain": 0.6
+       },
+       {
+        "u": 0.75,
+        "type": "lib:coin_2"
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0,
+          "pz": -0.75,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "shock",
+          "look": "center",
+          "termoColor": "#ff5a14"
+         }
+        ]
+       }
+      ],
+      "counter": {
+       "u0": 0.1,
+       "u1": 0.75,
+       "from": 0,
+       "to": 1,
+       "unit": "s",
+       "label": "FUSIÓN ALPACA"
+      },
+      "cam3": [
+       {
+        "u": 0,
+        "on": "vos.head",
+        "a": 0,
+        "r": 2.6,
+        "h": 0,
+        "ax": 0,
+        "ay": -0.2,
+        "az": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Lo más probable es que te quedes sin yerba, sin bombilla y sin cocina.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "The first loss: the contents of the gourd explode out. Label SIN YERBA.",
+     "anim": {
+      "world": "casita",
+      "light": "sun",
+      "noTruck": true,
+      "volcano": true,
+      "agent": [
+       {
+        "u": 0,
+        "ak": 0.9,
+        "ab": 0
+       },
+       {
+        "u": 0.15,
+        "ak": 1,
+        "ab": 0,
+        "dur": 0.15
+       },
+       {
+        "u": 0.9,
+        "ak": 1,
+        "ab": 1,
+        "dur": 0.75
+       }
+      ],
+      "seats": [
+       {
+        "x": 0,
+        "z": -0.75
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "burst",
+        "u0": 0.25,
+        "u1": 1,
+        "at": "vos.mate",
+        "n": 80,
+        "speed": 1.6,
+        "secs": 1.4,
+        "colors": [
+         "#2b2b2b",
+         "#ff5a14",
+         "#ffb02a"
+        ],
+        "dir": [
+         0,
+         1.4,
+         0.5
+        ]
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.15,
+        "type": "lib:explosion_2",
+        "gain": 0.8
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0,
+          "pz": -0.75,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "shock",
+          "look": "center"
+         },
+         {
+          "u": 0.3,
+          "mateEmpty": true
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "SIN YERBA",
+        "at": "vos.head",
+        "dy": -150
+       }
+      ],
+      "shake": [
+       {
+        "u0": 0.15,
+        "u1": 0.5,
+        "a": 4
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "vos.head",
+        "a": 0,
+        "r": 2.4,
+        "h": 0.1,
+        "ax": 0,
+        "ay": -0.15,
+        "az": 0
+       }
+      ]
+     }
+    },
+    {
+     "f": 0.8,
+     "direction": "The second loss: the bombilla shoots out of the gourd like a rocket. Label SIN BOMBILLA.",
+     "anim": {
+      "world": "casita",
+      "light": "sun",
+      "noTruck": true,
+      "volcano": true,
+      "agent": [
+       {
+        "u": 0,
+        "ak": 1,
+        "ab": 1
+       }
+      ],
+      "seats": [
+       {
+        "x": 0,
+        "z": -0.75
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "rocket",
+        "u0": 0.1,
+        "u1": 1,
+        "at": "vos.mate",
+        "h": 9
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.1,
+        "type": "lib:whoosh_5"
+       },
+       {
+        "u": 0.75,
+        "type": "lib:metal_pipe_1",
+        "gain": 0.5
+       }
+      ],
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0,
+          "pz": -0.75,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "surprised",
+          "look": null,
+          "mateEmpty": true
+         },
+         {
+          "u": 0.1,
+          "mateNoBomb": true
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.25,
+        "text": "SIN BOMBILLA",
+        "xy": [
+         520,
+         700
+        ]
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": 4,
+        "r": 5.5,
+        "h": 1.3,
+        "ax": 0,
+        "ay": 1.4,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "ay": 4.5,
+        "h": 2,
+        "dur": 1
+       }
+      ]
+     }
+    },
+    {
+     "f": 1.2,
+     "direction": "The third loss: the walls break into blocks and fly away. Label SIN COCINA.",
+     "anim": {
+      "world": "casita",
+      "light": "sun",
+      "noTruck": true,
+      "volcano": true,
+      "agent": [
+       {
+        "u": 0,
+        "ak": 1,
+        "ab": 1
+       }
+      ],
+      "seats": [
+       {
+        "x": 0,
+        "z": -0.75
+       }
+      ],
+      "props": [],
+      "fx": [
+       {
+        "kind": "debris",
+        "u0": 0.12,
+        "u1": 1,
+        "at": [
+         -2.3,
+         0.2,
+         -0.9
+        ],
+        "n": 46,
+        "speed": 4,
+        "dir": [
+         3,
+         1,
+         0
+        ],
+        "spread": [
+         0.3,
+         2.2,
+         3.6
+        ],
+        "secs": 2.2
+       },
+       {
+        "kind": "debris",
+        "u0": 0.15,
+        "u1": 1,
+        "at": [
+         0,
+         0.2,
+         -2.3
+        ],
+        "n": 30,
+        "speed": 3,
+        "dir": [
+         0,
+         1,
+         -2
+        ],
+        "spread": [
+         4.4,
+         2.2,
+         0.3
+        ],
+        "secs": 2.2
+       },
+       {
+        "kind": "burst",
+        "u0": 0.15,
+        "u1": 1,
+        "at": [
+         0,
+         0.3,
+         -2.3
+        ],
+        "n": 60,
+        "speed": 3,
+        "secs": 1.8,
+        "colors": [
+         "#ff5a14",
+         "#ffb02a",
+         "#2b2b2b"
+        ],
+        "dir": [
+         0,
+         2,
+         1
+        ]
+       }
+      ],
+      "sounds": [
+       {
+        "u": 0.12,
+        "type": "lib:lego_breaking_1"
+       },
+       {
+        "u": 0.13,
+        "type": "lib:boom_2",
+        "gain": 0.8
+       },
+       {
+        "u": 0.3,
+        "type": "lib:glass_crack_1",
+        "gain": 0.6
+       }
+      ],
+      "breakAt": 0.12,
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0,
+          "pz": -0.75,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "dizzy",
+          "look": null,
+          "mateEmpty": true,
+          "mateNoBomb": true
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.3,
+        "text": "SIN COCINA",
+        "xy": [
+         520,
+         760
+        ],
+        "big": true
+       }
+      ],
+      "shake": [
+       {
+        "u0": 0.12,
+        "u1": 0.4,
+        "a": 5
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "a": 15,
+        "r": 6.5,
+        "h": 3.4,
+        "ax": -0.5,
+        "ay": 0.6,
+        "az": -0.6
+       },
+       {
+        "u": 1,
+        "r": 7.5,
+        "h": 4,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Seguime para más datos de mate.",
+   "emo": "funny",
+   "shots": [
+    {
+     "f": 1,
+     "direction": "Tomás sits in the ruin, the empty gourd in his hand, the three labels around him. Slow push-in.",
+     "anim": {
+      "world": "casita",
+      "light": "sun",
+      "noTruck": true,
+      "volcano": true,
+      "agent": [
+       {
+        "u": 0,
+        "ak": 1,
+        "ab": 1
+       }
+      ],
+      "seats": [
+       {
+        "x": 0,
+        "z": -0.75
+       }
+      ],
+      "props": [],
+      "fx": [],
+      "sounds": [
+       {
+        "u": 0.02,
+        "type": "lib:record_scratch_1",
+        "gain": 0.6
+       },
+       {
+        "u": 0.6,
+        "type": "lib:bruh_1",
+        "gain": 0.7
+       }
+      ],
+      "breakAt": 0,
+      "people": [
+       {
+        "id": "vos",
+        "look": {
+         "skin": "#f6d7bb",
+         "hair": "#3a2416",
+         "hairStyle": "short",
+         "shirt": "#8fc3ea",
+         "pants": "#d8c39a"
+        },
+        "keys": [
+         {
+          "u": 0,
+          "px": 0,
+          "pz": -0.75,
+          "faceTo": "center",
+          "sit": true,
+          "s": 520,
+          "hold": "both",
+          "L": [
+           -70,
+           -300
+          ],
+          "R": [
+           60,
+           -280
+          ],
+          "face": "confused",
+          "look": "cam",
+          "mateEmpty": true,
+          "mateNoBomb": true
+         }
+        ]
+       }
+      ],
+      "labels": [
+       {
+        "u0": 0.05,
+        "text": "SIN YERBA",
+        "at": "vos.head",
+        "dy": -230
+       },
+       {
+        "u0": 0.12,
+        "text": "SIN BOMBILLA",
+        "at": "vos.L",
+        "dy": 40
+       },
+       {
+        "u0": 0.19,
+        "text": "SIN COCINA",
+        "at": "vos.R",
+        "dy": 120
+       }
+      ],
+      "cam3": [
+       {
+        "u": 0,
+        "on": "vos.head",
+        "a": -6,
+        "r": 3.4,
+        "h": 0.4,
+        "ax": 0,
+        "ay": -0.25,
+        "az": 0
+       },
+       {
+        "u": 1,
+        "r": 2.8,
+        "dur": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

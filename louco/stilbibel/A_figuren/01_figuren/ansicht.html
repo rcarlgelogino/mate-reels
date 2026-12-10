@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Prüfblatt Basisfigur</title>
+<style>
+  body { margin: 0; background: #1E2230; color: #E9ECF5; font: 600 14px "Segoe UI", Arial, sans-serif; }
+  h2 { margin: 14px 12px 6px; font-size: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px; }
+  .c { position: relative; background: linear-gradient(#6FA0E0, #C9D8F2 78%, #8C7C74 78%, #5E5152); }
+  .c span { position: absolute; left: 6px; top: 4px; background: #0009; padding: 1px 6px; font-size: 12px; border-radius: 3px; }
+  .c svg { display: block; }
+</style>
+<h2>In Bewegung: Gehen · Posenwechsel mit Sprechen</h2>
+<div class="row">
+  <div class="c"><span>Gehen von der Seite</span><svg id="geh" width="560" height="400" viewBox="-1045 -220 2090 1500"></svg></div>
+  <div class="c"><span>Rennen von der Seite</span><svg id="renn" width="560" height="400" viewBox="-1045 -220 2090 1500"></svg></div>
+  <div class="c"><span>Gehen von vorn</span><svg id="gehv" width="230" height="400" viewBox="-430 -220 860 1500"></svg></div>
+  <div class="c"><span>Rennen von vorn</span><svg id="rennv" width="230" height="400" viewBox="-430 -220 860 1500"></svg></div>
+  <div class="c"><span id="lab">Posenwechsel</span><svg id="spiel" width="300" height="400" viewBox="-560 -220 1120 1500"></svg></div>
+</div>
+<h2>Posen</h2><div class="row" id="posen"></div>
+<h2>Gesichter</h2><div class="row" id="gesichter"></div>
+<script type="module">
+import { figur, blinzeln, POSEN, GESICHTER, mischen, gehPose, gehPoseVorn, gehWeg, GEH_DAUER, rennPose, rennPoseVorn, rennWeg, RENN_DAUER } from "./figur.js";
+import { schleife, spieler } from "../../gemeinsam/seite.js";
+
+const zelle = (name, inner, w = 190, h = 270, vb = "-470 -90 940 1330") =>
+  `<div class="c"><span>${name}</span><svg width="${w}" height="${h}" viewBox="${vb}">${inner}</svg></div>`;
+
+document.getElementById("posen").innerHTML = Object.keys(POSEN)
+  .map((n) => zelle(n, figur({ pose: POSEN[n], kleidung: "hemd", frisur: "kurz" }))).join("")
+  + [0, 0.15, 0.3, 0.45].map((q) => zelle("gehen " + q, figur({ pose: gehPose(q), kleidung: "jacke" }), 190, 270, "-520 -90 1040 1330")).join("")
+  + [0, 0.15, 0.3, 0.45].map((q) => zelle("vorn " + q, figur({ pose: gehPoseVorn(q), kleidung: "hemd", frisur: "kurz" }))).join("")
+  + [0, 0.15, 0.3, 0.45].map((q) => zelle("rennen " + q, figur({ pose: rennPose(q), kleidung: "jacke" }), 190, 270, "-520 -90 1040 1330")).join("");
+
+document.getElementById("gesichter").innerHTML = Object.keys(GESICHTER)
+  .map((n) => zelle(n, figur({ gesicht: n, schatten: false }), 150, 150, "-250 -60 500 500")).join("");
+
+// Bewegung: Jedes Fenster spielt erst nach Klick auf den Knopf oben rechts. Mit ?t=Sekunden steht alles an dieser Stelle.
+const folge = [["stand", "neutral"], ["huefte", "streng"], ["zeigen", "wuetend"], ["schulterzucken", "nervoes"], ["jubel", "froh"], ["heben", "ueberlegen"]];
+const weich = (x) => x * x * (3 - 2 * x);
+const SP = {}, G = (id) => document.getElementById(id);
+const mal = (id, bild, still = 0) => { const P = SP[id] ??= spieler(G(id).parentElement, { still }); if (P.braucht()) G(id).innerHTML = bild(P.zeit()); };
+schleife(() => {
+  mal("geh", (t) => { const ph = t / GEH_DAUER, x = 1300 - ((ph * gehWeg()) % 2600); return `<g transform="translate(${x.toFixed(1)},0)">${figur({ pose: gehPose(ph % 1, -1), kleidung: "jacke" })}</g>`; }, 1300 * GEH_DAUER / gehWeg());   // läuft von rechts nach links durchs Bild
+  mal("renn", (t) => { const rp = t / RENN_DAUER, rx = 1300 - ((rp * rennWeg()) % 2600); return `<g transform="translate(${rx.toFixed(1)},0)">${figur({ pose: rennPose(rp % 1, -1), kleidung: "jacke" })}</g>`; }, 1300 * RENN_DAUER / rennWeg());
+  mal("rennv", (t) => figur({ pose: rennPoseVorn((t / RENN_DAUER) % 1), kleidung: "hemd", frisur: "kurz", blinzeln: blinzeln(t, 2) }), 0.1);
+  mal("gehv", (t) => figur({ pose: gehPoseVorn((t / GEH_DAUER) % 1), kleidung: "hemd", frisur: "kurz", blinzeln: blinzeln(t, 1) }), 0.2);
+  mal("spiel", (t) => {
+    const dauer = 1.4, i = Math.floor(t / dauer) % folge.length, j = (i + 1) % folge.length, lokal = (t % dauer) / dauer;
+    const k = lokal < 0.75 ? 0 : weich((lokal - 0.75) / 0.25);          // 0,35 s Wechsel am Ende jeder Pose
+    const pose = mischen(POSEN[folge[i][0]], POSEN[folge[j][0]], k), g = GESICHTER[folge[k < 0.5 ? i : j][1]];
+    const spricht = ["linie", "keil", "grinsen"].includes(g.mund.art), auf = Math.abs(Math.sin(t * 19)) * (0.5 + 0.5 * Math.abs(Math.sin(t * 7)));
+    G("lab").textContent = "Posenwechsel: " + folge[k < 0.5 ? i : j][0];
+    return figur({ pose, gesicht: spricht ? { ...g, mund: { art: "sprech", auf } } : g, kleidung: "hemd", frisur: "kurz", blinzeln: blinzeln(t) });
+  }, 1.6);
+}, { fenster: null });
+</script>
+</html>

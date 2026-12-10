@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lichttest: Figur als Bildfläche in 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14161f; color: #e8e8ee; font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; }
+  #leiste { position: fixed; left: 12px; top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+  button { background: #2a3045; color: #e8e8ee; border: 1px solid #454d6b; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button.an { background: #e8e8ee; color: #14161f; }
+  #info { position: fixed; left: 12px; bottom: 10px; opacity: .75; max-width: 70ch; }
+</style>
+</head>
+<body>
+<div id="leiste"></div>
+<div id="info"></div>
+<script type="module">
+// Lichttest (Stilbibel Teil 1, Punkt 5): Die Figur ist eine flache, vorgezeichnete Bildfläche.
+// Tönung, Helligkeit, Lichtkanten auf der Figur und der Bodenschatten kommen aus der 3D-Szene.
+import * as THREE from "../../gemeinsam/vendor/three/three.module.js";
+import { figurSVG, gehPose, gehWeg, GEH_DAUER, POSEN, GESICHTER, mischen, blinzeln, BODEN } from "./figur.js";
+
+const q = new URLSearchParams(location.search);
+const fest = q.has("t") ? parseFloat(q.get("t")) : null;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const szene = new THREE.Scene();
+const kamera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+// ------------------------------------------------------------ Welt: Boden, Rückwand, ein paar Kisten
+const matt = (farbe) => new THREE.MeshStandardMaterial({ color: farbe, roughness: 0.95 });
+const boden = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), matt(0x8a7f78));
+boden.rotation.x = -Math.PI / 2; boden.receiveShadow = true; szene.add(boden);
+const wand = new THREE.Mesh(new THREE.BoxGeometry(40, 6, 0.3), matt(0x9aa3b8));
+wand.position.set(0, 3, -3.2); wand.receiveShadow = true; szene.add(wand);
+for (const [x, z, b, h, f] of [[-3.1, -2.2, 1.1, 1.0, 0x7d6a55], [-2.2, -2.5, 0.7, 0.6, 0x6d5d4c], [3.4, -2.3, 0.9, 2.3, 0x5c6a7a]]) {
+  const k = new THREE.Mesh(new THREE.BoxGeometry(b, h, b), matt(f));
+  k.position.set(x, h / 2, z); k.castShadow = k.receiveShadow = true; szene.add(k);
+}
+
+// ------------------------------------------------------------ Figur als Bildfläche
+const RAND = 430, OBEN = 80, PXW = RAND * 2, PXH = BODEN + OBEN + 45;
+const M = 1.8 / (BODEN + OBEN);                 // Figur ist 1,8 Einheiten hoch
+const TEX = 0.75;                               // Auflösung der Textur (Anteil der SVG-Größe)
+
+function bildflaeche() {
+  const c = document.createElement("canvas"); c.width = Math.round(PXW * TEX); c.height = Math.round(PXH * TEX);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(PXW * M, PXH * M), mat);
+  mesh.geometry.translate(0, (BODEN - (PXH / 2 - OBEN)) * M, 0);          // Fußpunkt der Figur = Ursprung
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  // Schatten in Form der Figur, nicht des Rechtecks
+  mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+  szene.add(mesh);
+  let laedt = false, wartet = null;
+  const zeichne = (svg) => {
+    if (laedt) { wartet = svg; return; }
+    laedt = true;
+    const img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    img.onload = () => {
+      const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); tex.needsUpdate = true; laedt = false;
+      if (wartet) { const s = wartet; wartet = null; zeichne(s); }
+    };
+    img.src = url;
+  };
+  return { mesh, zeichne };
+}
+const laeufer = bildflaeche(), steher = bildflaeche();
+steher.mesh.position.set(1.7, 0, -1.3);
+
+// ------------------------------------------------------------ Licht
+const himmel = new THREE.HemisphereLight(0xffffff, 0x444444, 1); szene.add(himmel);
+const sonne = new THREE.DirectionalLight(0xffffff, 1); szene.add(sonne, sonne.target);
+const strahler = new THREE.SpotLight(0xffffff, 0, 30, 0.5, 0.25, 1.2); szene.add(strahler, strahler.target);
+for (const l of [sonne, strahler]) {
+  l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0008; l.shadow.normalBias = 0.03;
+}
+Object.assign(sonne.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 40 });
+// Blende vor dem Strahler: rechteckige Öffnung wie eine Tür. Unsichtbar, wirft aber Schatten -> gerade Lichtkanten.
+const blende = new THREE.Group(); szene.add(blende);
+const unsichtbar = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+for (const [x, y, b, h] of [[-5.24, 0, 10, 12], [5.24, 0, 10, 12], [0, 5.7, 0.6, 10], [0, -5.75, 0.6, 10]]) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(b, h, 0.05), unsichtbar); m.position.set(x, y, 0); m.castShadow = true; blende.add(m);
+}
+
+const LICHT = {
+  tag: { name: "Tag", text: "Sonne von vorn links, heller Himmel. Bodenschatten in Figurform.",
+    hg: 0x9ec3ee, himmel: [0xcfe2ff, 0x8a7f78, 1.5], sonne: [0xfff1d6, 2.6, [-4, 7, 6]], strahler: null },
+  tuer: { name: "Türlicht", text: "Dunkler Raum, warmes Licht fällt durch eine Tür: gerade Lichtkante quer über Figur und Boden.",
+    hg: 0x161a2c, himmel: [0x6a7ab8, 0x22222e, 0.9], sonne: null, strahler: [0xffd9a0, 75, [-5.5, 2.4, 5.5], [0.3, 0.9, 0], true] },
+  nacht: { name: "Nacht", text: "Mondlicht von hinten rechts: Figur wird insgesamt blau und dunkel, Kontur bleibt.",
+    hg: 0x18204a, himmel: [0x6a80d0, 0x20243a, 1.6], sonne: [0xa9c1ff, 1.8, [5, 6, 5]], strahler: null },
+  alarm: { name: "Alarm", text: "Rotes Licht von oben: Figur nimmt die Lichtfarbe an.",
+    hg: 0x1a0a0c, himmel: [0x802828, 0x140608, 0.7], sonne: null, strahler: [0xff3b30, 70, [0.5, 5.5, 3.5], [0, 0.8, 0], false] },
+};
+let aktiv = null;
+function setzeLicht(n) {
+  const L = LICHT[n]; aktiv = n;
+  szene.background = new THREE.Color(L.hg);
+  himmel.color.set(L.himmel[0]); himmel.groundColor.set(L.himmel[1]); himmel.intensity = L.himmel[2];
+  sonne.visible = !!L.sonne;
+  if (L.sonne) { sonne.color.set(L.sonne[0]); sonne.intensity = L.sonne[1]; sonne.position.set(...L.sonne[2]); }
+  strahler.visible = !!L.strahler; blende.visible = !!(L.strahler && L.strahler[4]);
+  if (L.strahler) {
+    strahler.color.set(L.strahler[0]); strahler.intensity = L.strahler[1];
+    strahler.position.set(...L.strahler[2]); strahler.target.position.set(...L.strahler[3]);
+    strahler.angle = L.strahler[4] ? 0.6 : 0.5; strahler.penumbra = L.strahler[4] ? 0.05 : 0.5;
+    const p = strahler.position, t = strahler.target.position;
+    blende.position.copy(p).lerp(t, 0.22); blende.lookAt(t);
+    blende.scale.setScalar(0.42);
+  }
+  document.getElementById("info").textContent = L.text;
+  for (const b of document.querySelectorAll("button")) b.classList.toggle("an", b.dataset.n === n);
+}
+for (const n of Object.keys(LICHT)) {
+  const b = document.createElement("button"); b.textContent = LICHT[n].name; b.dataset.n = n; b.onclick = () => setzeLicht(n);
+  document.getElementById("leiste").appendChild(b);
+}
+setzeLicht(q.get("licht") in LICHT ? q.get("licht") : "tag");
+
+// ------------------------------------------------------------ Ablauf
+const weich = (x) => x * x * (3 - 2 * x);
+const folge = [["stand", "neutral"], ["huefte", "streng"], ["zeigen", "wuetend"], ["schulterzucken", "ueberlegen"]];
+function bild(t) {
+  // Läufer geht hin und her durch das Licht
+  const strecke = 6.4, tempo = gehWeg() * M / GEH_DAUER, weg = (t * tempo) % (2 * strecke);
+  const hin = weg < strecke, x = hin ? -strecke / 2 + weg : strecke * 1.5 - weg;
+  laeufer.mesh.position.set(x, 0, 0);
+  laeufer.zeichne(figurSVG({ pose: gehPose((t / GEH_DAUER) % 1, hin ? 1 : -1), kleidung: "jacke", schatten: false }, { rand: RAND, oben: OBEN }));
+  // Steher wechselt Posen und blinzelt
+  const dauer = 1.6, i = Math.floor(t / dauer) % folge.length, j = (i + 1) % folge.length, lokal = (t % dauer) / dauer;
+  const k = lokal < 0.75 ? 0 : weich((lokal - 0.75) / 0.25);
+  steher.zeichne(figurSVG({ pose: mischen(POSEN[folge[i][0]], POSEN[folge[j][0]], k), gesicht: GESICHTER[folge[k < 0.5 ? i : j][1]],
+    kleidung: "hemd", frisur: "kurz", schatten: false, blinzeln: blinzeln(t, 3) }, { rand: RAND, oben: OBEN }));
+  // Kamera fährt langsam seitlich, damit die Tiefe sichtbar wird
+  const a = Math.sin(t * 0.25) * 0.28;
+  kamera.position.set(Math.sin(a) * 9.5, 1.9, Math.cos(a) * 9.5); kamera.lookAt(0, 1.0, -0.5);
+  // Bildflächen drehen sich immer zur Kamera (nur um die Hochachse)
+  for (const f of [laeufer, steher]) f.mesh.rotation.y = Math.atan2(kamera.position.x - f.mesh.position.x, kamera.position.z - f.mesh.position.z);
+  renderer.render(szene, kamera);
+}
+function groesse() { renderer.setSize(innerWidth, innerHeight); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); }
+addEventListener("resize", groesse); groesse();
+const start = performance.now();
+if (fest !== null) { let n = 0; const wdh = () => { bild(fest); if (n++ < 20) setTimeout(wdh, 100); }; wdh(); }
+else renderer.setAnimationLoop(() => bild((performance.now() - start) / 1000));
+</script>
+</body>
+</html>

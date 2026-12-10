@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 6 · Untertitel & Audio</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  textarea { width: 100%; height: 84px; background: #12151f; color: #e8e8ee; border: 1px solid #454d6b; border-radius: 6px; padding: 8px; font: inherit; resize: vertical; }
+  #gr { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  #gr span { background: #2a3045; border-radius: 4px; padding: 2px 7px; font-size: 13px; }
+  #gr span.an { background: #e8e8ee; color: #1c2030; font-weight: 700; }
+  #spur { height: 46px; position: relative; background: #12151f; border-radius: 6px; margin-top: 8px; overflow: hidden; }
+  #spur i { position: absolute; height: 12px; border-radius: 3px; }
+  #spur b { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
+  #spur em { position: absolute; left: 6px; font: 600 10px/12px system-ui; font-style: normal; opacity: .7; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 6 · Untertitel &amp; Audio</h1><span>Regeln: D_film/06_untertitel/regeln.md</span></header>
+<main>
+  <div id="bild"></div>
+  <div id="seite">
+    <h2>Text</h2>
+    <textarea id="text">Er drückte den Knopf an der Ampel 47 Mal, obwohl er wusste, dass kein Kabel dranhing. Du musst wissen: Die Stadt hatte ein Problem. Aber warum?</textarea>
+    <label style="margin-top:8px">Sprechtempo <input type="range" id="tempo" min="2.4" max="4.2" step="0.1" value="3"><span id="tempoText" style="width:9em"></span></label>
+    <div class="reihe" style="margin-top:8px"><button id="lin">Hilfslinien 9:16</button><button id="ton">Ton an (Platzhalter)</button></div>
+    <h2>Einblendungen (1 bis 3 Wörter, Umbruch nach Satzzeichen)</h2>
+    <div id="gr"></div>
+    <h2>Tonspuren</h2>
+    <div id="spur"></div>
+    <p class="klein">Stimme, Musik und Geräusche sind hier Platzhalter aus dem Rechner (Piepser pro Wort, Brummton, Klick). Sie zeigen nur, wo was liegt. Die echten Aufnahmen fehlen noch.</p>
+    <h2>Untertitel: feste Regeln</h2>
+    <table>
+      <tr><th>Merkmal</th><th>Rick (bei 1080 × 1920)</th></tr>
+      <tr><td>Menge</td><td>1 bis 3 Wörter gleichzeitig, wortgenau mit der Stimme</td></tr>
+      <tr><td>Wechsel</td><td>springt ins Bild, keine Blende, keine Bewegung</td></tr>
+      <tr><td>Schrift</td><td>fette runde Grotesk (Montserrat ExtraBold), normale Groß- und Kleinschreibung, Satzzeichen bleiben</td></tr>
+      <tr><td>Farbe</td><td>Weiß, schwarze Kontur 6 bis 8 px, weicher Schatten. Keine Farben, keine Emojis</td></tr>
+      <tr><td>Größe</td><td>Schriftgröße rund 80 px (Großbuchstaben 55 bis 65 px hoch)</td></tr>
+      <tr><td>Position</td><td>waagerecht mittig, senkrecht bei 70 % der Bildhöhe, immer gleich</td></tr>
+      <tr><td>Sonst im Bild</td><td>keine Titelkarte, kein Logo, kein Aufruf am Ende</td></tr>
+    </table>
+    <h2>Audio: feste Regeln</h2>
+    <table>
+      <tr><th>Spur</th><th>Regel</th></tr>
+      <tr><td>Stimme</td><td>ein Erzähler, ruhig und trocken, eng geschnitten, keine Atempausen. Erstes Wort bei 0,0 s</td></tr>
+      <tr><td>Tempo</td><td>Englisch 3,7 Wörter pro Sekunde (gemessen). Deutsch rund 3,0 (geschätzt)</td></tr>
+      <tr><td>Musik</td><td>durchgehendes leises Bett, nie lauter als die Stimme, keine Pause über 0,3 s</td></tr>
+      <tr><td>Geräusche</td><td>zu fast jeder sichtbaren Aktion, genau auf dem Treffer. Rauschen bei Durchflügen</td></tr>
+      <tr><td>Lautheit</td><td>−14 LUFS gesamt, Spitze höchstens −2 dBTP, sehr gleichmäßig (Schwankung unter 3 LU)</td></tr>
+    </table>
+  </div>
+</main>
+<script type="module">
+import { buehne, figur3d, baueWelt, setzeLicht } from "../../C_ort/03_welt_licht/buehne.js";
+import { FAHRTEN, wendeAn } from "../05_kamera/kamera.js";
+import { zeiten, gruppen, aktuell } from "./untertitel.js";
+import { leerlauf, sprechend } from "../../A_figuren/02_animation/animation.js";
+import { POSEN, blinzeln } from "../../A_figuren/01_figuren/figur.js";
+import { schleife, hilfslinien, untertitelEbene } from "../../gemeinsam/seite.js";
+
+const bildEl = document.getElementById("bild"), B = buehne(bildEl, { breite: 405 });
+setzeLicht(B, "mittag"); baueWelt(B, "raum");
+const fig = figur3d(B); fig.mesh.position.set(0, 0, -0.8);
+const ut = untertitelEbene(bildEl, 405), linie = hilfslinien(bildEl);
+document.getElementById("lin").onclick = (e) => linie(e.target.classList.toggle("an"));
+
+let W, G, D, lauf;
+const textEl = document.getElementById("text"), tempoEl = document.getElementById("tempo"), grEl = document.getElementById("gr"), spur = document.getElementById("spur");
+function neu() {
+  const tempo = parseFloat(tempoEl.value); document.getElementById("tempoText").textContent = tempo.toFixed(1).replace(".", ",") + " Wörter/s";
+  W = zeiten(textEl.value || "…", { tempo }); G = gruppen(W); D = W[W.length - 1].bis + 0.3;
+  grEl.innerHTML = G.map((g) => `<span>${g.text}</span>`).join("");
+  const pz = (x) => (100 * x / D).toFixed(2) + "%";
+  spur.innerHTML = `<em style="top:3px">Stimme</em><em style="top:17px">Musik</em><em style="top:31px">Geräusch</em>`
+    + W.map((w) => `<i style="top:3px;left:calc(60px + (100% - 66px) * ${w.von / D});width:calc((100% - 66px) * ${(w.bis - w.von) / D} - 1px);background:#6fb3e8"></i>`).join("")
+    + `<i style="top:17px;left:60px;right:6px;background:#9bd18a;opacity:.6"></i>`
+    + G.filter((g) => /[.!?]/.test(g.text)).map((g) => `<i style="top:31px;left:calc(60px + (100% - 66px) * ${g.von / D});width:6px;background:#ff8a6a"></i>`).join("") + "<b></b>";
+  lauf?.neu(); letztesWort = -1;
+}
+textEl.oninput = neu; tempoEl.oninput = neu;
+
+// Platzhalter-Ton aus dem Rechner: kurzer Ton pro Wort, leiser Brummton als Musikbett, Klick am Satzende
+let ac = null, bett = null, letztesWort = -1;
+document.getElementById("ton").onclick = (e) => {
+  const an = e.target.classList.toggle("an"); e.target.textContent = an ? "Ton aus" : "Ton an (Platzhalter)";
+  if (an) { ac ??= new AudioContext(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(); o.type = "triangle"; o.frequency.value = 110; g.gain.value = 0.025; o.connect(g).connect(ac.destination); o.start(); bett = { o, g }; }
+  else { bett?.o.stop(); bett = null; }
+};
+function pieps(f, d, laut, art = "sine") { if (!bett) return; const o = ac.createOscillator(), g = ac.createGain(); o.type = art; o.frequency.value = f; g.gain.setValueAtTime(laut, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d); }
+
+neu();
+lauf = schleife((zeit) => {
+  const t = zeit % (D + 0.8), g = aktuell(G, t), redet = t < D - 0.3;
+  ut(g ? g.text : "");
+  [...grEl.children].forEach((s, i) => s.classList.toggle("an", G[i] === g));
+  spur.lastElementChild.style.left = `calc(60px + (100% - 66px) * ${Math.min(1, t / D)})`;
+  const wi = W.findIndex((w) => t >= w.von && t < w.bis);
+  if (wi !== letztesWort) { letztesWort = wi; if (wi >= 0) { pieps(300 + (wi * 37) % 160, 0.07, 0.06); if (/[.!?]/.test(W[wi].wort)) setTimeout(() => pieps(90, 0.12, 0.12, "square"), (W[wi].bis - W[wi].von) * 900); } }
+  fig.zeichne({ pose: leerlauf(POSEN.huefte, zeit), gesicht: redet ? sprechend("streng", zeit) : "streng", kleidung: "hemd", frisur: "kurz", blinzeln: blinzeln(zeit) });
+  wendeAn(B.kamera, FAHRTEN.push_in.bau({ ziel: [0, 1.1, -0.8], abstand: 4.4, naeher: 0.2, hoehe: 1.25, seite: 0.15 })(Math.min(1, t / D)), zeit);
+  fig.zuKamera(B.kamera); B.render();
+});
+</script>
+</body>
+</html>

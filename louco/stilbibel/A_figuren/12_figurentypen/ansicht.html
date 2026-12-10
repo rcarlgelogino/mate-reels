@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 12 · Figurentypen</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  main { display: block; }
+  #wahl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  #info { margin: 0 0 6px; max-width: 900px; }
+  .zellen { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .z { background: linear-gradient(#6f9fdc 0%, #b9d0f0 74%, #8a7f78 74%, #6f6660 100%); border-radius: 8px; position: relative; overflow: hidden; line-height: 0; }
+  .z > span { position: absolute; left: 8px; top: 8px; background: #1c2030cc; border-radius: 4px; padding: 2px 8px; font-size: 13px; line-height: 1.5; z-index: 2; }
+  .z svg { display: block; }
+  .kopf .z { background: #b9d0f0; }
+  .karte { background: #262b40; border: 1px solid #3a4160; border-radius: 10px; padding: 10px; }
+  .karte p { margin: 8px 2px 0; font-size: 13px; opacity: .85; max-width: 360px; }
+  #raum { width: 300px; border-radius: 8px; overflow: hidden; position: relative; line-height: 0; background: #000; }
+  #raum canvas { display: block; }
+  .marke { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: #e2b84a; color: #1c2030; white-space: nowrap; }
+  .marke.offen { background: #6fb3e8; }
+  table { max-width: 900px; } pre { max-width: 900px; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 12 · Figurentypen</h1><span>Wiederkehrende Figuren mit festem Aussehen · Nichts läuft von allein: Knopf oben rechts im Fenster</span></header>
+<main>
+  <div id="wahl"></div>
+  <div class="info" id="info"></div>
+
+  <h2>Aussehen</h2>
+  <div class="zellen" id="aussehen"></div>
+
+  <h2>Typische Gesichter</h2>
+  <div class="zellen kopf" id="gesichter"></div>
+
+  <h2>In Bewegung</h2>
+  <div class="zellen">
+    <div class="karte"><div class="z"><span>Gehen von der Seite</span><svg id="geh" width="520" height="340" viewBox="-1045 -150 2090 1366"></svg></div><p>Gang aus Teil 1. Die Kleidung macht jede Bewegung der Basisfigur mit.</p></div>
+    <div class="karte"><div class="z"><span>Reden von vorn</span><svg id="rede" width="240" height="340" viewBox="-470 -90 940 1330"></svg></div><p>Leerlauf und Mundbewegung aus Teil 2 mit dem Ruhegesicht des Typs.</p></div>
+    <div class="karte"><div class="z"><span id="wechselName">Gesichtswechsel</span><svg id="wechsel" width="240" height="340" viewBox="-470 -90 940 1330"></svg></div><p>Seine typischen Gesichter der Reihe nach, harter Wechsel wie im Reel.</p></div>
+    <div class="karte"><div id="raum"></div><p id="raumText"></p></div>
+  </div>
+
+  <h2>Was zu diesem Typ gehört</h2>
+  <table id="dazu"></table>
+
+  <h2>So kommt der Typ ins Reel</h2>
+  <pre id="code"></pre>
+</main>
+<script type="module">
+import { figur, blinzeln, POSEN, gehPose, gehWeg, GEH_DAUER } from "../01_figuren/figur.js";
+import { HALTUNGEN, leerlauf, sprechend, spiegeln } from "../02_animation/animation.js";
+import { buehne, figur3d, setzeLicht, baueWelt, MASS } from "../../C_ort/03_welt_licht/buehne.js";
+import { schleife, spieler, knoepfe, param } from "../../gemeinsam/seite.js";
+import { FIGURENTYPEN, aussehen } from "./typen.js";
+
+const WURZEL = new URL("../../", import.meta.url), G = (id) => document.getElementById(id);
+let typ = FIGURENTYPEN[param("typ")] ? param("typ") : Object.keys(FIGURENTYPEN)[0];
+
+// ------------------------------------------------------------------ Standbilder
+const zelle = (name, inner, w = 240, h = 340, vb = "-470 -90 940 1330") => `<div class="z"><span>${name}</span><svg width="${w}" height="${h}" viewBox="${vb}">${inner}</svg></div>`;
+function standbilder() {
+  const T = FIGURENTYPEN[typ], A = aussehen(typ), g0 = T.gesichter[0], seite = HALTUNGEN.standSeite;
+  G("info").innerHTML = `<b>${T.name}</b><br>${T.text}`;
+  G("aussehen").innerHTML = [
+    ["von vorn", { pose: POSEN.stand, gesicht: g0 }], ["von der Seite", { pose: seite, gesicht: g0 }], ["andere Seite", { pose: spiegeln(seite), gesicht: g0 }],
+    ["von hinten", { pose: POSEN.stand, ruecken: true }], ["Hände in den Hüften", { pose: POSEN.huefte, gesicht: T.gesichter[1] || g0 }], ["Jubel", { pose: POSEN.jubel, gesicht: g0 }],
+  ].map(([name, o]) => zelle(name, figur({ ...o, ...A }))).join("");
+  G("gesichter").innerHTML = T.gesichter.map((n) => zelle(n, figur({ gesicht: n, schatten: false, ...A }), 170, 170, "-250 -60 500 500")).join("");
+  const stand = { baukasten: '<span class="marke">im Baukasten</span>', sammelordner: '<span class="marke offen">noch im Sammelordner</span>' };
+  const zeilen = [["Kleidung", T.kleidung, "A_figuren/12_figurentypen/typen.js", "baukasten"], ["Frisur", T.frisur || "keine", "A_figuren/01_figuren/figur.js", "baukasten"],
+    ["Gesichter", T.gesichter.join(", "), "A_figuren/01_figuren/figur.js", "baukasten"], ...(T.dazu || [])];
+  G("dazu").innerHTML = "<tr><th>Was</th><th>Name</th><th>Datei</th><th>Stand</th></tr>" + zeilen.map(([art, name, datei, st]) => `<tr><td>${art}</td><td>${name}</td><td><code>${datei}</code></td><td>${stand[st] || st}</td></tr>`).join("");
+  G("code").textContent = `import { rolle, kleider } from "../../A_figuren/12_figurentypen/typen.js";\n\nexport const KLEIDER = { ...kleider("${typ}") };          // Kleidung des Typs für das Reel bereitstellen\n\nexport const MEINREEL = {\n  rollen: { ${typ}: rolle("${typ}") },                    // ergibt { kleidung: "${T.kleidung}", frisur: ${JSON.stringify(T.frisur)} }\n  shots: [ { figuren: [{ rolle: "${typ}", pos: [0, 0, 0], gesicht: "${g0}" }], … } ],\n};`;
+}
+
+// ------------------------------------------------------------------ Im Raum: eine Bühne, eine Figur. Requisit und Bewegung nennt der Typ (raum), sonst steht er im Leerlauf.
+const raumEl = G("raum"), B = buehne(raumEl, { breite: 300, hoehe: 340 });
+baueWelt(B, "wiese"); setzeLicht(B, "mittag");
+const F = figur3d(B), ORT = [-0.3, 0, 0.3], geladen = {};
+let raum = null;
+async function ladeRaum() {
+  const T = FIGURENTYPEN[typ], r = T.raum || {};
+  raum = geladen[typ] ??= {
+    requisit: r.requisit ? (await import(new URL(r.requisit.datei, WURZEL))).REQUISITEN[r.requisit.name] : null,
+    stimmung: r.stimmung ? (await import(new URL(r.stimmung.datei, WURZEL))).STIMMUNGEN[r.stimmung.name] : null,
+  };
+  F.loslassen("L"); F.loslassen("R");
+  if (raum.requisit) F.halte("R", raum.requisit.bau(), raum.requisit.halt);
+  G("raumText").innerHTML = raum.stimmung || raum.requisit
+    ? `Im Raum (Teil 3), mit ${[raum.requisit && "Requisit „" + raum.requisit.name + "“", raum.stimmung && "Bewegung „" + raum.stimmung.name + "“"].filter(Boolean).join(" und ")}. ${[r.requisit, r.stimmung].some((x) => x && x.datei.startsWith("sammelordner/")) ? "Das liegt noch im Sammelordner." : "Beides gehört zum Baukasten (Teil 4 und Teil 2)."}`
+    : "Im Raum (Teil 3), im Leerlauf.";
+}
+function maleRaum(t) {
+  const T = FIGURENTYPEN[typ]; let pose = leerlauf(POSEN.stand, t), gesicht = T.gesichter[0];
+  if (raum?.stimmung) { const s = raum.stimmung.bei(t); pose = s.pose; gesicht = s.gesicht ?? gesicht; }
+  const hub = pose.versatz?.[1] || 0; if (pose.versatz || pose.dreh) pose = { ...pose, versatz: [0, 0], dreh: 0 };   // der kleine Hüpfer kommt über den Standort, nicht über das Bild
+  F.mesh.position.set(ORT[0], 0, ORT[2]);
+  F.zeichne({ pose, gesicht: typeof gesicht === "string" ? sprechend(gesicht, t, 1) : gesicht, blinzeln: blinzeln(t, 3), ...aussehen(typ) });
+  B.kamera.fov = 40; B.kamera.position.set(ORT[0] + 0.7, 1.2, ORT[2] + 3.9); B.kamera.lookAt(ORT[0], 0.98, ORT[2]); B.kamera.updateProjectionMatrix();
+  F.zuKamera(B.kamera); F.mesh.position.y -= hub * MASS;
+  B.render();
+}
+
+// ------------------------------------------------------------------ Bewegung: jedes Fenster spielt erst nach Klick. Mit ?t=Sekunden steht alles an dieser Stelle.
+const SP = {};
+const mal = (id, bild, still = 0) => { const P = SP[id] ??= spieler(G(id).parentElement, { still }); if (P.braucht()) G(id).innerHTML = bild(P.zeit()); };
+const P3 = spieler(raumEl, { still: 2.45, traege: 1500 });
+schleife(() => {
+  const T = FIGURENTYPEN[typ], A = aussehen(typ), g0 = T.gesichter[0];
+  mal("geh", (t) => { const ph = t / GEH_DAUER, x = 1300 - ((ph * gehWeg()) % 2600); return `<g transform="translate(${x.toFixed(1)},0)">${figur({ pose: gehPose(ph % 1, -1), ...A })}</g>`; }, 1300 * GEH_DAUER / gehWeg());
+  mal("rede", (t) => figur({ pose: leerlauf(POSEN.stand, t), gesicht: sprechend(g0, t, 1), blinzeln: blinzeln(t, 1), ...A }), 0.3);
+  mal("wechsel", (t) => { const n = T.gesichter[Math.floor(t / 1.2) % T.gesichter.length]; G("wechselName").textContent = "Gesichtswechsel: " + n; return figur({ pose: leerlauf(POSEN.stand, t, 2), gesicht: n, blinzeln: blinzeln(t, 2), ...A }); }, 1.3);
+  if (raum && P3.braucht()) maleRaum(P3.zeit());
+}, { fenster: null });
+
+async function setzeTyp(name) { typ = name; standbilder(); await ladeRaum(); for (const P of [...Object.values(SP), P3]) P.frisch(); }
+knoepfe(G("wahl"), Object.entries(FIGURENTYPEN).map(([k, v]) => [k, v.name]), typ, setzeTyp);
+setzeTyp(typ);
+</script>
+</body>
+</html>

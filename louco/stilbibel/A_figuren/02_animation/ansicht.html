@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 2 · Figuren-Animation</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<style>
+  main { display: block; }
+  #wahl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .bereich { display: none; } .bereich.an { display: block; }
+  .zellen { display: flex; gap: 12px; flex-wrap: wrap; }
+  .z { background: linear-gradient(#6f9fdc 0%, #b9d0f0 74%, #8a7f78 74%, #6f6660 100%); border-radius: 8px; position: relative; overflow: hidden; }
+  .z > span { position: absolute; left: 8px; top: 8px; background: #1c2030cc; border-radius: 4px; padding: 2px 8px; font-size: 13px; z-index: 2; }
+  .z svg { display: block; }
+  .karte { background: #262b40; border: 1px solid #3a4160; border-radius: 10px; padding: 10px; }
+  .karte p { margin: 8px 2px 0; font-size: 13px; opacity: .85; min-height: 4.4em; }
+  .kopf .z { background: #b9d0f0; } .kopf p { min-height: 0; text-align: center; margin-top: 6px; }
+  .kopf p b { color: #ffd76a; font-weight: 600; }
+  .balken { height: 14px; border-radius: 4px; overflow: hidden; display: flex; margin-top: 8px; position: relative; background: #12151f; }
+  .balken i { display: block; height: 100%; }
+  .balken b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; }
+  .balken u { position: absolute; top: 0; bottom: 0; width: 3px; background: #ffd76a; }
+  .leg { display: flex; gap: 12px; font-size: 12px; margin: 6px 2px 10px; flex-wrap: wrap; opacity: .85; }
+  .leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+  .f1 { background: #6fb3e8; } .f2 { background: #ff8a6a; } .f3 { background: #9bd18a; } .f4 { background: #555c78; } .f5 { background: #ffd76a; }
+  .gitter { display: grid; grid-template-columns: repeat(3, 96px); gap: 6px; }
+  .gitter .z span { font-size: 11px; padding: 1px 5px; left: 4px; top: 4px; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 2 · Figuren-Animation</h1><span>Regeln: A_figuren/02_animation/regeln.md · Gehen und Rennen: Prüfblatt Figuren</span></header>
+<main>
+  <div id="wahl"></div>
+
+  <div class="bereich" id="s_basis">
+    <h2>Immer aktiv</h2>
+    <div class="zellen" id="basis"></div>
+  </div>
+
+  <div class="bereich" id="s_gesten">
+    <h2>Gesten: Ausholen, Hauptbewegung, Nachfedern</h2>
+    <div class="leg"><span><i class="f1"></i>Ausholen</span><span><i class="f2"></i>Hauptbewegung (schnell)</span><span><i class="f3"></i>Nachfedern</span><span><i class="f4"></i>Halten und Pause</span><span><i class="f5"></i>Treffer (Geräusch, Effekt)</span></div>
+    <div class="zellen" id="gesten"></div>
+  </div>
+
+  <div class="bereich" id="s_koerper">
+    <h2>Ganzer Körper: Sitzen, Stolpern, Fallen, Sterben, Krabbeln</h2>
+    <div class="leg"><span><i class="f1"></i>Ausholen</span><span><i class="f2"></i>Hauptbewegung (schnell)</span><span><i class="f3"></i>Nachfedern</span><span><i class="f4"></i>Halten und Pause</span><span><i class="f5"></i>Treffer (Geräusch, Effekt)</span></div>
+    <div class="zellen" id="koerper"></div>
+    <h2>Haltungen zum Halten</h2>
+    <div class="zellen" id="haltungen"></div>
+  </div>
+
+  <div class="bereich" id="s_stimmung">
+    <h2>Stimmungen: Haltung und Gesicht als Schleife</h2>
+    <div class="zellen" id="stimmung"></div>
+  </div>
+
+  <div class="bereich" id="s_gesicht">
+    <h2>Blickrichtungen</h2>
+    <div class="zellen" id="blick"></div>
+    <h2>Mundformen beim Sprechen</h2>
+    <div class="zellen" id="mund"></div>
+    <h2>Alle Gesichter</h2>
+    <div class="zellen" id="gesichter"></div>
+  </div>
+</main>
+<script type="module">
+import { figur, POSEN, GESICHTER, blinzeln } from "../01_figuren/figur.js";
+import { leerlauf, sprechend, redeKopf, ausdruck, ruck, mitBlick, kopfDreh, umschauen, BLICKE, AKTIONEN, mimik, HALTUNGEN, SITZ,
+  krabbelPose, KRABBEL_DAUER, krabbelWeg, STIMMUNGEN, MUND_TAKT, RUCK_DAUER } from "./animation.js";
+import { schleife, spieler, param, knoepfe } from "../../gemeinsam/seite.js";
+
+const el = (id) => document.getElementById(id), komma = (x) => x.toString().replace(".", ",");
+const VB = [-500, 1000], H = 350, HOEHE = 1420;
+/** Karte mit Figur. vb = [x0, Breite] des Ausschnitts in Figur-Einheiten. */
+const karte = (ziel, id, titel, text, extra = "", vb = VB) => {
+  const b = Math.round(H * vb[1] / HOEHE);
+  ziel.insertAdjacentHTML("beforeend", `<div class="karte" style="width:${b + 20}px"><div class="z"><span>${titel}</span><svg id="${id}" width="${b}" height="${H}" viewBox="${vb[0]} -200 ${vb[1]} ${HOEHE}"></svg></div>${extra}<p>${text}</p></div>`);
+};
+const kopfKarte = (ziel, id, titel, b = 150) => ziel.insertAdjacentHTML("beforeend",
+  `<div class="karte kopf" style="width:${b + 20}px"><div class="z"><svg id="${id}" width="${b}" height="${Math.round(b * 0.96)}" viewBox="-250 -100 500 480"></svg></div><p>${titel}</p></div>`);
+const F = { kleidung: "hemd", frisur: "kurz" };
+const ruhig = ["neutral", "streng", "ueberlegen", "traurig", "skeptisch", "nachdenklich", "verlegen", "muede"];
+
+// Sitzgelegenheit: einfache Kiste, wird hinter die Figur gezeichnet
+const kiste = (x, y, b) => `<rect x="${x - b / 2}" y="${y}" width="${b}" height="${1152 - y}" rx="12" fill="#9a6a44" stroke="#1b1b2a" stroke-width="10"/>`
+  + `<path d="M ${x - b / 2 + 8},${y + 46} H ${x + b / 2 - 8}" stroke="#1b1b2a" stroke-width="7" opacity=".5"/>`;
+const SITZBILD = { vorn: kiste(SITZ.vorn.x, SITZ.vorn.y, 380), seite: kiste(SITZ.seite.x - 24, SITZ.seite.y, 250) };
+
+// ------------------------------------------------------------------ Abspielen nur nach Klick
+// Jedes bewegte Fenster hat seine eigene Uhr und einen Knopf oben rechts. mal() zeichnet es nur, wenn es läuft oder neu gezeichnet werden muss.
+// still = Zeitpunkt des Standbilds vor dem ersten Abspielen. Unbewegte Fenster (fix) werden einmal gezeichnet und haben keinen Knopf.
+const SP = {}, FERTIG = new Set();
+const mal = (id, bild, still = 0) => { const P = SP[id] ??= spieler(el(id).parentElement, { still }); if (P.braucht()) el(id).innerHTML = bild(P.zeit()); };
+const fix = (id, bild) => { if (FERTIG.has(id)) return; FERTIG.add(id); el(id).innerHTML = bild(); };
+
+// ------------------------------------------------------------------ Bereich: Immer aktiv
+const basis = el("basis");
+karte(basis, "b0", "Ohne Leerlauf", "Zum Vergleich: völlig starr. So steht bei Rick nie eine Figur im Bild.");
+karte(basis, "b1", "Leerlauf", "Atmen nur im Rumpf: Schultern und Hände heben sich um rund 2 Einheiten, die Beine bleiben ruhig. Kopf wiegt leicht, Blinzeln.");
+karte(basis, "b5", "Umherschauen", "Der Blick springt alle 0,7 bis 1,9 s auf ein neues Ziel, der Kopf dreht ein Stück nach. Für wartende Figuren.");
+karte(basis, "b2", "Sprechen", `Sechs Mundformen in ungleichen Längen (im Mittel ${komma(MUND_TAKT)} s), dazwischen kurze Pausen. Auf betonten Silben: Mund weit, Brauen hoch, Kopf nickt.`);
+karte(basis, "b6", "Sprechen, wütend", "Gesichter mit Zähnen behalten ihren Mund, die Zahnreihe klappt im selben Takt auf und zu.");
+karte(basis, "b3", "Ausdruckswechsel", `Harter Tausch ohne Überblendung, dazu ein Kopf-Ruck von ${komma(RUCK_DAUER)} s. Folge wie bei Ricks Pointen: neutral, Schock, Grinsen.`);
+karte(basis, "b4", "Zwei Figuren", "Jede Figur bekommt einen eigenen Versatz. Sie atmen, blinzeln und reden nie im Gleichtakt.");
+const folge = [[0, "neutral"], [1.4, "schock"], [2.6, "ueberlegen"]], FD = 4.0;
+function zeigeBasis() {
+  fix("b0", () => figur(F));
+  mal("b1", (t) => figur({ ...F, pose: leerlauf(POSEN.stand, t), blinzeln: blinzeln(t) }));
+  mal("b5", (t) => { const u = umschauen(t, 1); return figur({ ...F, pose: kopfDreh(leerlauf(POSEN.stand, t, 5), u.dreh), gesicht: mitBlick("neutral", u.schau), blinzeln: blinzeln(t, 5) }); }, 1.2);
+  mal("b2", (t) => figur({ ...F, pose: redeKopf(leerlauf(POSEN.huefte, t, 2), t), gesicht: sprechend("streng", t), blinzeln: blinzeln(t, 2) }), 0.5);
+  mal("b6", (t) => figur({ ...F, pose: redeKopf(leerlauf(POSEN.zeigen, t, 2), t, 3), gesicht: sprechend("wuetend", t, 3) }), 0.5);
+  mal("b3", (t) => { const a = ausdruck(folge, t % FD); return figur({ ...F, pose: ruck(leerlauf(POSEN.stand, t, 4), a.seit), gesicht: a.name, blinzeln: a.name === "neutral" ? blinzeln(t, 4) : 0 }); }, 1.9);
+  mal("b4", (t) => `<g transform="translate(-190,60) scale(.78)">${figur({ pose: redeKopf(leerlauf(POSEN.stand, t, 1), t, 1), gesicht: sprechend("neutral", t, 1), kleidung: "jacke", blinzeln: blinzeln(t, 1) })}</g>`
+    + `<g transform="translate(190,60) scale(.78)">${figur({ ...F, pose: leerlauf(POSEN.stand, t, 6), blinzeln: blinzeln(t, 6) })}</g>`, 0.5);
+}
+
+// ------------------------------------------------------------------ Bereiche: Gesten und Ganzer Körper
+const PAUSE = 1.0;
+function aktionsKarte(ziel, n, a) {
+  const ges = a.dauer + PAUSE, [p1, p2, p3] = a.phasen, pz = (x) => (100 * x / ges).toFixed(1);
+  const richtung = a.breit ? Math.sign(a.pose(a.dauer).dreh || 1) : 0;
+  karte(ziel, "a_" + n, a.name, a.text + ` <span class="klein">(${komma(a.dauer)} s)</span>`,
+    `<div class="balken" id="bk_${n}"><i class="f1" style="width:${pz(p1)}%"></i><i class="f2" style="width:${pz(p2 - p1)}%"></i><i class="f3" style="width:${pz(p3 - p2)}%"></i><i class="f4" style="width:${pz(ges - p3)}%"></i>`
+    + (a.treffer !== undefined ? `<u style="left:${pz(a.treffer)}%"></u>` : "") + `<b></b></div>`,
+    richtung > 0 ? [-400, 1740] : richtung < 0 ? [-1340, 1740] : VB);
+}
+const gruppen = { geste: el("gesten"), koerper: el("koerper") };
+for (const [n, a] of Object.entries(AKTIONEN)) aktionsKarte(gruppen[a.gruppe], n, a);
+karte(gruppen.koerper, "krabbel", "Krabbeln", `Kreislauf wie Gehen: Hand und gegenüberliegendes Knie gehen zusammen vor. Ein Doppelschritt dauert ${komma(KRABBEL_DAUER)} s und bringt ${Math.round(krabbelWeg())} Einheiten Weg.`, "", [-560, 1340]);
+function zeigeAktionen(gruppe) {
+  for (const [n, ak] of Object.entries(AKTIONEN)) {
+    if (ak.gruppe !== gruppe) continue;
+    const ges = ak.dauer + PAUSE;
+    mal("a_" + n, (t) => {
+      const lokal = t % ges, g = (lokal <= ak.dauer && ak.gesichtBei?.(lokal)) || mimik(n, lokal) || "neutral";      // gesichtBei: Gesicht, das die Aktion selbst über die Zeit vorgibt (Trinken)
+      el("bk_" + n).lastElementChild.style.left = (100 * lokal / ges).toFixed(1) + "%";
+      return (ak.sitz ? SITZBILD[ak.sitz] : "") + figur({ ...F, pose: leerlauf(ak.pose(lokal), t, 3), gesicht: g, blinzeln: typeof g === "string" && ruhig.includes(g) ? blinzeln(t, 3) : 0 });
+    }, ak.treffer ?? (ak.phasen[0] + ak.phasen[1]) / 2);                // Standbild: der Treffer, sonst die Mitte der Hauptbewegung
+  }
+}
+const halt = el("haltungen");
+const HALT = [["sitzVorn", "Sitzen von vorn", "Beine zur Kamera verkürzt, Hände auf den Oberschenkeln.", "neutral", VB, "vorn"],
+  ["sitzSeite", "Sitzen von der Seite", "Oberschenkel waagerecht, Unterschenkel senkrecht, Hände locker auf den Oberschenkeln.", "neutral", VB, "seite"],
+  ["liegenBauch", "Liegen auf dem Bauch", "Endlage nach dem Hinfallen: Arme nach vorn, Füße zeigen nach hinten.", "schmerz", [-400, 1740]],
+  ["liegenSeite", "Liegen, steif", "Endlage nach dem Umfallen und Sterben. Mit „spiegeln“ auch nach links.", "tot", [-400, 1740]]];
+for (const [n, titel, text, , vb] of HALT) karte(halt, "h_" + n, titel, text, "", vb);
+function zeigeKoerper() {
+  zeigeAktionen("koerper");
+  mal("krabbel", (t) => figur({ ...F, pose: krabbelPose(t / KRABBEL_DAUER, 1), gesicht: "nervoes" }), 0.2);
+  for (const [n, , , g, , sitz] of HALT) mal("h_" + n, (t) => (sitz ? SITZBILD[sitz] : "") + figur({ ...F, pose: leerlauf(HALTUNGEN[n], t, 2), gesicht: g, blinzeln: g === "neutral" ? blinzeln(t, 2) : 0 }));
+}
+
+// ------------------------------------------------------------------ Bereich: Stimmungen
+for (const [n, s] of Object.entries(STIMMUNGEN)) karte(el("stimmung"), "st_" + n, s.name, s.text);
+function zeigeStimmung() {
+  for (const [n, s] of Object.entries(STIMMUNGEN)) mal("st_" + n, (t) => { const x = s.bei(t); return figur({ ...F, pose: x.pose, gesicht: x.gesicht, blinzeln: x.gesicht === "muede" || x.gesicht === "traurig" ? blinzeln(t, 2) : 0 }); }, 0.6);
+}
+
+// ------------------------------------------------------------------ Bereich: Gesichter und Blick
+const NEU = ["traurig", "weinen", "angst", "staunen", "skeptisch", "nachdenklich", "verlegen", "muede", "gaehnen", "schmerz", "tot"];
+const RASTER = ["linksOben", "oben", "rechtsOben", "links", "mitte", "rechts", "linksUnten", "unten", "rechtsUnten"];
+const BLICKNAME = { linksOben: "links oben", oben: "oben", rechtsOben: "rechts oben", links: "links", mitte: "Mitte", rechts: "rechts", linksUnten: "links unten", unten: "unten", rechtsUnten: "rechts unten" };
+const raster = (id, titel, text) => el("blick").insertAdjacentHTML("beforeend", `<div class="karte" style="width:320px"><div class="gitter">`
+  + RASTER.map((r) => `<div class="z" style="background:#b9d0f0"><span>${BLICKNAME[r]}</span><svg id="${id}_${r}" width="96" height="92" viewBox="-250 -100 500 480"></svg></div>`).join("") + `</div><p><b>${titel}</b><br>${text}</p></div>`);
+raster("bl_n", "Normale Augen", "Das Punktauge wandert, das Lid geht beim Blick nach unten mit, die Brauen folgen leicht.");
+raster("bl_r", "Große Augen (Schock, Staunen, Angst)", "Die Pupille wandert im weißen Auge bis an den Rand.");
+raster("bl_k", "Mit Kopfdrehung", "Bei starkem Blick zur Seite dreht der Kopf ein Stück mit, die Augen gehen voraus.");
+kopfKarte(el("blick"), "bl_lauf", "Blick läuft im Kreis", 230);
+const MUNDFORM = [["zu", 0, "zu (Pause)"], ["auf", 0.3, "klein"], ["auf", 1, "weit (betont)"], ["o", 0.5, "rund"], ["breit", 0.6, "breit mit Zähnen"], ["schief", 0.6, "schief"]];
+MUNDFORM.forEach(([, , name], i) => kopfKarte(el("mund"), "md_" + i, name));
+kopfKarte(el("mund"), "md_lauf", "<b>läuft</b>");
+for (const g of Object.keys(GESICHTER)) kopfKarte(el("gesichter"), "g_" + g, g + (NEU.includes(g) ? " <b>neu</b>" : ""));
+function zeigeGesicht() {
+  for (const r of RASTER) {
+    fix("bl_n_" + r, () => figur({ ...F, gesicht: mitBlick("neutral", r), schatten: false }));
+    fix("bl_r_" + r, () => figur({ ...F, gesicht: mitBlick("staunen", r), schatten: false }));
+    fix("bl_k_" + r, () => figur({ ...F, pose: kopfDreh(POSEN.stand, 0.45 * BLICKE[r][0]), gesicht: mitBlick("streng", r), schatten: false }));
+  }
+  // nur die Augen wandern, Kopf und Gesicht bleiben gleich groß
+  mal("bl_lauf", (t) => { const w = t * 1.3; return figur({ ...F, gesicht: mitBlick("neutral", [Math.cos(w), Math.sin(w)]), schatten: false }); }, 0.5);
+  MUNDFORM.forEach(([form, auf], i) => fix("md_" + i, () => figur({ ...F, gesicht: { ...GESICHTER.neutral, mund: { art: "sprech", form, auf } }, schatten: false })));
+  mal("md_lauf", (t) => figur({ ...F, pose: redeKopf(POSEN.stand, t), gesicht: sprechend("neutral", t), schatten: false, blinzeln: blinzeln(t) }), 0.5);
+  // Gesichter stehen still. Nur das Weinen bewegt sich (Tränen laufen) und hat deshalb einen Knopf.
+  for (const g of Object.keys(GESICHTER)) {
+    if (g === "weinen") mal("g_" + g, (t) => figur({ ...F, gesicht: { ...GESICHTER.weinen, traenen: t * 1.1 }, schatten: false }), 0.6);
+    else fix("g_" + g, () => figur({ ...F, gesicht: g, schatten: false }));
+  }
+}
+
+// ------------------------------------------------------------------ Umschalten: es wird immer nur der sichtbare Bereich gezeichnet, und davon nur, was läuft
+const BEREICHE = [["basis", "Immer aktiv"], ["gesten", "Gesten"], ["koerper", "Ganzer Körper"], ["stimmung", "Stimmungen"], ["gesicht", "Gesichter und Blick"]];
+const ZEIGE = { basis: zeigeBasis, gesten: () => zeigeAktionen("geste"), koerper: zeigeKoerper, stimmung: zeigeStimmung, gesicht: zeigeGesicht };
+let bereich = param("bereich", "basis"); if (!ZEIGE[bereich]) bereich = "basis";
+const waehle = (id) => { bereich = id; for (const [b] of BEREICHE) el("s_" + b).classList.toggle("an", b === id); };
+knoepfe(el("wahl"), BEREICHE, bereich, waehle); waehle(bereich);
+schleife(() => ZEIGE[bereich]());
+</script>
+</body>
+</html>

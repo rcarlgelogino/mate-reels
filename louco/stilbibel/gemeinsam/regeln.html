@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stil-Bibel · Regeln lesen</title>
+<link rel="stylesheet" href="seite.css">
+<style>
+  main { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; align-items: start; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  #liste { position: sticky; top: 10px; background: #232840; border: 1px solid #343b58; border-radius: 10px; padding: 10px 12px; font-size: 14px; max-height: calc(100vh - 20px); overflow: auto; }
+  #liste h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .65; margin: 12px 0 4px; }
+  #liste h3:first-child { margin-top: 2px; }
+  #liste a { display: block; color: #e8e8ee; text-decoration: none; padding: 3px 8px; border-radius: 6px; }
+  #liste a:hover { background: #343b58; }
+  #liste a.an { background: #e8e8ee; color: #1c2030; font-weight: 600; }
+  #text { max-width: 900px; min-width: 0; }
+  #oben { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  #oben a.btn { background: #e8e8ee; color: #1c2030; text-decoration: none; border-radius: 6px; padding: 6px 12px; font-weight: 600; font-size: 14px; }
+  #oben code { opacity: .8; }
+  #text h1 { font-size: 24px; margin: 0 0 12px; }
+  #text h2 { font-size: 18px; text-transform: none; letter-spacing: 0; opacity: 1; margin: 28px 0 8px; padding-top: 10px; border-top: 1px solid #3a4160; }
+  #text h3 { font-size: 16px; margin: 20px 0 6px; }
+  #text h4 { font-size: 15px; margin: 16px 0 4px; }
+  #text p { margin: 8px 0; }
+  #text a { color: #9db6ff; }
+  #text ul, #text ol { margin: 8px 0; padding-left: 22px; }
+  #text li { margin: 3px 0; }
+  #text table { display: block; overflow-x: auto; margin: 10px 0; }
+  #text th { background: #232840; opacity: 1; }
+  #text blockquote { margin: 10px 0; padding: 6px 14px; border-left: 3px solid #5a6388; opacity: .85; }
+  #text hr { border: 0; border-top: 1px solid #3a4160; margin: 20px 0; }
+  #marken { font-size: 13px; margin: 0 0 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+  #marken a { background: #2a3045; border: 1px solid #454d6b; border-radius: 99px; padding: 2px 10px; text-decoration: none; color: #e8e8ee; }
+</style>
+</head>
+<body>
+<header><a href="../index.html">← Übersicht</a><h1>Regeln lesen</h1><span>Die Textdateien der Stil-Bibel, lesbar im Browser. Geändert werden sie in den Dateien selbst.</span></header>
+<main>
+  <nav id="liste"></nav>
+  <div id="text"></div>
+</main>
+<script type="module">
+import { GRUPPEN, TEILE, TEXTE, titel } from "./inhalt.js";
+import { param } from "./seite.js";
+
+// Nur Dateien aus dem Inhaltsverzeichnis werden geladen.
+const ERLAUBT = [...TEXTE.map(([n, p]) => p), ...TEILE.map((t) => t.regeln)];
+let datei = param("datei", "UEBERSICHT.md"); if (!ERLAUBT.includes(datei)) datei = "UEBERSICHT.md";
+const WURZEL = new URL("../", import.meta.url), adresse = (p) => new URL(p, WURZEL);
+const hier = (p) => "regeln.html?datei=" + encodeURIComponent(p);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Liste links: erst Allgemeines, dann die Gruppen
+document.getElementById("liste").innerHTML = `<h3>Allgemein</h3>${TEXTE.map(([n, p]) => `<a href="${hier(p)}" class="${p === datei ? "an" : ""}">${esc(n)}</a>`).join("")}`
+  + GRUPPEN.map((g) => `<h3>${g.buchstabe} · ${esc(g.name)}</h3>${g.teile.map((t) => `<a href="${hier(t.regeln)}" class="${t.regeln === datei ? "an" : ""}">${esc(t.nr ? t.nr + " · " + t.name : t.name)}</a>`).join("")}`).join("");
+
+// ------------------------------------------------------------------ Kleiner Markdown-Leser: Überschriften, Absätze, Listen, Tabellen, Code, Links, fett
+const ordner = datei.includes("/") ? datei.slice(0, datei.lastIndexOf("/") + 1) : "";
+function verweis(ziel) {
+  if (/^(https?:|mailto:|#)/.test(ziel)) return ziel;
+  const [pfad, anker = ""] = ziel.split("#"), voll = new URL(pfad, adresse(ordner + "x")).href, rel = voll.startsWith(WURZEL.href) ? voll.slice(WURZEL.href.length) : "../" + voll.slice(new URL("../", WURZEL).href.length);
+  return ERLAUBT.includes(rel) ? hier(rel) + (anker ? "#" + anker : "") : voll + (anker ? "#" + anker : "");
+}
+function zeile(s) {
+  const code = []; s = s.replace(/`([^`]+)`/g, (m, c) => { code.push(c); return "\u0000" + (code.length - 1) + "\u0000"; });
+  s = esc(s).replace(/&lt;(\/?)code&gt;/g, "<$1code>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, z) => `<a href="${verweis(z.replace(/&amp;/g, "&"))}">${t}</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:!?]|$)/g, "$1<i>$2</i>");
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => "<code>" + esc(code[+i]) + "</code>");
+}
+const marke = (t) => t.toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-").replace(/^-|-$/g, "");
+function lies(md) {
+  const Z = md.replace(/\r/g, "").split("\n"), aus = [], kapitel = []; let i = 0;
+  const zellen = (z) => z.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => zeile(c.trim().replace(/\\\|/g, "|")));
+  while (i < Z.length) {
+    const z = Z[i];
+    if (!z.trim()) { i++; continue; }
+    if (z.startsWith("```")) { const b = []; i++; while (i < Z.length && !Z[i].startsWith("```")) b.push(Z[i++]); i++; aus.push("<pre>" + esc(b.join("\n")) + "</pre>"); continue; }
+    const h = /^(#{1,4})\s+(.*)$/.exec(z);
+    if (h) { const n = h[1].length, id = marke(h[2]); if (n === 2) kapitel.push([h[2], id]); aus.push(`<h${n} id="${id}">${zeile(h[2])}</h${n}>`); i++; continue; }
+    if (/^\s*([-*_])\1\1+\s*$/.test(z)) { aus.push("<hr>"); i++; continue; }
+    if (z.trim().startsWith("|") && i + 1 < Z.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(Z[i + 1])) {
+      const kopf = zellen(z); i += 2; const reihen = []; while (i < Z.length && Z[i].trim().startsWith("|")) reihen.push(zellen(Z[i++]));
+      aus.push("<table><tr>" + kopf.map((c) => `<th>${c}</th>`).join("") + "</tr>" + reihen.map((r) => "<tr>" + r.map((c) => `<td>${c}</td>`).join("") + "</tr>").join("") + "</table>"); continue;
+    }
+    if (/^\s*>/.test(z)) { const b = []; while (i < Z.length && /^\s*>/.test(Z[i])) b.push(Z[i++].replace(/^\s*>\s?/, "")); aus.push("<blockquote>" + zeile(b.join(" ")) + "</blockquote>"); continue; }
+    const li = (s) => /^\s*([-*]|\d+\.)\s+/.exec(s);
+    if (li(z)) {
+      // Liste mit einer Stufe Einrückung
+      const geordnet = /^\s*\d+\./.test(z), basis = z.search(/\S/), teile = [];
+      while (i < Z.length && (li(Z[i]) || (Z[i].trim() && Z[i].search(/\S/) > basis))) {
+        const s = Z[i], tief = s.search(/\S/) > basis + 1;
+        if (li(s) && !tief) teile.push({ text: s.replace(/^\s*([-*]|\d+\.)\s+/, ""), unter: [] });
+        else if (li(s) && teile.length) teile[teile.length - 1].unter.push(s.replace(/^\s*([-*]|\d+\.)\s+/, ""));
+        else if (teile.length) teile[teile.length - 1].text += " " + s.trim();
+        i++;
+      }
+      const t = geordnet ? "ol" : "ul";
+      aus.push(`<${t}>` + teile.map((p) => "<li>" + zeile(p.text) + (p.unter.length ? "<ul>" + p.unter.map((u) => "<li>" + zeile(u) + "</li>").join("") + "</ul>" : "") + "</li>").join("") + `</${t}>`); continue;
+    }
+    const b = []; while (i < Z.length && Z[i].trim() && !/^(#{1,4}\s|```|\s*>|\s*([-*]|\d+\.)\s+)/.test(Z[i]) && !(Z[i].trim().startsWith("|") && b.length === 0)) b.push(Z[i++].trim());
+    if (b.length) aus.push("<p>" + zeile(b.join(" ")) + "</p>"); else { aus.push("<p>" + zeile(z) + "</p>"); i++; }
+  }
+  return { html: aus.join("\n"), kapitel };
+}
+
+const teil = TEILE.find((t) => t.regeln === datei), ziel = document.getElementById("text");
+try {
+  const r = await fetch(adresse(datei)); if (!r.ok) throw new Error(r.status);
+  const { html, kapitel } = lies(await r.text());
+  ziel.innerHTML = `<div id="oben">${teil ? `<a class="btn" href="../${teil.seite}">${esc(titel(teil))} ansehen</a>` : ""}<span class="klein">Datei: <code>${esc(datei.replace("../", ""))}</code></span></div>`
+    + (kapitel.length > 2 ? `<div id="marken">${kapitel.map(([t, id]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</div>` : "") + html;
+  document.title = "Regeln · " + (teil ? titel(teil) : TEXTE.find(([n, p]) => p === datei)?.[0] ?? datei);
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+} catch (e) { ziel.innerHTML = `<p class="fehler">Die Datei <code>${esc(datei)}</code> ließ sich nicht laden (${esc(String(e.message))}).</p>`; }
+</script>
+</body>
+</html>

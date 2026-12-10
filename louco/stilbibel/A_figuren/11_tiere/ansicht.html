@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 11 · Tiere</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  main { display: block; }
+  #tierwahl, #wahl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #tierwahl { margin-bottom: 8px; } #tierwahl button { font-size: 16px; padding: 8px 20px; font-weight: 700; }
+  #tierwahl > span { opacity: .6; font-size: 13px; margin-right: 4px; }
+  #wahl { margin-bottom: 14px; padding-top: 8px; border-top: 1px solid #3a4160; }
+  #wahl .luecke { flex: 1; }
+  .bereich { display: none; } .bereich.an { display: block; }
+  .zellen { display: flex; gap: 12px; flex-wrap: wrap; }
+  .z { background: linear-gradient(#6f9fdc 0%, #b9d0f0 72%, #8a7f78 72%, #6f6660 100%); border-radius: 8px; position: relative; overflow: hidden; }
+  .z > span { position: absolute; left: 8px; top: 8px; background: #1c2030cc; border-radius: 4px; padding: 2px 8px; font-size: 13px; z-index: 2; }
+  .z svg { display: block; }
+  .karte { background: #262b40; border: 1px solid #3a4160; border-radius: 10px; padding: 10px; }
+  .karte p { margin: 8px 2px 0; font-size: 13px; opacity: .85; min-height: 4.4em; }
+  .kopf .z { background: #b9d0f0; } .kopf p { min-height: 0; text-align: center; margin-top: 6px; }
+  .takt { display: grid; grid-template-columns: 84px 1fr; gap: 3px 8px; margin-top: 8px; font-size: 12px; align-items: center; position: relative; }
+  .takt div { height: 9px; border-radius: 3px; background: #12151f; position: relative; overflow: hidden; }
+  .takt div i { position: absolute; top: 0; bottom: 0; background: #9bd18a; }
+  .takt b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 11 · Tiere</h1><span>Regeln: A_figuren/11_tiere/regeln.md · Katze, Maus, Vogel · jedes Fenster spielt erst nach Klick auf den Knopf oben rechts</span></header>
+<main>
+  <div id="tierwahl"><span>Tier:</span></div>
+  <div id="wahl"></div>
+  <div id="inhalt"></div>
+  <div id="werkbank" style="position:absolute;left:-9999px;top:0;width:380px;height:400px;overflow:hidden"></div>
+</main>
+<script type="module">
+import { figur, POSEN, blinzeln, gehPose, gehWeg, GEH_DAUER, BODEN, INK } from "../01_figuren/figur.js";
+import { KATZE_POSEN } from "./katze.js";
+import { MAUS_POSEN } from "./maus.js";
+import { VOGEL_POSEN } from "./vogel.js";
+import { leerlauf } from "../02_animation/animation.js";
+import { TIERE } from "./tiere.js";
+import { schleife, spieler, param, knoepfe } from "../../gemeinsam/seite.js";
+
+const el = (id) => document.getElementById(id), komma = (x, n = 2) => x.toFixed(n).replace(".", ",");
+const EINHEIT = (BODEN + 80) / 1.8, STAND_Y = 1140;                      // Einheiten pro Meter, wie bei der Figur
+const FIGUR_TEMPO = gehWeg() / GEH_DAUER;
+let richtung = param("richtung") === "-1" ? -1 : 1;
+
+// ------------------------------------------------------------------ Was die Seite über jedes Tier wissen muss
+// Ausschnitte [x, y, Breite, Höhe] in Grundmaßen des Tiers: normal, breit (für Strecken) und hoch (für Kante und Flug). Sie wachsen mit der Größe des Tiers.
+// hoehe: Füße bis höchster Punkt im Stand (Grundmaße). kopf: Ausschnitt und Mitte des Kopfes für die Gesichter-Kacheln.
+const SICHT = {
+  katze: {
+    vb: [-300, 690, 600, 500], breit: [-560, 690, 1120, 500], hoch: [-300, 690, 600, 500], hoehe: STAND_Y - (KATZE_POSEN.stand.koerper[1] - 192),
+    kopf: { vb: [-14, 772, 248, 226], cx: 110, pose: (g) => ({ ...KATZE_POSEN.stand, kopf: { ...KATZE_POSEN.stand.kopf, dreh: 0 }, ohr: g === "fauchen" ? 1 : 0 }) },
+    posen: { stand: ["Stand", "Grundhaltung. Schwanz hoch, Spitze eingerollt."], sitz: ["Sitzen", "Körper steil, Vorderbeine gerade, Hinterpfoten schauen vorn hervor."], lieg: ["Liegen", "Bauch am Boden, Kopf tief."],
+      lauer: ["Lauern", "Tief geduckt vor dem Sprung, Schwanz flach."], flug: ["Im Sprung", "Lang gestreckt, Pfoten voraus und nach hinten. Nur in der Luft."], buckel: ["Buckel", "Rücken hoch, Fell gesträubt, Schwanz dick und steil."], streck: ["Strecken", "Brust tief, Hinterteil oben."] },
+    posenGesicht: { buckel: "fauchen", lauer: "streng", flug: "streng", streck: "froh" }, posenHub: { flug: -60 },
+    gang: {
+      gehen: (g) => `Viertakt: hinten nah, vorn nah, hinten fern, vorn fern. Jede Pfote steht 64 % der Zeit, es sind immer mindestens zwei am Boden. Die Vorderpfote hebt ab, kurz bevor die Hinterpfote derselben Seite fast an derselben Stelle aufsetzt. Kopf und Schultern wippen gegeneinander, der Schwanz schwingt nach. ${g}. Grün = Pfote am Boden.`,
+      rennen: (g) => `Galopp in vier Abschnitten: 1 Die Hinterpfoten setzen weit vorn unter dem runden Rücken auf und stoßen ab. 2 Gestreckter Flug: Vorderbeine weit vor, Hinterbeine weit zurück, Körper lang und flach, Schwanz in Verlängerung. 3 Die Vorderpfoten fangen auf. 4 Gesammelter Flug: Rücken rund, die Hinterpfoten schwingen an den Vorderpfoten vorbei nach vorn. ${g}.`,
+    },
+    gangGesicht: { rennen: "streng" },
+    neben: { pose: { ...KATZE_POSEN.sitz, kopf: { ...KATZE_POSEN.sitz.kopf, dreh: 0 } }, x: 250, text: (h, m) => `Die Katze reicht der Figur bis zum Oberschenkel: ${h} Einheiten bis zu den Ohrspitzen, das sind ${m} m bei 1,8 m Figur. Sie ist bewusst größer als eine echte Katze, damit das Gesicht auch im Hochformat lesbar bleibt.` },
+    mit: { gang: "rennen", eigen: "gehen", abstand: 470, hoch: 0, text: (v, eigen) => `Die Figur geht ${v} Einheiten pro Sekunde. Im Schritt schafft die Katze nur ${eigen}. Neben einer gehenden Figur galoppiert sie deshalb langsam, der Takt wird auf das Tempo der Figur gestellt.` },
+    drei: { gang: "gehen", hoch: 0, text: "Auf der Bühne steht die Katze wie die Figur als flache Bildfläche, mit eigenem Schatten und im Licht der Welt: <code>figur3d(B, { bild: katzeSVG })</code>. Sie geht hier im Schritt vor der Figur hin und her und dreht am Ende um." },
+    regeln: (z) => [
+      ["Bauweise", "Wie die Figur: Pose + Gesicht aus Zahlen, alles mischbar. Körper von der Seite, Gesicht zur Kamera. Für die andere Laufrichtung wird gespiegelt (<code>richtung: -1</code>)."],
+      ["Form", "Ovaler Körper, ovaler Kopf (breiter als hoch), zwei Ohren, vier Stockbeine in Konturfarbe, weiße Pfoten, dicker Schwanz. Keine Krallen, kein Fellstrich im Normalzustand."],
+      ["Farben", "Weiß <code>#F6F3EC</code> (wie der Kopf der Figur) und Grau <code>#9AA1B2</code>: graue Ohren, graue Kappe mit weißer Blesse, grauer Sattel, grauer Schwanz mit weißer Spitze. Nase und Wangen rosa <code>#F2A0B5</code>."],
+      ["Größe", `${z.hoch} Einheiten hoch bis zu den Ohrspitzen (${z.meter} m), Kopf ${Math.round(152 * z.G)} breit: gut halb so breit wie der Kopf der Figur. Größer als eine echte Katze, damit das Gesicht lesbar bleibt. Grundmaße mal ${komma(z.G)}, einzeln änderbar mit <code>groesse</code>.`],
+      ["Gesicht", "Zwei schwarze Punktaugen mit Glanzpunkt, rosa Nase, Mund als kleines w, drei Schnurrhaare je Seite, die über den Kopf hinausragen. Große weiße Augen nur bei Neugier, Schreck und Fauchen."],
+      ["Gehen", `Viertakt, ${z.gehen}. Verschiebt man die Katze genau so schnell, rutscht keine Pfote.`],
+      ["Rennen", `Galopp mit Sammeln, Abstoß, gestrecktem Flug und Auffangen, ${z.rennen}. Takt und Tempo lassen sich gemeinsam strecken.`],
+      ["Immer aktiv", "Körper atmet (2 % dicker und dünner), Schwanzspitze pendelt, ein Ohr zuckt alle 2 bis 4 s, Blinzeln wie bei der Figur."],
+      ["Schwanz als Stimmung", "hoch mit eingerollter Spitze = zufrieden · flach nach hinten = lauert oder rennt · dick, steil, gesträubt = Angst und Wut · am Boden = sitzt oder schläft"],
+      ["Zeichen", "Kleine z beim Schlafen, ein Ausrufezeichen beim Erschrecken. Weiß mit Kontur, immer lesbar, auch wenn die Katze gespiegelt ist."],
+      ["Nicht", "Kein Gehen auf zwei Beinen, keine Hände, kein Sprechen. Die Katze reagiert nur mit Haltung, Schwanz, Ohren und Gesicht."],
+    ],
+    bausteine: "<code>A_figuren/11_tiere/katze.js</code> (Zeichnung, Posen, Gesichter) · <code>A_figuren/11_tiere/tiere.js</code> (Gehen, Rennen, Verhalten, Leerlauf) · Aufruf: <code>katze({ pose: katzeGehPose(phase), gesicht: \"neutral\", richtung: 1 })</code>",
+  },
+  maus: {
+    vb: [-230, 860, 460, 330], breit: [-520, 860, 1040, 330], hoch: [-230, 860, 460, 330], hoehe: 179,
+    kopf: { vb: [-10, 950, 172, 170], cx: 76, pose: () => ({ ...MAUS_POSEN.stand, kopf: { ...MAUS_POSEN.stand.kopf, dreh: 0 } }) },
+    posen: { stand: ["Stand", "Grundhaltung auf vier Pfoten. Kopf von der Seite, Schwanz am Boden."], sitz: ["Sitzen", "Hinterteil am Boden, Rücken rund, Vorderpfoten unten."], maennchen: ["Männchen", "Aufrecht auf den Hinterpfoten, Vorderpfoten vor der Brust."],
+      knabber: ["Knabbern", "Hockt aufrecht, Kopf gesenkt, Futter in beiden Pfoten."], duck: ["Ducken", "Flach am Boden, Ohren angelegt. Vor dem Losrennen."], sprung: ["Im Sprung", "Lang gestreckt. Nur in der Luft."] },
+    posenGesicht: { knabber: "knabber", duck: "schreck" }, posenHub: { sprung: -24 },
+    gang: {
+      gehen: (g) => `Trippeln: kurze schnelle Schritte im Trab, schräg gegenüberliegende Pfoten setzen zusammen auf. Die Nase bleibt am Boden und schnuppert, der Schwanz schleift mit einer kleinen Welle nach. ${g}. Grün = Pfote am Boden.`,
+      rennen: (g) => `Huschen: Sprunglauf, flach über den Boden. Die Hinterpfoten stoßen zusammen ab, der Körper streckt sich lang, die Vorderpfoten fangen auf, der Körper staucht sich zur Kugel. Ohren angelegt, der Schwanz zieht gerade nach und eine Welle läuft durch ihn. ${g}.`,
+    },
+    gangGesicht: {},
+    neben: { pose: { ...MAUS_POSEN.maennchen, kopf: { ...MAUS_POSEN.maennchen.kopf, dreh: 0.1 } }, x: 210, text: (h, m) => `Auf vier Pfoten ist die Maus ${h} Einheiten hoch bis zu den Ohren (${m} m bei 1,8 m Figur), knapp halb so hoch wie die Katze. Hier macht sie Männchen und reicht der Figur bis ans Schienbein. Sie ist viel größer als eine echte Maus: Sonst wäre sie im Hochformat nur ein Punkt.` },
+    mit: { gang: "rennen", eigen: "gehen", abstand: 400, hoch: 0, text: (v, eigen) => `Die Figur geht ${v} Einheiten pro Sekunde. Im Trippeln schafft die Maus nur ${eigen}. Neben einer gehenden Figur huscht sie deshalb, der Takt wird auf das Tempo der Figur gestellt.` },
+    drei: { gang: "gehen", hoch: 0, text: "Auf der Bühne ist die Maus eine flache Bildfläche wie die Figur: <code>figur3d(B, { bild: mausSVG })</code>. Sie trippelt hier vor der Figur hin und her und dreht am Ende um." },
+    regeln: (z) => [
+      ["Bauweise", "Wie Katze und Figur: Pose + Gesicht aus Zahlen, alles mischbar. Körper von der Seite. Der Kopf dreht sich mit <code>kopf.dreh</code>: 1 = von der Seite (Schnauze nach vorn, ein Auge), 0 = zur Kamera (zwei Augen). Gespiegelt wird mit <code>richtung: -1</code>."],
+      ["Form", "Birnenförmiger Körper (hinten dick), tropfenförmiger Kopf mit spitzer Schnauze, zwei große runde Ohren, vier kurze Stockbeine in Konturfarbe, lange Hinterpfoten, langer dünner Schwanz."],
+      ["Farben", "Karamellbraun <code>#C98F5A</code>, Bauch und Schnauze hell <code>#F8E9D0</code>. Nase und Innenohr rosa, Pfoten und Schwanz hautrosa <code>#F0A7A2</code>. Die Farbe hebt sich von der weiß-grauen Katze ab und bleibt auf Himmel, Wiese und Boden lesbar."],
+      ["Größe", `${z.hoch} Einheiten hoch bis zu den Ohren (${z.meter} m), im Männchen etwa ${Math.round(250 * z.G)}. Knapp halb so hoch wie die Katze und viel größer als eine echte Maus. Grundmaße mal ${komma(z.G)}, einzeln änderbar mit <code>groesse</code>.`],
+      ["Gesicht", "Schwarze Punktaugen mit Glanzpunkt, rosa Nasenkugel an der Schnauzenspitze, drei Schnurrhaare je Seite, kleiner Mund unter der Schnauze. Beim Knabbern sind zwei Schneidezähne zu sehen."],
+      ["Trippeln", `Trab mit kurzen Schritten, ${z.gehen}.`],
+      ["Huschen", `Sprunglauf, Körper streckt und staucht sich, ${z.rennen}. Schneller als die gehende Figur, langsamer als die galoppierende Katze.`],
+      ["Immer aktiv", "Schnelles Atmen (3 % dicker und dünner), die Nase und die Schnurrhaare wippen in Schüben, ein Ohr zuckt, durch den Schwanz läuft eine kleine Welle."],
+      ["Ohren und Schwanz", "Ohren stehen = wach · Ohren angelegt = rennt oder duckt sich · Schwanz steif nach oben = Schreck · Schwanz flach mit Welle = unterwegs"],
+      ["Zeichen", "Ein Ausrufezeichen beim Erschrecken. Weiß mit Kontur, immer lesbar, auch wenn die Maus gespiegelt ist."],
+      ["Nicht", "Kein Sprechen, keine Kleidung, kein Gehen auf zwei Beinen (das Männchen steht nur). Die Pfoten halten höchstens ein Stück Futter."],
+    ],
+    bausteine: "<code>A_figuren/11_tiere/maus.js</code> (Zeichnung, Posen, Gesichter) · <code>A_figuren/11_tiere/tiere.js</code> (Trippeln, Huschen, Verhalten, Leerlauf) · Aufruf: <code>maus({ pose: mausRennPose(phase), gesicht: \"neutral\", richtung: 1 })</code>",
+  },
+  vogel: {
+    vb: [-210, 860, 420, 330], breit: [-520, 640, 1040, 550], hoch: [-210, 730, 420, 460], hoehe: 160,
+    kopf: { vb: [-58, 962, 160, 126], cx: 17, pose: () => VOGEL_POSEN.stand },
+    posen: { stand: ["Stand", "Grundhaltung. Brust hoch, Flügel angelegt."], sitz: ["Sitzen", "Tief über den Füßen, aufgeplustert. Auf einer Kante oder einem Ast."], duck: ["Ducken", "Beine gebeugt, Flügel gelöst. Vor dem Abheben."],
+      pick: ["Picken", "Brust tief, Schwanz hoch, Schnabel am Boden."], flugHoch: ["Flug, Flügel oben", "Beginn des Abschlags. Füße angezogen."], flugTief: ["Flug, Flügel unten", "Ende des Abschlags."], landung: ["Landung", "Körper steil, Flügel hoch, Schwanz gefächert, Füße voraus."] },
+    posenGesicht: { sitz: "froh", landung: "wach" }, posenHub: { landung: -30 },
+    gang: {
+      gehen: (g) => `Hüpfen: Am Boden läuft der Vogel nicht, er hüpft mit beiden Füßen zugleich. Landen, kurz einfedern, abstoßen, kleiner Bogen. Der Schwanz wippt dagegen. ${g}. Grün = Füße am Boden.`,
+      fliegen: (g) => `Ein Flügelschlag: Im Abschlag (55 % der Zeit) fahren die Flügel von ganz oben nach ganz unten, lang und breit, der Körper wird hochgedrückt. Im Aufschlag gehen sie kürzer und schmaler wieder hoch, der Körper sinkt leicht. In der Mitte zeigen die Flügel zur Kamera und wirken kurz. Füße angezogen. ${g}. Grün = Abschlag und Aufschlag.`,
+    },
+    gangGesicht: {}, gangHub: { fliegen: -120 },
+    neben: { pose: VOGEL_POSEN.stand, x: 210, text: (h, m) => `Der Vogel ist ${h} Einheiten hoch (${m} m bei 1,8 m Figur), etwas kleiner als die Maus. Er ist viel größer als ein echter Singvogel, damit Auge und Schnabel im Hochformat lesbar bleiben.` },
+    mit: { gang: "fliegen", eigen: "fliegen", abstand: 380, hoch: 820, text: (v, eigen) => `Die Figur geht ${v} Einheiten pro Sekunde. Der Vogel fliegt von sich aus ${eigen}, also fast genau so schnell: Er begleitet die gehende Figur auf Schulterhöhe, der Takt der Flügel wird auf ihr Tempo gestellt.` },
+    drei: { gang: "fliegen", hoch: 1.0, text: "Auf der Bühne ist der Vogel eine flache Bildfläche wie die Figur: <code>figur3d(B, { bild: vogelSVG })</code>. Die Flughöhe ist die Höhe der Bildfläche über dem Boden. Er fliegt hier vor der Figur hin und her und dreht am Ende um." },
+    regeln: (z) => [
+      ["Bauweise", "Wie Katze und Figur: Pose + Gesicht aus Zahlen, alles mischbar. Immer von der Seite. Nur der Kopf dreht sich mit <code>kopf.dreh</code>: 1 = nach vorn, 0 = zur Kamera (zwei Augen), -1 = nach hinten. Gespiegelt wird mit <code>richtung: -1</code>."],
+      ["Form", "Runder Körper mit dicker Brust, runder Kopf ohne Hals, kurzer spitzer Schnabel, ein Flügel auf der Seite, kurzer Schwanz, zwei dünne Stockbeine in Konturfarbe mit drei Zehen."],
+      ["Farben", "Rot <code>#E4573F</code>, Bauch hell <code>#F8EBD3</code>, Flügel und Schwanz dunkelrot <code>#B93A2E</code>, Schnabel gelb <code>#F6A91E</code>. Rot hebt sich vom blauen Himmel ab und ist weder mit der Katze noch mit der Maus zu verwechseln."],
+      ["Größe", `${z.hoch} Einheiten hoch (${z.meter} m). Etwas kleiner als die Maus und viel größer als ein echter Singvogel. Grundmaße mal ${komma(z.G)}, einzeln änderbar mit <code>groesse</code>.`],
+      ["Gesicht", "Ein schwarzes Punktauge mit Glanzpunkt, rosa Wange, Schnabel. Schaut der Kopf zur Kamera, sind beide Augen zu sehen. Der Schnabel öffnet sich mit <code>schnabel</code> 0 bis 1."],
+      ["Flügel", "Angelegt liegt der Flügel am Körper. Offen zeigt er nach oben oder unten (<code>fluegel.winkel</code>), die vordere Kante bleibt immer vorn. Offen ist hinter dem Körper auch der zweite Flügel zu sehen."],
+      ["Hüpfen", `Beide Füße zugleich, ${z.gehen}.`],
+      ["Fliegen", `Ein Flügelschlag dauert ${z.fliegen}. Der Körper steigt im Abschlag und sinkt im Aufschlag um 9 Einheiten. Die Flughöhe bestimmt die Szene.`],
+      ["Immer aktiv", "Körper atmet, der Schwanz wippt ab und zu. Der Kopf kippt in kleinen Rucken: Vögel bewegen den Kopf nie weich, jeder Wechsel dauert 0,1 s."],
+      ["Zeichen", "Noten beim Singen. Weiß mit Kontur, immer lesbar, auch wenn der Vogel gespiegelt ist."],
+      ["Nicht", "Kein Sprechen, keine Hände, kein Gehen Schritt für Schritt (am Boden wird gehüpft). Flügel greifen nichts."],
+    ],
+    bausteine: "<code>A_figuren/11_tiere/vogel.js</code> (Zeichnung, Posen, Gesichter) · <code>A_figuren/11_tiere/tiere.js</code> (Hüpfen, Fliegen, Abheben, Landen, Verhalten, Leerlauf) · Aufruf: <code>vogel({ pose: vogelFlugPose(phase), gesicht: \"neutral\", richtung: 1 })</code>",
+  },
+};
+const GANGARTEN = ["gehen", "rennen", "fliegen"], H = 280;
+const BEREICHE = [["lauf", "Fortbewegung"], ["tun", "Verhalten"], ["aussehen", "Haltungen und Gesichter"], ["figur", "Neben der Figur"], ["regeln", "Regeln"]];
+const F = { kleidung: "hemd", frisur: "kurz" }, FVB = [-560, -200, 1120, 1420], FBREIT = [-1045, -220, 2090, 1500];
+
+// ------------------------------------------------------------------ Bausteine der Seite
+/** Ausschnitt in Grundmaßen auf die gezeichnete Größe des Tiers umrechnen (wächst um den Punkt am Boden) */
+const ausschnitt = (vb, G) => [vb[0] * G, STAND_Y - (STAND_Y - vb[1]) * G, vb[2] * G, vb[3] * G];
+/** Karte mit Fenster. vb = [x, y, Breite, Höhe] des Ausschnitts. */
+const karte = (ziel, id, titel, text, vb, hoehe = H, extra = "") => {
+  const b = Math.round(hoehe * vb[2] / vb[3]);
+  ziel.insertAdjacentHTML("beforeend", `<div class="karte" style="width:${b + 20}px"><div class="z"><span>${titel}</span><svg id="${id}" width="${b}" height="${hoehe}" viewBox="${vb.join(" ")}"></svg></div>${extra}<p>${text}</p></div>`);
+};
+// Jedes bewegte Fenster hat seine eigene Uhr und spielt erst nach Klick. still = Zeitpunkt des Standbilds davor. fix = unbewegt, kein Knopf.
+const SP = {}, FERTIG = {};
+const mal = (id, bild, still = 0) => { const P = SP[id] ??= spieler(el(id).parentElement, { still }); if (P.braucht()) el(id).innerHTML = bild(P.zeit()); };
+const fix = (id, bild) => { if (FERTIG[id] === richtung) return; FERTIG[id] = richtung; el(id).innerHTML = bild(); };
+const takt = (id, zeilen) => `<div class="takt" id="${id}">` + zeilen.map(([name, von, laenge]) => `<span>${name}</span><div>${[0, 1].map((n) => `<i style="left:${100 * (von - n)}%;width:${100 * laenge}%"></i>`).join("")}</div>`).join("") + `<b></b></div>`;
+/** Eine Kante, auf der ein Tier sitzen kann: Pfosten mit Brett. hoch in gezeichneten Einheiten. */
+const kante = (hoch) => `<rect x="-17" y="${STAND_Y - hoch + 14}" width="34" height="${hoch + 6}" fill="#8A6A4E" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`
+  + `<rect x="-150" y="${STAND_Y - hoch}" width="300" height="24" rx="6" fill="#A98463" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`;
+
+/** Baut für ein Tier alle Bereiche auf und liefert, was in jedem Bereich pro Bild zu zeichnen ist. */
+function baue(k) {
+  const T = TIERE[k], S = SICHT[k], G = T.groesse, VB = ausschnitt(S.vb, G), BREIT = ausschnitt(S.breit, G), HOCH = ausschnitt(S.hoch, G), id = (n) => k + "_" + n;
+  const gaenge = GANGARTEN.filter((g) => T[g]), TEMPO = Object.fromEntries(gaenge.map((g) => [g, T[g].weg() / T[g].dauer]));
+  const zahl = (g) => `${komma(T[g].dauer)} s pro ${g === "fliegen" ? "Schlag" : g === "rennen" || k === "vogel" ? "Sprung" : "Schrittfolge"}, ${Math.round(T[g].weg())} Einheiten Weg, also ${Math.round(TEMPO[g])} Einheiten/s (${komma(TEMPO[g] / EINHEIT)} m/s)`;
+  el("inhalt").insertAdjacentHTML("beforeend", BEREICHE.map(([b]) => `<div class="bereich" id="s_${k}_${b}"></div>`).join(""));
+  const sek = (b) => el(`s_${k}_${b}`), zellen = (b, titel, zid) => { sek(b).insertAdjacentHTML("beforeend", `<h2>${titel}</h2><div class="zellen" id="${id(zid)}"></div>`); return el(id(zid)); };
+  /** Tier samt Schriftzeichen an der Stelle x. Sitzt es auf einer Kante, steht die darunter. hub (Grundmaße, nach oben negativ) hebt es in die Luft: Der Schatten bleibt am Boden. */
+  const hebe = (p, hub) => hub ? { ...p, versatz: [p.versatz[0], p.versatz[1] + hub] } : p;
+  const zeige = (x, a, hub = 0) => { const kh = (a.kante || 0) * G;
+    return (kh ? kante(kh) : "") + `<g transform="translate(${(x * richtung).toFixed(1)},${(-kh).toFixed(1)})">${T.zeichne({ pose: hebe(a.pose, hub), gesicht: a.gesicht, blinzeln: a.blinzeln || 0, richtung })}${T.zeichen(a.zeichen, richtung)}</g>`; };
+  const aktionen = Object.entries(T.aktionen), fensterVon = (a) => a.breit ? BREIT : a.kante ? HOCH : VB, hoeheVon = (a) => a.kante ? Math.round(H * S.hoch[3] / S.vb[3]) : H;
+  const lauf = (t, a) => ({ ...a.bei(a.schleife ? t : t % (a.dauer + 0.8)), kante: a.kante });
+
+  // Fortbewegung
+  const zl = zellen("lauf", `${T.name}: ${gaenge.map((g) => T[g].name).join(", ")}${aktionen.some(([, a]) => a.breit) ? " und was Strecke braucht" : ""}`, "lauf");
+  for (const g of gaenge) karte(zl, id(g), T[g].name, S.gang[g](zahl(g)), BREIT, H, takt(id("tk_" + g), T[g].takt));
+  for (const [n, a] of aktionen) if (a.breit) karte(zl, id("a_" + n), a.name, a.text + ` <span class="klein">(${komma(a.dauer, 1)} s)</span>`, BREIT);
+  const rand = BREIT[2] / 2 + 200 * G, quer = (t, tempo) => -rand + ((t * tempo + rand) % (2 * rand));       // läuft durchs Bild und kommt auf der anderen Seite wieder
+  const zeigeLauf = () => {
+    for (const g of gaenge) mal(id(g), (t) => { const ph = t / T[g].dauer; el(id("tk_" + g)).lastElementChild.style.left = `calc(92px + (100% - 92px) * ${(ph % 1).toFixed(3)})`;
+      return zeige(quer(t, TEMPO[g]), { pose: T[g].pose(ph), gesicht: S.gangGesicht[g] || "neutral", blinzeln: blinzeln(t, 2) }, S.gangHub?.[g] || 0); }, T[g].dauer * 0.3);
+    for (const [n, a] of aktionen) if (a.breit) mal(id("a_" + n), (t) => zeige(0, lauf(t, a)), a.still);
+  };
+
+  // Verhalten
+  const zt = zellen("tun", `${T.name}: Verhalten`, "tun");
+  for (const [n, a] of aktionen) if (!a.breit) karte(zt, id("a_" + n), a.name, a.text + ` <span class="klein">(${a.schleife ? "Schleife " : ""}${komma(a.dauer, 1)} s)</span>`, fensterVon(a), hoeheVon(a));
+  const zeigeTun = () => { for (const [n, a] of aktionen) if (!a.breit) mal(id("a_" + n), (t) => zeige(0, lauf(t, a)), a.still); };
+
+  // Haltungen und Gesichter
+  const zp = zellen("aussehen", `${T.name}: Haltungen`, "posen"), zg = zellen("aussehen", `${T.name}: Gesichter`, "gesichter"), KVB = ausschnitt(S.kopf.vb, G);
+  for (const n of Object.keys(T.posen)) karte(zp, id("p_" + n), S.posen[n]?.[0] || n, S.posen[n]?.[1] || "", VB, 230);
+  for (const g of Object.keys(T.gesichter)) zg.insertAdjacentHTML("beforeend", `<div class="karte kopf" style="width:196px"><div class="z"><svg id="${id("g_" + g)}" width="176" height="160" preserveAspectRatio="xMidYMid meet" viewBox="${KVB.join(" ")}"></svg></div><p>${g}</p></div>`);
+  const zeigeAussehen = () => {
+    for (const [n, p] of Object.entries(T.posen)) fix(id("p_" + n), () => T.zeichne({ pose: hebe(p, S.posenHub[n] || 0), gesicht: S.posenGesicht[n] || "neutral", richtung }));
+    for (const g of Object.keys(T.gesichter)) fix(id("g_" + g), () => `<g transform="translate(${richtung < 0 ? 2 * S.kopf.cx * G : 0},0)">${T.zeichne({ pose: S.kopf.pose(g), gesicht: g, richtung, schatten: false })}</g>`);
+  };
+
+  // Neben der Figur
+  const zf = zellen("figur", `${T.name} neben der Figur: Größe und Tempo`, "figur"), hoch = S.hoehe * G, M = S.mit, mitGang = T[M.gang];
+  karte(zf, id("f_gross"), "Größe", S.neben.text(Math.round(hoch), komma(hoch / EINHEIT)), FVB, 380);
+  karte(zf, id("f_folgt"), k === "vogel" ? "Fliegt mit" : "Läuft mit", M.text(Math.round(FIGUR_TEMPO), `${Math.round(TEMPO[M.eigen])} Einheiten pro Sekunde`), FBREIT, 380);
+  zf.insertAdjacentHTML("beforeend", `<div class="karte" style="width:400px"><div class="z"><span>In der 3D-Welt</span><canvas id="${id("c3d")}" width="760" height="800" style="width:380px;display:block"></canvas></div><p>${S.drei.text}</p></div>`);
+  const zeigeFigur = () => {
+    zeige3d(k);
+    mal(id("f_gross"), (t) => `<g transform="translate(-170,0)">${figur({ ...F, pose: leerlauf(POSEN.huefte, t, 2), blinzeln: blinzeln(t, 2) })}</g>`
+      + `<g transform="translate(${S.neben.x},0)">${T.zeichne({ pose: T.leerlauf(S.neben.pose, t, 1), gesicht: "neutral", blinzeln: blinzeln(t, 5), richtung: -1 })}</g>`, 0.4);
+    mal(id("f_folgt"), (t) => { const x = -1400 + ((t * FIGUR_TEMPO + 1400) % 2800), ph = t * FIGUR_TEMPO / mitGang.weg();
+      return `<g transform="translate(${(x * richtung).toFixed(1)},0)">${figur({ pose: gehPose((t / GEH_DAUER) % 1, richtung), kleidung: "jacke" })}</g>`
+        + `<g transform="translate(${((x - M.abstand) * richtung).toFixed(1)},0)">${T.zeichne({ pose: hebe(mitGang.pose(ph), -M.hoch / G), gesicht: "neutral", richtung })}</g>`; }, 330 / FIGUR_TEMPO);
+  };
+
+  // Regeln: Zahlen aus dem Code, damit Text und Bewegung nie auseinanderlaufen
+  const z = { G, hoch: Math.round(hoch), meter: komma(hoch / EINHEIT), ...Object.fromEntries(gaenge.map((g) => [g, zahl(g)])) };
+  sek("regeln").insertAdjacentHTML("beforeend", `<h2>${T.name}: feste Regeln</h2><table><tr><th>Merkmal</th><th>Regel</th></tr>${S.regeln(z).map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table><div class="info klein">Bausteine: ${S.bausteine}</div>`);
+  return { lauf: zeigeLauf, tun: zeigeTun, aussehen: zeigeAussehen, figur: zeigeFigur, regeln: () => {}, zeige, VB, BREIT, HOCH, fensterVon, gaenge };
+}
+
+// ------------------------------------------------------------------ In der 3D-Welt
+// Die Bühne wird erst geladen, wenn der Bereich zum ersten Mal offen ist. Alle Tiere teilen sich eine Bühne, jedes hat sein eigenes Fenster und seine eigene Uhr.
+let W3 = null, laedt3 = false; const T3 = {};
+async function welt3d() {
+  if (W3 || laedt3) return; laedt3 = true;
+  const { buehne, setzeLicht, baueWelt, figur3d, MASS } = await import("../../C_ort/03_welt_licht/buehne.js");
+  const B = buehne(el("werkbank"), { breite: 380, hoehe: 400 }); setzeLicht(B, "mittag"); baueWelt(B, "wiese");
+  W3 = { B, fig: figur3d(B), figur3d, MASS };
+}
+function zeige3d(k) {
+  if (!W3) { welt3d(); return; }
+  const T = TIERE[k], D = SICHT[k].drei, gang = T[D.gang], { B, fig, MASS } = W3;
+  const X = T3[k] ??= { tier: W3.figur3d(B, { bild: T.svg }), ctx: el(k + "_c3d").getContext("2d") };
+  X.P ??= spieler(el(k + "_c3d").parentElement, { still: 1.3, traege: 400, bereit: () => fig.ruhig && X.tier.ruhig });
+  if (!X.P.braucht()) return;
+  for (const [n, o] of Object.entries(T3)) o.tier.mesh.visible = n === k;
+  const t = X.P.zeit(), v = gang.weg() / gang.dauer * MASS, strecke = 2.6, weg = (t * v + 0.9) % (2 * strecke), hin = weg < strecke;
+  fig.mesh.position.set(-0.7, 0, -0.3); fig.zeichne({ ...F, pose: leerlauf(POSEN.huefte, t, 2), blinzeln: blinzeln(t, 2) });
+  X.tier.mesh.position.set(-1.0 + (hin ? weg : 2 * strecke - weg), D.hoch, 0.45); X.tier.fleck.position.y = 0.012 - D.hoch;   // der dunkle Fleck bleibt am Boden
+  X.tier.zeichne({ pose: gang.pose(t / gang.dauer), gesicht: "neutral", blinzeln: blinzeln(t, 4), richtung: hin ? 1 : -1 });
+  B.kamera.fov = 50; B.kamera.aspect = 380 / 400; B.kamera.position.set(0.25, 1.0, 3.9); B.kamera.lookAt(0.25, 0.72, 0); B.kamera.updateProjectionMatrix();
+  B.render(); X.ctx.drawImage(B.renderer.domElement, 0, 0, 760, 800);
+}
+
+// ------------------------------------------------------------------ Umschalten: gezeichnet wird nur das sichtbare Tier, davon nur der sichtbare Bereich, und davon nur, was läuft
+const SEITE = Object.fromEntries(Object.keys(TIERE).map((k) => [k, baue(k)]));
+let tier = param("tier", "katze"); if (!SEITE[tier]) tier = "katze";
+let bereich = param("bereich", "lauf"); if (!SEITE[tier][bereich]) bereich = "lauf";
+const zeigeAn = () => { for (const k of Object.keys(TIERE)) for (const [b] of BEREICHE) el(`s_${k}_${b}`).classList.toggle("an", k === tier && b === bereich); };
+knoepfe(el("tierwahl"), Object.entries(TIERE).map(([k, T]) => [k, T.name]), tier, (k) => { tier = k; zeigeAn(); });
+knoepfe(el("wahl"), BEREICHE, bereich, (b) => { bereich = b; zeigeAn(); }); zeigeAn();
+el("wahl").insertAdjacentHTML("beforeend", `<span class="luecke"></span><button id="dreh"></button>`);
+const dreh = el("dreh"), beschrifte = () => { dreh.textContent = richtung > 0 ? "schaut nach rechts · umdrehen" : "schaut nach links · umdrehen"; };
+dreh.onclick = () => { richtung = -richtung; beschrifte(); }; beschrifte();
+// Bildfolge zum Prüfen: ?folge=gehen&tier=maus&n=8 (gehen, rennen, fliegen oder der Name einer Aktion), dazu von= und bis= in Sekunden und b= Breite je Bild
+if (param("folge")) {
+  const name = param("folge"), T = TIERE[tier], Sx = SEITE[tier], gang = T[name]?.pose ? T[name] : null, a = gang ? null : T.aktionen[name], n = +param("n", 8), dauer = gang ? gang.dauer : a.dauer, von = +param("von", 0), bis = +param("bis", dauer);
+  document.querySelector("header").style.display = "none"; el("inhalt").style.display = "none"; el("wahl").style.display = "none"; el("tierwahl").style.display = "none";
+  const box = document.createElement("div"); box.className = "zellen"; box.style.gap = "4px"; document.querySelector("main").appendChild(box);
+  const vb = param("weit") ? Sx.BREIT : gang ? (name === "fliegen" ? Sx.HOCH : Sx.VB) : Sx.fensterVon(a), b = +param("b", 300);
+  for (let i = 0; i < n; i++) { const t = von + (bis - von) * i / Math.max(1, n - 1);
+    const x = gang ? { pose: gang.pose(t / gang.dauer), gesicht: SICHT[tier].gangGesicht[name] || "neutral" } : { ...a.bei(t), kante: a.kante };
+    box.insertAdjacentHTML("beforeend", `<div class="z"><span>${komma(t)} s</span><svg width="${b}" height="${Math.round(b * vb[3] / vb[2])}" viewBox="${vb.join(" ")}">${Sx.zeige(0, x, gang ? SICHT[tier].gangHub?.[name] || 0 : 0)}</svg></div>`); }
+  document.title = "fertig";
+} else
+schleife(() => SEITE[tier][bereich]());
+</script>
+</body>
+</html>

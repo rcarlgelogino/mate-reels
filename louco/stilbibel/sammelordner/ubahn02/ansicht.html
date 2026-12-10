@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Sammelordner · Neue Teile für „Streit in der U-Bahn“</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  #bild { cursor: grab; } #bild:active { cursor: grabbing; }
+  .hinweis { background: #3a2f18; border: 1px solid #806a2a; border-radius: 8px; padding: 10px 14px; margin: 0 20px; font-size: 14px; }
+  #blicke button { font-size: 13px; padding: 4px 10px; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Sammelordner · Neue Teile für „Streit in der U-Bahn“</h1><span>sammelordner/ubahn02 · noch nicht im Baukasten</span></header>
+<div class="hinweis">Diese Teile sind für das Reel neu gebaut und warten auf Bestätigung. Erst danach kommen sie in den Baukasten. Bild ziehen = drehen, Mausrad = näher oder weiter. Nichts läuft von allein: Knopf oben rechts im Bild.</div>
+<main>
+  <div id="bild"></div>
+  <div id="seite">
+    <h2>Teil</h2><div class="reihe" id="teile"></div>
+    <h2>Blick</h2><div class="reihe" id="blicke"></div>
+    <h2>Schalter</h2><div class="reihe" id="schalter"></div>
+    <div class="info" id="info"></div>
+  </div>
+</main>
+<script type="module">
+import { buehne, figur3d, setzeLicht, baueWelt, LICHT, THREE } from "../../C_ort/03_welt_licht/buehne.js";
+import { schleife, knoepfe, param } from "../../gemeinsam/seite.js";
+import { LICHTER } from "./licht.js";
+import { TEILE } from "./teile.js";
+
+Object.assign(LICHT, LICHTER);
+await Promise.all([document.fonts.load("800 20px Montserrat"), document.fonts.load("900 20px Montserrat")]).catch(() => {});
+const bildEl = document.getElementById("bild"), B = buehne(bildEl, { breite: 760, hoehe: 500 });
+baueWelt(B, "wiese"); B.welt.visible = false;                         // Himmel und Lampenlisten hängen an einer Welt, sie selbst bleibt unsichtbar
+const zahl = (name, sonst) => (param(name) !== null ? parseFloat(param(name)) : sonst);
+let teil = param("teil", Object.keys(TEILE)[0]), blick = param("blick"), jetzt = null, kam = null, api = null;
+const gebaut = {};
+
+function setzeBlick(name) { blick = name; const b = jetzt.blicke[name]; kam = { ziel: [...b.ziel], winkel: b.winkel ?? 0, hoehe: b.hoehe ?? 1.4, radius: b.radius ?? 6, fov: b.fov ?? 45 }; jetzt.beiBlick?.(name, b); api?.frisch(); }
+function setzeTeil(name) {
+  teil = name; for (const g of Object.values(gebaut)) g.gruppe.visible = false;
+  jetzt = gebaut[name] ??= (() => { const t = TEILE[name].bau(B, { figur3d }); B.szene.add(t.gruppe); return t; })();
+  jetzt.gruppe.visible = true; for (const [n, g] of Object.entries(gebaut)) for (const f of g.figuren || []) f.mesh.visible = n === name;
+  setzeLicht(B, TEILE[name].licht);
+  if (TEILE[name].text) document.getElementById("info").innerHTML = `<b>${TEILE[name].name}</b><br>${TEILE[name].text}`;
+  const be = document.getElementById("blicke"); be.innerHTML = ""; const namen = Object.keys(jetzt.blicke), start = namen.includes(blick) ? blick : namen[0];
+  knoepfe(be, namen.map((n) => [n, jetzt.blicke[n].name || n]), start, setzeBlick); setzeBlick(start);
+  const se = document.getElementById("schalter"); se.innerHTML = "";
+  for (const [id, s] of Object.entries(jetzt.schalter || {})) { const b = document.createElement("button"); b.textContent = s.name; b.classList.toggle("an", !!s.an); b.onclick = () => { s.an = !s.an; b.classList.toggle("an", s.an); s.setze(s.an); api?.frisch(); }; se.appendChild(b); s.setze(!!s.an); if (param(id) !== null) { s.an = param(id) === "1"; b.classList.toggle("an", s.an); s.setze(s.an); } }
+}
+knoepfe(document.getElementById("teile"), Object.entries(TEILE).map(([k, v]) => [k, v.name]), teil, setzeTeil);
+setzeTeil(teil);
+// Blick aus der Adresse (zum Prüfen): w = Winkel, h = Höhe, r = Abstand, zx zy zz = Ziel, fov
+kam.winkel = zahl("w", kam.winkel); kam.hoehe = zahl("h", kam.hoehe); kam.radius = zahl("r", kam.radius); kam.fov = zahl("fov", kam.fov);
+kam.ziel = [zahl("zx", kam.ziel[0]), zahl("zy", kam.ziel[1]), zahl("zz", kam.ziel[2])];
+
+let zieh = null;
+bildEl.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; zieh = [e.clientX, e.clientY, kam.winkel, kam.hoehe]; bildEl.setPointerCapture(e.pointerId); });
+bildEl.addEventListener("pointermove", (e) => { if (!zieh) return; kam.winkel = zieh[2] - (e.clientX - zieh[0]) * 0.008; kam.hoehe = Math.max(-1.5, Math.min(12, zieh[3] + (e.clientY - zieh[1]) * 0.02)); api.frisch(); });
+bildEl.addEventListener("pointerup", () => { zieh = null; });
+bildEl.addEventListener("wheel", (e) => { e.preventDefault(); kam.radius = Math.max(0.4, Math.min(60, kam.radius * (e.deltaY > 0 ? 1.1 : 0.91))); api.frisch(); }, { passive: false });
+
+const male = (t) => {
+  jetzt.zeige?.(t, B);
+  B.kamera.fov = kam.fov; B.kamera.position.set(kam.ziel[0] + Math.sin(kam.winkel) * kam.radius, kam.hoehe, kam.ziel[2] + Math.cos(kam.winkel) * kam.radius); B.kamera.lookAt(...kam.ziel); B.kamera.updateProjectionMatrix();
+  for (const f of jetzt.figuren || []) f.zuKamera(B.kamera); jetzt.nachKamera?.();
+  B.render();
+};
+api = schleife(male, { fenster: bildEl, still: zahl("still", TEILE[teil].still ?? 0), traege: 1500 });
+// Nur zum Prüfen: mehrere Zeitpunkte nebeneinander als ein Bild (pruef.bogen([0, 0.2, 0.4], 4))
+window.pruef = { B, THREE, gebaut, male, get kam() { return kam; },
+  async bogen(zeiten, spalten = 4, breit = 380) { const q = B.renderer.domElement, h = Math.round(breit * q.height / q.width), c = document.getElementById("bogen") || document.body.appendChild(Object.assign(document.createElement("canvas"), { id: "bogen" }));
+    c.width = breit * spalten; c.height = h * Math.ceil(zeiten.length / spalten); c.style.cssText = "position:fixed;left:0;top:0;z-index:99;max-width:100vw;max-height:100vh"; const x = c.getContext("2d");
+    for (const [i, t] of zeiten.entries()) { male(t); await new Promise((r) => setTimeout(r, 160)); male(t); x.drawImage(q, (i % spalten) * breit, Math.floor(i / spalten) * h, breit, h); x.fillStyle = "#fff"; x.font = "bold 15px sans-serif"; x.fillText(t.toFixed(2), (i % spalten) * breit + 6, Math.floor(i / spalten) * h + 18); } return c.width + "x" + c.height; } };
+</script>
+</body>
+</html>

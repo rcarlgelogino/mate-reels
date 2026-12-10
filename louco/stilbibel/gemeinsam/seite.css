@@ -1,0 +1,41 @@
+/* Untertitel-Schrift, liegt lokal in ./schrift/ (SIL Open Font License) */
+@font-face { font-family: "Montserrat"; font-weight: 800; font-style: normal; font-display: block; src: url("./schrift/montserrat-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 900; font-style: normal; font-display: block; src: url("./schrift/montserrat-latin-900-normal.woff2") format("woff2"); }
+/* Gemeinsames Aussehen aller Ansichtsseiten der Stil-Bibel */
+* { box-sizing: border-box; }
+body { margin: 0; background: #1c2030; color: #e8e8ee; font: 15px/1.5 system-ui, sans-serif; }
+header { padding: 14px 20px 0; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+header a { color: #9db6ff; text-decoration: none; font-size: 14px; }
+header h1 { font-size: 20px; margin: 0; }
+header span { opacity: .7; font-size: 14px; }
+main { display: flex; gap: 22px; padding: 14px 20px 40px; align-items: flex-start; flex-wrap: wrap; }
+#bild { position: relative; flex: none; border-radius: 10px; overflow: hidden; background: #000; line-height: 0; }
+#bild canvas { display: block; }
+#seite { flex: 1; min-width: 300px; max-width: 640px; }
+h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; margin: 18px 0 8px; }
+h2:first-child { margin-top: 0; }
+.reihe { display: flex; gap: 6px; flex-wrap: wrap; }
+button { background: #2a3045; color: #e8e8ee; border: 1px solid #454d6b; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+button:hover { border-color: #8a94bb; }
+button.an { background: #e8e8ee; color: #1c2030; border-color: #e8e8ee; }
+.info { background: #262b40; border: 1px solid #3a4160; border-radius: 8px; padding: 12px 14px; margin-top: 10px; }
+.info b { color: #fff; }
+.klein { font-size: 13px; opacity: .8; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 6px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #3a4160; vertical-align: top; }
+th { font-weight: 600; opacity: .7; }
+label { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+input[type=range] { flex: 1; }
+code { background: #12151f; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+pre { background: #12151f; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; overflow: auto; margin: 8px 0 0; }
+/* Hilfslinien für die Kadrierung 9:16 */
+#linien { position: absolute; inset: 0; pointer-events: none; display: none; }
+#linien.an { display: block; }
+#linien i { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(255,255,255,.55); font: 600 10px/1 system-ui; color: #fff; padding: 2px 4px; font-style: normal; text-shadow: 0 0 3px #000; }
+#linien b { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed rgba(255,255,255,.55); }
+#linien u { position: absolute; left: 6%; right: 6%; top: 65%; height: 10%; background: rgba(255,214,90,.22); border: 1px solid rgba(255,214,90,.8); }
+/* Untertitel wie bei Rick: 1 bis 3 Wörter, weiß, schwarze Kontur, feste Position bei 70 % */
+#ut { position: absolute; left: 0; right: 0; top: 70%; transform: translateY(-50%); text-align: center; pointer-events: none; line-height: 1.05;
+  font-family: "Montserrat", "Poppins", "Arial Black", "Segoe UI Black", Impact, sans-serif; font-weight: 800; color: #fff;
+  -webkit-text-stroke: 0.19em #000; paint-order: stroke fill; text-shadow: 0 .05em .1em rgba(0,0,0,.6); white-space: nowrap; }
+.ok { color: #7fe0a0; } .warn { color: #f0c060; } .fehler { color: #ff8a80; }

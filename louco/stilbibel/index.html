@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stil-Bibel: Ansichtsseiten</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1c2030; color: #e8e8ee; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 70px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 18px; opacity: .78; max-width: 78ch; }
+  a { color: #9db6ff; }
+  /* So ist jeder Teil aufgebaut */
+  .drei { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 0 0 22px; }
+  .drei div { background: #232840; border: 1px solid #343b58; border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+  .drei b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .drei span { opacity: .78; }
+  /* Suche */
+  #suche { background: #262b40; border: 1px solid #4a5380; border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; }
+  #suche label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  #suche input { width: 100%; background: #151827; color: #fff; border: 1px solid #5a6388; border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 16px; }
+  #suche input:focus { outline: 2px solid #9db6ff; outline-offset: 1px; }
+  #tipps { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; font-size: 13px; }
+  #tipps button, .chip { background: #2f3654; color: #e8e8ee; border: 1px solid #454d6b; border-radius: 99px; padding: 3px 11px; font: inherit; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+  #tipps button:hover, a.chip:hover { border-color: #9db6ff; background: #38406a; }
+  #treffer { margin-top: 10px; display: grid; gap: 6px; }
+  #treffer a { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 12px; background: #1c2030; border: 1px solid #3a4160; border-radius: 8px; padding: 8px 12px; text-decoration: none; color: #e8e8ee; }
+  #treffer a:hover { border-color: #9db6ff; }
+  #treffer b { color: #fff; } #treffer i { font-style: normal; opacity: .75; font-size: 14px; }
+  #treffer mark { background: #e2b84a; color: #1c2030; border-radius: 3px; padding: 0 2px; }
+  #treffer .leer { opacity: .7; font-size: 14px; }
+  /* Sprungmarken */
+  #sprung { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 26px; }
+  #sprung a { background: #232840; border: 1px solid #343b58; border-radius: 8px; padding: 6px 12px; text-decoration: none; color: #e8e8ee; font-size: 14px; }
+  #sprung a:hover { border-color: #9db6ff; }
+  #sprung b { color: #e2b84a; margin-right: 6px; }
+  /* Gruppen und Karten */
+  section { margin: 0 0 30px; scroll-margin-top: 12px; }
+  .gkopf { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #3a4160; padding-bottom: 6px; margin-bottom: 12px; }
+  .gkopf .bst { background: #e2b84a; color: #1c2030; font-weight: 800; border-radius: 6px; width: 28px; height: 28px; display: inline-grid; place-items: center; font-size: 16px; }
+  .gkopf h2 { font-size: 19px; margin: 0; }
+  .gkopf span.fr { opacity: .7; font-size: 14px; }
+  ul.karten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  ul.karten > li { background: #262b40; border: 1px solid #3a4160; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
+  .kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .kopf h3 { font-size: 17px; margin: 0; }
+  .kopf h3 small { font-weight: 600; opacity: .65; font-size: 13px; margin-right: 6px; }
+  .status { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #6fb3e8; color: #1c2030; white-space: nowrap; }
+  .status.fest { background: #e2b84a; }
+  li p { margin: 0; opacity: .82; font-size: 14px; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  a.btn { background: #e8e8ee; color: #1c2030; text-decoration: none; border-radius: 6px; padding: 6px 12px; font-weight: 600; font-size: 14px; }
+  a.btn:hover { background: #fff; }
+  a.btn.zwei { background: transparent; color: #e8e8ee; border: 1px solid #5a6388; font-weight: 500; }
+  a.btn.zwei:hover { background: #343b58; }
+  .unter { display: flex; gap: 6px; flex-wrap: wrap; }
+  .unter::before { content: "Direkt zu:"; font-size: 13px; opacity: .65; align-self: center; margin-right: 2px; }
+  .dateien { font-size: 12.5px; opacity: .7; margin-top: auto; padding-top: 4px; border-top: 1px dashed #3a4160; }
+  .dateien code { background: #12151f; padding: 1px 5px; border-radius: 4px; }
+  /* Unten: Ordner, Texte, Offenes */
+  .fuss { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .fuss > div { background: #232840; border: 1px solid #343b58; border-radius: 10px; padding: 14px 16px; }
+  .fuss h2 { font-size: 16px; margin: 0 0 8px; }
+  .fuss table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .fuss td { padding: 4px 8px 4px 0; vertical-align: top; border-bottom: 1px solid #343b58; }
+  .fuss td:first-child { white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: #fff; }
+  .fuss ol, .fuss ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  .fuss li { margin: 3px 0; }
+  .hinweis { background: #3a2f1c; border: 1px solid #8a6a2a; border-radius: 8px; padding: 8px 12px; font-size: 14px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Stil-Bibel</h1>
+<p class="lead">Alles, was ein Reel in diesem Stil braucht, in fünf Gruppen. Auf jeder Seite steht alles still: Ein Fenster spielt erst nach Klick auf den Knopf oben rechts. Teil 1 ist vorerst fertig, alle anderen Teile sind Entwürfe zum Durchsehen.</p>
+
+<div id="inhalt">
+  <!-- Notbehelf, falls die Seite ohne den lokalen Server geöffnet wurde. Mit Server ersetzt das Skript unten diesen Block durch die volle Übersicht. -->
+  <div class="hinweis">Die volle Übersicht mit Suche erscheint, wenn die Seite über den lokalen Server geöffnet ist: <code>http://localhost:8765/stilbibel/</code></div>
+  <ul>
+    <li>A · Figuren und Tiere: <a href="A_figuren/01_figuren/ansicht.html">1 Figuren</a>, <a href="A_figuren/02_animation/ansicht.html">2 Figuren-Animation</a>, <a href="A_figuren/11_tiere/ansicht.html">11 Tiere</a></li>
+    <li>B · Dinge, Fahrzeuge, Effekte, Wetter: <a href="B_dinge/04_objekte/ansicht.html">4 Objekte &amp; Effekte</a></li>
+    <li>C · Ort und Licht: <a href="C_ort/03_welt_licht/ansicht.html">3 Welt &amp; Licht</a>, <a href="C_ort/10_bausatz/ansicht.html">10 Bausatz für Orte</a>, <a href="C_ort/09_lagen/ansicht.html">9 Lagen</a></li>
+    <li>D · Film: <a href="D_film/05_kamera/ansicht.html">5 Kamera</a>, <a href="D_film/06_untertitel/ansicht.html">6 Untertitel &amp; Audio</a>, <a href="D_film/07_ablauf/ansicht.html">7 Skript &amp; Ablauf</a></li>
+    <li>E · Prüfen und Ausgeben: <a href="E_pruefen/08_pruefung/ansicht.html">8 Qualitätsprüfung</a>, <a href="E_pruefen/ausgabe/ansicht.html?reel=test10">Video-Ausgabe</a>, <a href="reels/test10/test10.mp4">Testvideo</a></li>
+  </ul>
+</div>
+</main>
+
+<script type="module">
+import { GRUPPEN, TEILE, TEXTE, ORDNER, STICHWORTE, titel } from "./gemeinsam/inhalt.js";
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ziel = (t, zusatz = "") => zusatz.startsWith("?") && t.seite.includes("?") ? t.seite.split("?")[0] + zusatz : t.seite + zusatz;      // Adresse eines Bereichs
+const lesen = (datei) => "gemeinsam/regeln.html?datei=" + encodeURIComponent(datei);
+const istText = (p) => p.endsWith(".md");
+
+const karte = (t) => `<li id="teil${t.nr ?? 0}">
+  <div class="kopf"><h3>${t.nr ? `<small>Teil ${t.nr}</small>` : ""}${esc(t.name)}</h3><span class="status ${t.status}">${t.status === "fest" ? "vorerst fertig" : "Entwurf"}</span></div>
+  <p>${esc(t.text)}</p>
+  <div class="links"><a class="btn" href="${esc(t.seite)}">Ansehen</a><a class="btn zwei" href="${lesen(t.regeln)}">Regeln lesen</a>${(t.mehr || []).map(([n, p]) => `<a class="btn zwei" href="${esc(p)}">${esc(n)}</a>`).join("")}</div>
+  ${t.unter.length ? `<div class="unter">${t.unter.map(([n, z, was]) => `<a class="chip" href="${esc(ziel(t, z))}" title="${esc(was)}">${esc(n)}</a>`).join("")}</div>` : ""}
+  <div class="dateien">Regeln: <code>${esc(t.regeln)}</code> · Bausteine: ${t.code.map((c) => `<code>${esc(c)}</code>`).join(" ")}</div>
+</li>`;
+
+document.getElementById("inhalt").innerHTML = `
+<div class="drei">
+  <div><b>Ansehen</b><span>Jeder Teil hat eine Seite, auf der man ihn live sieht und ausprobiert.</span></div>
+  <div><b>Regeln lesen</b><span>Zu jedem Teil gehört ein Text mit den festen Regeln und Werten.</span></div>
+  <div><b>Bausteine</b><span>Der Code, aus dem ein Reel gebaut wird. Er steht klein unten auf jeder Karte.</span></div>
+</div>
+<div id="suche">
+  <label for="frage">Wo finde ich …?</label>
+  <input id="frage" type="search" placeholder="Stichwort tippen, zum Beispiel Auto, Schnee, Sitzen, Katze, Untertitel" autocomplete="off">
+  <div id="tipps"><span style="opacity:.65">Zum Beispiel:</span>${["Auto", "Schnee", "Sitzen", "Katze", "Haus", "Feuer", "Kamera", "Hand"].map((w) => `<button type="button">${w}</button>`).join("")}</div>
+  <div id="treffer"></div>
+</div>
+<div id="sprung">${GRUPPEN.map((g) => `<a href="#${g.id}"><b>${g.buchstabe}</b>${esc(g.name)}</a>`).join("")}<a href="#ordner"><b>?</b>Ordner und Texte</a></div>
+${GRUPPEN.map((g) => `<section id="${g.id}">
+  <div class="gkopf"><span class="bst">${g.buchstabe}</span><h2>${esc(g.name)}</h2><span class="fr">${esc(g.frage)}</span></div>
+  <ul class="karten">${g.teile.map(karte).join("")}</ul>
+</section>`).join("")}
+<section id="ordner"><div class="gkopf"><span class="bst">?</span><h2>Ordner und Texte</h2><span class="fr">Was liegt wo?</span></div>
+<div class="fuss">
+  <div><h2>So ist der Ordner aufgebaut</h2><table>${ORDNER.map(([o, was]) => `<tr><td>${esc(o)}</td><td>${esc(was)}</td></tr>`).join("")}</table></div>
+  <div><h2>Alle Texte</h2><ul>${TEXTE.map(([n, p]) => `<li><a href="${lesen(p)}">${esc(n)}</a></li>`).join("")}${TEILE.map((t) => `<li><a href="${lesen(t.regeln)}">${esc(titel(t))}</a></li>`).join("")}</ul></div>
+  <div><h2>Die Nummern</h2><p style="margin:0 0 8px;font-size:14px;opacity:.85">Die Nummer eines Teils ist sein Name, nicht seine Reihenfolge. Die Teile 9 bis 11 kamen später dazu und stehen deshalb bei ihrer Gruppe.</p>
+    <table>${[...TEILE].filter((t) => t.nr).sort((a, b) => a.nr - b.nr).map((t) => `<tr><td>${t.nr}</td><td><a href="#teil${t.nr}">${esc(t.name)}</a> <span style="opacity:.6">· Gruppe ${t.gruppe.buchstabe}</span></td></tr>`).join("")}</table></div>
+  <div><h2>Was für ein fertiges Reel noch fehlt</h2><ol><li>Die Videodatei gibt es: <code>node stilbibel/E_pruefen/ausgabe/render.mjs &lt;reel&gt;</code>. Mit Ton, wenn das Reel eine fertige Tonspur nennt (Pilot-Reel).</li><li>Eigene Stimme erzeugen, Musik, Geräusche (Teil 6). Bisher kommt der Ton nur aus einer fertigen Aufnahme.</li><li>Weitere Welten, Requisiten und pro Reel ein eigenes Hero-Objekt (Teil 3 und 4).</li></ol></div>
+</div></section>`;
+
+// ------------------------------------------------------------------ Suche: Stichwörter und Namen der Teile
+const flach = (s) => s.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+const teilVon = (nr) => TEILE.find((t) => (t.nr ?? 0) === nr);
+const eintraege = [
+  ...STICHWORTE.map(([worte, nr, zusatz, was]) => ({ worte: worte.split(",").map((w) => w.trim()), t: teilVon(nr), zusatz, was })),
+  ...TEILE.flatMap((t) => [{ worte: [t.name], t, zusatz: "", was: t.text }, ...t.unter.map(([n, z, was]) => ({ worte: [n], t, zusatz: z, was }))]),
+];
+const feld = document.getElementById("frage"), treffer = document.getElementById("treffer");
+function suche() {
+  const f = flach(feld.value.trim()); if (f.length < 2) { treffer.innerHTML = ""; return; }
+  const gefunden = [], gesehen = new Set();
+  for (const e of eintraege) {
+    const w = e.worte.filter((x) => flach(x).includes(f)); if (!w.length) continue;
+    const adresse = ziel(e.t, e.zusatz), schluessel = adresse + "|" + w.join(","); if (gesehen.has(schluessel)) continue; gesehen.add(schluessel);
+    gefunden.push({ w, e, adresse, vorn: Math.min(...w.map((x) => flach(x).indexOf(f))) });
+  }
+  gefunden.sort((a, b) => a.vorn - b.vorn);
+  const hebe = (x) => { const i = flach(x).indexOf(f); if (i < 0 || flach(x).length !== x.length) return esc(x); return esc(x.slice(0, i)) + "<mark>" + esc(x.slice(i, i + f.length)) + "</mark>" + esc(x.slice(i + f.length)); };
+  treffer.innerHTML = gefunden.length ? gefunden.slice(0, 14).map(({ w, e, adresse }) => `<a href="${esc(adresse)}"><b>${w.map(hebe).join(", ")}</b><i>${esc(titel(e.t))}: ${esc(e.was)}</i></a>`).join("")
+    : `<div class="leer">Kein Stichwort gefunden. Ein anderes Wort versuchen oder unten in den Gruppen nachsehen.</div>`;
+}
+feld.addEventListener("input", suche);
+for (const b of document.querySelectorAll("#tipps button")) b.onclick = () => { feld.value = b.textContent; suche(); feld.focus(); };
+const q = new URLSearchParams(location.search).get("suche"); if (q) { feld.value = q; suche(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 3 · Welt & Licht</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 3 · Welt &amp; Licht</h1><span>Regeln: C_ort/03_welt_licht/regeln.md</span></header>
+<main>
+  <div id="bild"></div>
+  <div id="seite">
+    <h2>Welt</h2><div class="reihe" id="welten"></div>
+    <h2>Licht-Stimmung</h2><div class="reihe" id="lichter"></div>
+    <h2>Ansicht</h2>
+    <div class="reihe"><button id="lin">Hilfslinien 9:16</button><button id="fig" class="an">Figuren</button><button id="kam" class="an">Kamera bewegt sich</button></div>
+    <div class="info" id="info"></div>
+    <h2>Was hier zu prüfen ist</h2>
+    <table>
+      <tr><th>Merkmal</th><th>Rick</th><th>Hier</th></tr>
+      <tr><td>Welt</td><td>echte 3D-Geometrie, kräftige Farben, Spiel-Optik</td><td>Bausätze aus einfacher Geometrie, gleiche Farblogik</td></tr>
+      <tr><td>Figur im Licht</td><td>gemessen: weißer Kopf bleibt bei Tag, Abend und Nacht fast gleich hell (221 bis 249 von 255), nur leichter Farbstich. Kein Lichtschein um die Figur</td><td>Figur leuchtet zu rund 85 % aus sich selbst, nur 15 % kommen vom Szenenlicht. Farbstich je Stimmung</td></tr>
+      <tr><td>Himmel</td><td>kräftiges Blau oben, heller Dunst am Horizont, weiche Wolken, abends Malve bis Orange, nachts heller Horizont, Mond, Sterne</td><td>ein Himmel für alles: Verlauf, Dunststreifen, Wolken mit dunkler Unterseite, Sonne oder Mond mit Schein, Sterne</td></tr>
+      <tr><td>Glanz</td><td>Autolack, Metall und nasse Straße spiegeln</td><td>Spiegelung wird aus dem eigenen Himmel berechnet. Fahrbahn glänzt bei Nacht, Neon und Sturm</td></tr>
+      <tr><td>Schatten</td><td>Figur wirft Schatten auf den Boden</td><td>Schatten in Figurform mit weicher Kante, dazu ein dunkler Fleck unter den Füßen</td></tr>
+      <tr><td>Warm gegen kalt</td><td>warme Lampen in kalter Umgebung</td><td>Laternen, Feuer, Hängelampe leuchten ab Abend</td></tr>
+      <tr><td>Schrift in der Welt</td><td>Schilder statt Grafik-Einblendungen</td><td>Schilder als Teil der Welt</td></tr>
+      <tr><td>Tiefe</td><td>Dunst, Leuchten um Lichtquellen</td><td>Dunst je Stimmung. Überstrahlen nur an echten Lichtquellen (Sonne, Mond, Lampen, Feuer), nicht an den Figuren. Leicht abgedunkelte Bildecken</td></tr>
+    </table>
+  </div>
+</main>
+<div style="padding: 0 24px 24px"><h2>Alle Licht-Stimmungen im Vergleich <button id="neu" style="margin-left:10px">neu aufnehmen</button></h2><div class="reihe" id="vergleich" style="gap:10px;align-items:flex-start"></div></div>
+<script type="module">
+import { buehne, figur3d, baueWelt, setzeLicht, WELT, LICHT, MASS } from "./buehne.js";
+import { FAHRTEN, wendeAn } from "../../D_film/05_kamera/kamera.js";
+import { gehPose, gehWeg, GEH_DAUER, POSEN, GESICHTER, mischen, blinzeln } from "../../A_figuren/01_figuren/figur.js";
+import { knoepfe, schleife, hilfslinien, param } from "../../gemeinsam/seite.js";
+
+const bildEl = document.getElementById("bild"), B = buehne(bildEl, { breite: 405 });
+const laeufer = figur3d(B), steher = figur3d(B), unten = figur3d(B);
+let welt = param("welt", "strasse"), licht = param("licht", "mittag"), zeigeFiguren = true, kameraLebt = true;
+
+function info() { document.getElementById("info").innerHTML = `<b>${WELT[welt].name}</b>: ${WELT[welt].text}<br><b>${LICHT[licht].name}</b>: ${LICHT[licht].text}`; }
+let plane = () => {};
+function setzeWelt(n) { welt = n; baueWelt(B, n); info(); plane(); }
+knoepfe(document.getElementById("welten"), Object.entries(WELT).map(([k, v]) => [k, v.name]), welt, setzeWelt);
+knoepfe(document.getElementById("lichter"), Object.entries(LICHT).map(([k, v]) => [k, v.name]), licht, (n) => { licht = n; setzeLicht(B, n); info(); });
+setzeLicht(B, licht); setzeWelt(welt);
+const linie = hilfslinien(bildEl);
+const schalter = (id, fn) => { const b = document.getElementById(id); b.onclick = () => fn(b.classList.toggle("an")); };
+schalter("lin", linie); schalter("fig", (an) => (zeigeFiguren = an)); schalter("kam", (an) => (kameraLebt = an));
+
+// Vergleich: dieselbe Einstellung in allen fünf Stimmungen, als Standbilder
+const vgl = document.getElementById("vergleich"), bilder = {};
+for (const [k, v] of Object.entries(LICHT)) { const d = document.createElement("div"); d.innerHTML = `<canvas width="486" height="864" style="width:243px;border-radius:8px;display:block"></canvas><div class="klein" style="margin-top:4px">${v.name}</div>`; vgl.appendChild(d); bilder[k] = d.firstChild.getContext("2d"); }
+function vergleiche() {
+  const O = B.orte, alt = B.kamera.position.clone(), q = B.kamera.quaternion.clone(), fov = B.kamera.fov;
+  B.kamera.fov = 55; B.kamera.position.set(O.blick[0] + 0.8, 1.0, O.blick[2] + (welt === "schnitt" ? 11 : 5.6)); B.kamera.lookAt(O.blick[0] - 0.5, welt === "schnitt" ? 0 : 1.75, O.blick[2]); B.kamera.updateProjectionMatrix();
+  for (const f of B.figuren) f.zuKamera(B.kamera);
+  for (const k of Object.keys(LICHT)) { setzeLicht(B, k); B.render(); bilder[k].drawImage(B.renderer.domElement, 0, 0, 486, 864); }
+  setzeLicht(B, licht); B.kamera.fov = fov; B.kamera.position.copy(alt); B.kamera.quaternion.copy(q); B.kamera.updateProjectionMatrix();
+}
+document.getElementById("neu").onclick = vergleiche;
+let geplant = 0; plane = () => { clearTimeout(geplant); geplant = setTimeout(function warte() { if (!steher.gezeigt) { geplant = setTimeout(warte, 300); return; } vergleiche(); }, 1200); }; plane();   // erst aufnehmen, wenn die Figuren gezeichnet sind
+const weich = (x) => x * x * (3 - 2 * x);
+const folge = [["stand", "neutral"], ["huefte", "streng"], ["zeigen", "ueberlegen"], ["schulterzucken", "nervoes"]];
+schleife((t) => {
+  const O = B.orte, [x0, x1, wz] = O.weg, strecke = x1 - x0, tempo = gehWeg() * MASS / GEH_DAUER, weg = (t * tempo) % (2 * strecke), hin = weg < strecke;
+  laeufer.mesh.position.set(hin ? x0 + weg : x1 - (weg - strecke), O.mitte[1], wz - 1.4);
+  laeufer.zeichne({ pose: gehPose((t / GEH_DAUER) % 1, hin ? 1 : -1), kleidung: "jacke" });
+  const dauer = 1.7, i = Math.floor(t / dauer) % folge.length, j = (i + 1) % folge.length, lokal = (t % dauer) / dauer, k = lokal < 0.75 ? 0 : weich((lokal - 0.75) / 0.25);
+  steher.mesh.position.set(...O.mitte);
+  steher.zeichne({ pose: mischen(POSEN[folge[i][0]], POSEN[folge[j][0]], k), gesicht: GESICHTER[folge[k < 0.5 ? i : j][1]], kleidung: "hemd", frisur: "kurz", blinzeln: blinzeln(t, 3) });
+  unten.mesh.visible = zeigeFiguren && !!O.unten;
+  if (O.unten) { unten.mesh.position.set(...O.unten); unten.zeichne({ pose: POSEN.jubel, gesicht: "froh", kleidung: "hemd", blinzeln: blinzeln(t, 5) }); }
+  laeufer.mesh.visible = steher.mesh.visible = zeigeFiguren;
+  // Kamera: langsamer Bogen, wechselt alle 6 s die Richtung. In der Schnittansicht weiter weg und tiefer.
+  const tk = kameraLebt ? t : 0, schnitt = welt === "schnitt", hinUndHer = Math.sin(tk * 0.5) * 0.5 + 0.5;
+  const z = FAHRTEN.orbit.bau({ ziel: O.blick, radius: schnitt ? 11.5 : 7.4, von: -0.38, bis: 0.38, hoehe: schnitt ? -0.6 : 1.25 })(hinUndHer);
+  wendeAn(B.kamera, z, tk);
+  for (const f of B.figuren) f.zuKamera(B.kamera);
+  B.render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 5 · Kamera</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  #typen h3 { margin: 10px 0 4px; font-size: 12px; opacity: .65; text-transform: uppercase; letter-spacing: .05em; }
+  #typen .reihe { margin-bottom: 2px; }
+  #mess { font-variant-numeric: tabular-nums; }
+  #mess b.warn { color: #ff8a7a; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 5 · Kamera</h1><span>Regeln: D_film/05_kamera/regeln.md · Werte in Figurhöhen (H = 1,8 m)</span></header>
+<main>
+  <div id="bild"></div>
+  <div id="seite">
+    <h2>Einstellung</h2><div id="typen"></div>
+    <div class="info" id="info"></div>
+    <div class="info" id="mess"></div>
+    <h2>Dauer</h2>
+    <label><input type="range" id="dauer" min="0.2" max="5" step="0.1"><span id="dauerText" style="width:5em"></span></label>
+    <h2>Ansicht</h2>
+    <div class="reihe"><button id="lin">Hilfslinien 9:16</button><button id="schweb" class="an">Schweben</button></div>
+    <h2>Feste Regeln (aus 60 ausgewerteten Bildern von Rick)</h2>
+    <table>
+      <tr><th>Regel</th><th>Wert</th></tr>
+      <tr><td>Stillstand</td><td>nie. Auch zwischen zwei Fahrten schwebt die Kamera leicht</td></tr>
+      <tr><td>Blick von oben</td><td>auf stehende Figuren höchstens 50° steil. Senkrecht nur auf liegende Figuren, Objekte und Landschaft ohne Figuren</td></tr>
+      <tr><td>Figur zur Kamera</td><td>Die Figur zeigt immer ganz zur Kamera und kippt bei Aufsicht mit. Der Kopf bleibt rund, der Schatten bleibt aufrecht</td></tr>
+      <tr><td>Blickhöhe</td><td>je rund ein Drittel Augenhöhe (±5°) und leichte Aufsicht (−8 bis −20°), ein Fünftel Untersicht (+5 bis +20°), der Rest steiler</td></tr>
+      <tr><td>Bildgröße</td><td>Figur füllt meist 35 bis 65 % der Bildhöhe. Kopf groß nur als Akzent (3 bis 5 % der Bilder)</td></tr>
+      <tr><td>Kadrierung</td><td>Hauptfigur auf der Mittelachse, zwei Figuren bei 30 und 70 % der Breite, Kopf auf 25 bis 50 % der Höhe, Füße auf 65 bis 75 %</td></tr>
+      <tr><td>Bildwinkel</td><td>weit (50 bis 60°) mit starker Bodenperspektive. Eng (30 bis 45°) nur für Gesicht, Detail und Mitfahrt</td></tr>
+      <tr><td>Tempo</td><td>häufig: in 0,4 bis 0,8 s schnell heran, dann langsam weitertreiben</td></tr>
+      <tr><td>Wechsel</td><td>rund die Hälfte in der Kamera (Reißschwenk, Durchflug, Objekt verfolgen), gut ein Drittel weiche Überblendung 0,2 bis 0,4 s, harter Schnitt selten</td></tr>
+      <tr><td>Wiederholung</td><td>nie zweimal hintereinander dieselbe Einstellung mit denselben Werten</td></tr>
+    </table>
+  </div>
+</main>
+<div style="padding: 0 24px 24px"><h2>Alle Einstellungen auf einen Blick <button id="neu" style="margin-left:10px">neu aufnehmen</button> <span class="klein">Standbild bei 70 % der Fahrt. Klick wählt die Einstellung oben aus.</span></h2><div class="reihe" id="alle" style="gap:10px;align-items:flex-start"></div></div>
+<script type="module">
+import { buehne, figur3d, baueWelt, setzeLicht, MASS } from "../../C_ort/03_welt_licht/buehne.js";
+import { FAHRTEN, GRUPPEN, wendeAn, neigung, H, NEIGUNG_MAX } from "./kamera.js";
+import { HERO, REQUISITEN } from "../../B_dinge/04_objekte/objekte.js";
+import { gehPose, gehWeg, GEH_DAUER, POSEN, blinzeln } from "../../A_figuren/01_figuren/figur.js";
+import { leerlauf, sprechend } from "../../A_figuren/02_animation/animation.js";
+import { schleife, hilfslinien, param } from "../../gemeinsam/seite.js";
+
+const bildEl = document.getElementById("bild"), B = buehne(bildEl, { breite: 405 });
+setzeLicht(B, param("licht", "mittag")); baueWelt(B, "strasse");
+const steher = figur3d(B), laeufer = figur3d(B), zweiter = figur3d(B);
+const knopf = HERO.knopf.bau(); knopf.position.set(1.15, 0, 0.35); B.welt.add(knopf);
+const ball = REQUISITEN.ball.bau(); ball.scale.setScalar(1.6); B.szene.add(ball);
+const tempo = gehWeg() * MASS / GEH_DAUER, WX = -3.4, WZ = -1.6;
+
+// Werte je Einstellung für diese Szene. Im Reel werden sie pro Satz neu gesetzt.
+const A = [-0.75, 0, 1.75], BALL = { von: [-4.5, 0.18, 2.6], nach: [5, 0.18, 2.6] };
+const WERTE = {
+  push_in: { ziel: [0, 1.1, 0], ease: "ankunft" }, hoch: { ziel: [0, 0.95, 0] }, held: { ziel: [0, 1.25, 0] }, gesicht: { ziel: [0, 1.45, 0] },
+  schulter: { a: A, b: [0, 0, 0] }, vordergrund: { figur: [0, 0, 0], blick: [0.6, 0.6, -10] }, follow: {}, top_liegend: { ziel: [0, 0, -0.9] },
+  macro: { ziel: [1.15, 0.8, 0.35] }, top_objekt: { ziel: [1.15, 0.9, 0.35] }, orbit: { ziel: [1.15, 0.7, 0.35], radius: 3.2, von: -1.2, bis: 1.3, hoehe: 1.3 }, boden_folge: BALL,
+  pull_out: { ziel: [0, 1.15, 0] }, crane: { ziel: [0, 1, 0] }, luft: { ziel: [0, 0, -4] }, schnitt: { mitte: [0, 0, -1.2] },
+  fly_through: { von: [-8, 7.5, 12], durch: [-2.2, 2.4, 6.2], nach: [0.5, 1.3, 3.4], zielVon: [0, 0.4, 0], zielNach: [0, 1.15, 0] },
+  whip: { zielVon: [-5.5, 1.3, -1.6], zielNach: [0, 1.15, 0] }, pov: { pos: [0.5, 1.5, 5.4], blickVon: [-1.8, 1.15, 0], blickNach: [1.0, 0.95, 0.3] },
+};
+let typ = param("typ", "push_in"), dauer = 2.5, schweben = 1, lauf;
+const regler = document.getElementById("dauer"), komma = (x, n = 1) => x.toFixed(n).replace(".", ",");
+function setzeDauer(d) { dauer = d; regler.value = d; document.getElementById("dauerText").textContent = komma(d) + " s"; }
+const knopfEl = {};
+function wahl(n) {
+  typ = n; const F = FAHRTEN[n]; setzeDauer((F.dauer[0] + F.dauer[1]) / 2); lauf?.neu();
+  for (const [k, b] of Object.entries(knopfEl)) b.classList.toggle("an", k === n);
+  baueWelt(B, n === "schnitt" ? "schnitt" : "strasse");
+  document.getElementById("info").innerHTML = `<b>${F.name}</b> <code>${n}</code> <span class="klein">· bei Rick: ${F.anteil}</span><br>${F.text}<br><span class="klein">Gemessen bei Rick: ${F.werte}<br>Übliche Dauer: ${komma(F.dauer[0])} bis ${komma(F.dauer[1])} s</span>`;
+}
+const typen = document.getElementById("typen");
+for (const [g, name] of Object.entries(GRUPPEN)) {
+  const r = document.createElement("div"); r.className = "reihe"; typen.insertAdjacentHTML("beforeend", `<h3>${name}</h3>`); typen.appendChild(r);
+  for (const [k, v] of Object.entries(FAHRTEN)) if (v.gruppe === g) { const b = document.createElement("button"); b.textContent = v.name; b.onclick = () => wahl(k); r.appendChild(b); knopfEl[k] = b; }
+}
+if (!FAHRTEN[typ]) typ = "push_in";
+wahl(typ);
+regler.oninput = () => { setzeDauer(parseFloat(regler.value)); lauf.neu(); };
+const linie = hilfslinien(bildEl);
+document.getElementById("lin").onclick = (e) => linie(e.target.classList.toggle("an"));
+document.getElementById("schweb").onclick = (e) => (schweben = e.target.classList.toggle("an") ? 1 : 0);
+
+const LIEGEN = { ...POSEN.stand, handL: [-300, 250], handR: [290, 330], beineGerade: true };
+/** Stellt Szene und Kamera für eine Einstellung ein. lokal = Sekunden seit Beginn der Fahrt, D = ihre Dauer. */
+function stelle(typ, lokal, D, t) {
+  const k = Math.min(1, lokal / D), schnitt = typ === "schnitt", O = B.orte;
+  // Hauptfigur
+  const liegt = typ === "top_liegend";
+  steher.liegt = liegt; if (liegt) steher.mesh.rotation.y = 0.25; steher.mesh.position.set(...(schnitt ? O.unten : liegt ? [0, 0.07, 0] : O.mitte));
+  steher.zeichne(liegt ? { pose: LIEGEN, gesicht: "tot", kleidung: "hemd", frisur: "kurz" }
+    : { pose: leerlauf(POSEN.huefte, t), gesicht: typ === "schulter" ? sprechend("streng", t, 2) : typ === "gesicht" ? (k > 0.3 ? "schock" : "neutral") : "streng", kleidung: "hemd", frisur: "kurz", blinzeln: blinzeln(t), ruecken: typ === "vordergrund" });
+  // Zweite Figur: Rücken zur Kamera (Schulterblick) oder Gehende (sonst)
+  zweiter.mesh.visible = typ === "schulter"; laeufer.mesh.visible = !zweiter.mesh.visible && typ !== "luft";
+  steher.mesh.visible = typ !== "luft";
+  zweiter.mesh.position.set(...A); if (zweiter.mesh.visible) zweiter.zeichne({ pose: leerlauf(POSEN.stand, t, 4), kleidung: "jacke", frisur: "kurz", ruecken: true });
+  const lx = WX + tempo * lokal; laeufer.mesh.position.set(schnitt ? O.mitte[0] : lx, 0, schnitt ? O.mitte[2] : WZ);
+  laeufer.zeichne(schnitt ? { pose: leerlauf(POSEN.stand, t, 3), kleidung: "jacke" } : { pose: gehPose((lokal / GEH_DAUER) % 1, 1), kleidung: "jacke" });
+  // Rollender Ball für die Verfolgung am Boden
+  ball.visible = typ === "boden_folge"; ball.position.set(BALL.von[0] + (BALL.nach[0] - BALL.von[0]) * k, 0.18, BALL.von[2]); ball.rotation.z = -ball.position.x / 0.18;
+  const w = typ === "follow" ? { von: [WX, 1.1, WZ], nach: [WX + tempo * D, 1.1, WZ] } : WERTE[typ];
+  const z = FAHRTEN[typ].bau(w)(k);
+  wendeAn(B.kamera, z, t, schweben);
+  for (const f of B.figuren) f.zuKamera(B.kamera);
+  return z;
+}
+let pause = false;
+lauf = schleife((t) => {
+  if (pause) return;
+  const HALT = 0.7, z = stelle(typ, t % (dauer + HALT), dauer, t);
+  const n = neigung(z), ab = z.pos.distanceTo(z.ziel), zuSteil = n < -NEIGUNG_MAX - 0.5 && !["top_liegend", "top_objekt", "luft"].includes(typ);
+  document.getElementById("mess").innerHTML = `Kamerahöhe <b>${komma(z.pos.y / H, 2)} H</b> · Abstand <b>${komma(ab / H, 2)} H</b> · Neigung <b class="${zuSteil ? "warn" : ""}">${komma(n, 0)}°</b> · Bildwinkel <b>${komma(z.fov, 0)}°</b>`;
+  B.render();
+});
+
+// Übersicht: jede Einstellung als Standbild
+const alle = document.getElementById("alle"), bilder = {};
+for (const [k, v] of Object.entries(FAHRTEN)) { const d = document.createElement("div"); d.style.cssText = "width:150px;cursor:pointer"; d.innerHTML = `<canvas width="300" height="534" style="width:150px;border-radius:6px;display:block"></canvas><div class="klein" style="margin-top:3px">${v.name}</div>`; d.onclick = () => { wahl(k); scrollTo({ top: 0, behavior: "smooth" }); }; alle.appendChild(d); bilder[k] = d.firstChild.getContext("2d"); }
+const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+async function aufnehmen() {
+  pause = true; const vorher = typ;
+  for (const k of Object.keys(FAHRTEN)) {
+    const F = FAHRTEN[k], D = (F.dauer[0] + F.dauer[1]) / 2; baueWelt(B, k === "schnitt" ? "schnitt" : "strasse");
+    stelle(k, 0.7 * D, D, 0); await warte(160); stelle(k, 0.7 * D, D, 0); B.render(); bilder[k].drawImage(B.renderer.domElement, 0, 0, 300, 534);
+  }
+  baueWelt(B, vorher === "schnitt" ? "schnitt" : "strasse"); stelle(vorher, 0.7 * dauer, dauer, 0); await warte(160); stelle(vorher, 0.7 * dauer, dauer, 0); B.render(); pause = false; lauf.frisch();
+}
+document.getElementById("neu").onclick = aufnehmen; setTimeout(aufnehmen, 1500);
+</script>
+</body>
+</html>

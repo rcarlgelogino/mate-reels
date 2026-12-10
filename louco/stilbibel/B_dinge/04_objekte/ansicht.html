@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 4 · Objekte & Effekte</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  main { display: block; }
+  #wahl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .bereich { display: none; } .bereich.an { display: block; }
+  .zellen { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .karte { background: #262b40; border: 1px solid #3a4160; border-radius: 10px; padding: 10px; width: 400px; }
+  .karte.klein { width: 300px; }
+  .karte .z { position: relative; border-radius: 8px; overflow: hidden; background: #12151f; }
+  .karte .z > span { position: absolute; left: 8px; top: 8px; background: #1c2030cc; border-radius: 4px; padding: 2px 8px; font-size: 13px; z-index: 2; }
+  .karte canvas { display: block; width: 100%; }
+  .karte .akt { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .karte .akt button { padding: 4px 9px; font-size: 13px; }
+  .karte p { margin: 8px 2px 0; font-size: 13px; opacity: .85; min-height: 5.6em; }
+  .karte.klein p { min-height: 4.2em; }
+  .karte p b { opacity: 1; }
+  .balken { height: 8px; border-radius: 4px; background: #12151f; margin-top: 8px; position: relative; overflow: hidden; }
+  .balken b { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
+  .balken u { position: absolute; top: 0; bottom: 0; width: 3px; background: #ffd76a; }
+  #werkbank { position: absolute; left: -9999px; top: 0; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 4 · Objekte &amp; Effekte</h1><span>Regeln: B_dinge/04_objekte/regeln.md · gelber Strich = Treffer (Geräusch, Effekt)</span></header>
+<main>
+  <div id="wahl"></div>
+  <div class="bereich" id="s_hand"><h2>Objekte in der Hand: unter jedem Fenster die Handgriffe</h2><div class="zellen" id="hand"></div></div>
+  <div class="bereich" id="s_gross"><h2>Objekte in der Welt und Fahrzeuge</h2><div class="zellen" id="gross"></div></div>
+  <div class="bereich" id="s_eff"><h2>Effekte: feste Typen, pro Moment platziert</h2><div class="zellen" id="eff"></div></div>
+  <div class="bereich" id="s_regeln">
+    <h2>Feste Regeln</h2>
+    <table>
+      <tr><th>Regel</th><th>Wert</th></tr>
+      <tr><td>Objekte</td><td>feste 3D-Teile. Dasselbe Objekt sieht in jeder Einstellung gleich aus</td></tr>
+      <tr><td>Wer führt</td><td>Das Objekt gibt die Bewegung vor, die Hände folgen. Jede Schlüsselpose nennt Greifpunkt und Richtung des Arbeitsendes</td></tr>
+      <tr><td>Zwei Hände</td><td>Die zweite Hand wird auf den Stiel gerechnet. Reicht der Arm nicht, rutscht sie näher an die erste. Sie hängt nie in der Luft</td></tr>
+      <tr><td>Schlag</td><td>Das Arbeitsende läuft den weitesten Bogen und ist der Hand in der Drehung voraus. Es trifft zuerst, dann ist der Treffer</td></tr>
+      <tr><td>Ziel</td><td>steht genau dort, wo das Arbeitsende im Treffer ankommt, und reagiert im selben Bild (plattgedrückt, Nagel tiefer, Dose fliegt)</td></tr>
+      <tr><td>Objekt in der Welt</td><td>Die Hand misst in jedem Bild, wo der Griff gerade ist (Knopf, Knauf, Radkranz), und geht mit</td></tr>
+      <tr><td>Vor oder hinter der Figur</td><td>Von vorn: Gehaltenes liegt vor dem Körper, die Hand wird sichtbar darüber gelegt. Von der Seite: nahe Hand vor dem Körper, ferne Hand dahinter (naher Arm vorn, ferner Arm hinten)</td></tr>
+      <tr><td>Becher und Handy</td><td>Becher am Henkel, beim Trinken kippt er zu uns (Boden zur Kamera). Handy unten in der Mitte, leicht schräg, Bildschirm zur Figur</td></tr>
+      <tr><td>Hero-Objekt</td><td>eins pro Reel, mindestens dreimal im Bild, einmal per Nahfahrt vorgestellt, bewusst zu groß</td></tr>
+      <tr><td>Effekte</td><td>feste Typen, pro Moment platziert. Start genau auf dem Treffer der Aktion und auf dem Schlüsselwort</td></tr>
+      <tr><td>Richtung</td><td>Wasser, Schuss und Funken übernehmen die Richtung vom Objekt, das sie auslöst</td></tr>
+    </table>
+  </div>
+  <div id="werkbank"></div>
+</main>
+<script type="module">
+import { buehne, figur3d, baueWelt, setzeLicht, THREE, kasten, zylinder, kugel } from "../../C_ort/03_welt_licht/buehne.js";
+import { REQUISITEN, ZIELE, HERO, FAHRZEUGE, EFFEKTE, Effekte } from "./objekte.js";
+import { HANDGRIFFE, FENSTER, WELTGRIFFE, TRAGEN, TRAGE_DINGE, tragen, objektPunkt } from "./handgriffe.js";
+import { blinzeln, KLEIDUNG } from "../../A_figuren/01_figuren/figur.js";
+import { knoepfe, schleife, spieler, param } from "../../gemeinsam/seite.js";
+import { stauche } from "./fahrzeuge.js";
+import { schneedecke } from "./wetter.js";
+import { POSEN as POSEN_W } from "../../A_figuren/01_figuren/figur.js";
+import { reiter, insasse, innenraum, strecke, einsteigen, aufsteigen, abteil, EINSTIEG, AUFSTIEG } from "./insassen.js";
+import { sprechend, kopfDreh } from "../../A_figuren/02_animation/animation.js";
+
+const BREITE = 380, HOEHE = 400, KLEIN = [280, 300];
+const B = buehne(document.getElementById("werkbank"), { breite: BREITE, hoehe: HOEHE });
+setzeLicht(B, param("licht", "mittag")); baueWelt(B, "wiese");
+const el = (id) => document.getElementById(id), komma = (x) => x.toString().replace(".", ",");
+const karten = [];
+const RUHIG = ["neutral", "streng", "ueberlegen"];
+
+/** Legt ein Kästchen an. def: { id, titel, aktionen: { key: { name, text, dauer, treffer } }, klein }. Liefert die Karte. */
+function kaestchen(ziel, def) {
+  const [b, h] = def.klein ? KLEIN : [BREITE, HOEHE], d = document.createElement("div"); d.className = "karte" + (def.klein ? " klein" : "");
+  d.innerHTML = `<div class="z"><span>${def.titel}</span><canvas width="${b * 2}" height="${h * 2}" style="aspect-ratio:${b}/${h}"></canvas></div><div class="balken"><u></u><b></b></div><div class="akt"></div><p></p>`;
+  ziel.appendChild(d);
+  const K = { ...def, el: d, ctx: d.querySelector("canvas").getContext("2d"), gruppe: new THREE.Group(), figuren: [], sichtbar: false, akt: Object.keys(def.aktionen)[0], runde: -1, b, h };
+  B.szene.add(K.gruppe); K.gruppe.visible = false; K.effekte = new Effekte(B, K.gruppe);
+  // Standbild: der Moment kurz nach dem Treffer, sonst die Mitte der Aktion. Abgespielt wird erst nach Klick auf den Knopf oben rechts.
+  const still = (key) => { const a = def.aktionen[key]; return a.treffer !== undefined ? a.treffer + 0.12 : a.dauer * 0.5; };
+  K.spiel = spieler(d.querySelector(".z"), { still: still(K.akt), traege: 400, bereit: () => K.figuren.every((f) => f.ruhig) });
+  const wahl = (key) => { K.akt = key; K.runde = -1; K.spiel.zeige(still(key)); const a = def.aktionen[key]; d.querySelector("p").innerHTML = `<b>${a.name}</b> <span class="klein">(${komma(Math.round(a.dauer * 100) / 100)} s)</span><br>${a.text}`; K.wechsel?.(key); };
+  const eintraege = Object.entries(def.aktionen).map(([k, a]) => [k, a.name]);
+  if (eintraege.length > 1) knoepfe(d.querySelector(".akt"), eintraege, K.akt, wahl);
+  wahl(K.akt);
+  karten.push(K); return K;
+}
+const PAUSE = 0.8;
+/** Zeit innerhalb der laufenden Aktion: { lokal, runde, start }. Schleifen laufen durch, alles andere macht nach dem Ende eine kurze Pause. */
+function takt(K, t) { const a = K.aktionen[K.akt], laenge = a.dauer + (a.schleife ? 0 : PAUSE), runde = Math.floor(t / laenge); return { a, lokal: t - runde * laenge, runde, start: runde * laenge, laenge }; }
+function balken(K, T) { const bk = K.el.querySelector(".balken"); bk.lastElementChild.style.left = (100 * T.lokal / T.laenge).toFixed(1) + "%"; const u = bk.firstElementChild; u.style.display = T.a.treffer !== undefined ? "" : "none"; if (T.a.treffer !== undefined) u.style.left = (100 * T.a.treffer / T.laenge).toFixed(1) + "%"; }
+const kamera = (ort, blick, fov = 50) => { B.kamera.fov = fov; B.kamera.position.set(...ort); B.kamera.lookAt(...blick); };
+
+// ------------------------------------------------------------------ Objekte in der Hand
+const FX = -0.55;                                                       // Figur steht links im Kästchen, Ziel rechts davon
+function handKarte(name) {
+  // Ein Fenster zeigt meist ein Objekt. FENSTER nennt die Ausnahmen: anderer Titel und mehrere Objekte mit denselben Griffen (Trinken: Becher und Glas).
+  const G = HANDGRIFFE[name], dinge = FENSTER[name]?.dinge || [name], gebaut = {};
+  let R = REQUISITEN[dinge[0]];
+  const K = kaestchen(el("hand"), { id: name, titel: FENSTER[name]?.titel || R.name, aktionen: G });
+  const fig = figur3d(B); K.figuren.push(fig); fig.mesh.visible = false;
+  const hand = Object.values(G)[0].hand; let obj = gebaut[dinge[0]] = R.bau(); fig.halte(hand, obj, R.halt);
+  if (dinge.length > 1) {                                               // zweite Knopfzeile: welches Objekt
+    const zeile = document.createElement("div"); zeile.className = "akt"; K.el.querySelector(".akt").after(zeile);
+    knoepfe(zeile, dinge.map((n) => [n, REQUISITEN[n].name]), dinge[0], (n) => { fig.loslassen("L"); fig.loslassen("R"); R = REQUISITEN[n]; obj = gebaut[n] ||= R.bau(); K.el.querySelector(".akt button.an").click(); });
+  }
+  const ziele = {};
+  // Griffe im Sitzen (sitz: true) bekommen einen Hocker: Er steht hinter der Bildfläche der Figur, die Beine hängen davor.
+  let hocker = null;
+  if (Object.values(G).some((g) => g.sitz)) { hocker = new THREE.Group(); hocker.visible = false; K.gruppe.add(hocker);
+    kasten(hocker, [0.56, 0.36, 0.4], [0, 0, -0.23], 0x8a5a33); kasten(hocker, [0.6, 0.05, 0.44], [0, 0.36, -0.23], 0xa8713f); }
+  for (const [key, g] of Object.entries(G)) if (g.ziel) { const z = ZIELE[g.ziel].bau(); z.visible = false; K.gruppe.add(z); ziele[key] = z; }
+  K.wechsel = (key) => { for (const [k, z] of Object.entries(ziele)) z.visible = k === key; const g = G[key]; if (hocker) hocker.visible = !!g.sitz; fig.loslassen("L"); fig.loslassen("R"); fig.halte(g.hand, obj, { ...R.halt, ...(g.halt || {}) }); obj.userData.greif?.(g.greif); obj.userData.zustand?.(g.zustand || ""); obj.userData.rolle(g.rolle || 0); };
+  K.wechsel(K.akt);
+  /** Arbeitspunkt des Objekts in der Welt zur Zeit lokal */
+  const spitze = (g, lokal) => { const x = g.bei(lokal), sp = g.greif ? [R.spitze[0] - g.greif[0], R.spitze[1] - g.greif[1]] : R.spitze; return { p: fig.punkt(...objektPunkt(x.pose, g.hand, x.winkel, sp)), w: x.winkel }; };
+  K.zeige = (t) => {
+    const T = takt(K, t), g = T.a, seite = g.ansicht === "seite";
+    fig.mesh.position.set(seite ? FX : 0, 0, 0); fig.mesh.rotation.y = 0; fig.mesh.updateMatrixWorld();
+    if (K.runde !== T.runde) {                                          // neue Runde: Effekte neu planen, Ziel an den Treffpunkt stellen
+      K.runde = T.runde; K.effekte.leere();
+      const plane = (e, zeit, groesse = 1) => { const s = spitze(g, zeit), wo = [s.p.x, e.typ === "staub" || e.typ === "splitter" && false ? Math.max(0.02, s.p.y) : s.p.y, s.p.z + 0.1];
+        K.effekte.starte(e.typ, wo, T.start + zeit, { saat: 3 + T.runde % 5, farbe: e.farbe, groesse: (e.groesse || 1) * groesse, richtung: e.richtung ? (90 - s.w) * Math.PI / 180 : undefined, weite: e.weite }); };
+      if (g.effekt) for (const [zeit, st] of g.schlaege || [[g.treffer, 1]]) plane(g.effekt, zeit, g.schlaege ? 0.3 + 0.3 * st : 1);
+      if (g.zweiter) plane(g.zweiter, g.zweiter.zeit);
+      if (ziele[key()]) { const s = spitze(g, g.treffer), z = ziele[key()], Z = ZIELE[g.ziel]; z.position.set(s.p.x + (g.zielVor || 0), g.zielHoch !== undefined ? s.p.y - g.zielHoch : 0, g.zielTief ?? 0.02); }
+    }
+    const x = g.bei(T.lokal), gs = x.gesicht || "neutral";
+    fig.zeichne({ pose: x.pose, gesicht: gs, kleidung: "hemd", frisur: "kurz", winkel: { [g.hand]: x.winkel }, frei: x.frei ? { [g.hand]: x.frei } : null, blinzeln: RUHIG.includes(gs) ? blinzeln(t, 2) : 0, marke: T.lokal });
+    const gezeigt = fig.gezeigt?.marke ?? T.lokal;                      // Ziel reagiert passend zum Bild der Figur, das gerade zu sehen ist
+    if (ziele[key()]) ZIELE[g.ziel].zeige(ziele[key()], gezeigt > T.lokal + 0.5 ? T.lokal : gezeigt, g.schlaege || (g.ziel === "huegel" ? T.runde % 4 : g.treffer));
+    obj.userData.fuelle?.(g.treffer !== undefined ? (T.lokal < g.treffer ? 1 : 0) : 1); obj.userData.takt?.(T.lokal, g);
+    kamera(seite ? [0.3, 1.2, 3.25] : [0, 1.25, 3.0], seite ? [0.3, 0.98, 0] : [0, 1.05, 0]);
+    balken(K, T);
+  };
+  function key() { return K.akt; }
+}
+// Ziele und ihre Lage gehören zum Handgriff
+Object.assign(HANDGRIFFE.schaufel.schlag, { ziel: "kuerbis", zielTief: -0.2 });      // Kürbis eine Handbreit hinter dem Blatt: Das Blatt bleibt beim Treffer sichtbar
+Object.assign(HANDGRIFFE.schaufel.graben, { ziel: "huegel" });
+Object.assign(HANDGRIFFE.hammer.haemmern, { ziel: "nagel", zielHoch: 0.757 });
+Object.assign(HANDGRIFFE.messer.schneiden, { ziel: "brot", zielTief: -0.07 });
+Object.assign(HANDGRIFFE.spitzhacke.hacken, { ziel: "fels", zielVor: 0.06 });
+Object.assign(HANDGRIFFE.pistole.schiessen, { ziel: "dose", zielHoch: 1.2, zielVor: 1.25 });
+HANDGRIFFE.pistole.schiessen.effekt.weite = 1.25;
+for (const n of Object.keys(HANDGRIFFE)) handKarte(n);
+
+// Tragen im Gehen: nahe Hand = Objekt vor dem Körper, ferne Hand = Objekt hinter dem Körper
+function trageKarte() {
+  const K = kaestchen(el("hand"), { id: "tragen", titel: "Tragen im Gehen", aktionen: TRAGEN });
+  const fig = figur3d(B); K.figuren.push(fig); fig.mesh.visible = false;
+  const DINGE = TRAGE_DINGE; let ding = param("ding", "eimer"), obj = null, hand = "", zwei = false;
+  const nimm = () => { if (obj) fig.loslassen(hand); obj = REQUISITEN[ding].bau(); hand = ""; };
+  const zeile = document.createElement("div"); zeile.className = "akt"; K.el.querySelector(".akt").after(zeile);
+  knoepfe(zeile, DINGE.map((n) => [n, REQUISITEN[n].name]), ding, (n) => { ding = n; nimm(); });
+  nimm();
+  K.zeige = (t) => {
+    const T = takt(K, t), a = T.a, x = tragen(t, { richtung: a.richtung, seite: a.seite, objekt: ding });
+    if (hand !== x.hand || zwei !== !!x.zwei) { if (hand) fig.loslassen(hand); hand = x.hand; zwei = !!x.zwei; fig.halte(hand, obj, { ...REQUISITEN[ding].halt, zweit: zwei }); }   // beidhändig Getragenes zeigt beide Hände am Objekt
+    obj.userData.rolle?.(x.rolle || 0); obj.userData.zustand?.(x.zustand || ""); obj.userData.greif?.(x.greif);
+    fig.mesh.position.set(0, 0, 0); fig.mesh.rotation.y = 0;
+    fig.zeichne({ pose: x.pose, gesicht: "neutral", kleidung: "hemd", frisur: "kurz", winkel: { [hand]: x.winkel }, blinzeln: blinzeln(t, 2), marke: T.lokal });
+    kamera([0, 1.2, 3.25], [0, 0.98, 0]); balken(K, T);
+  };
+}
+trageKarte();
+
+// ------------------------------------------------------------------ Objekte in der Welt: Hand greift an einen Punkt des Objekts
+function weltKarte(name) {
+  const H = HERO[name], G = WELTGRIFFE[name];
+  const K = kaestchen(el("gross"), { id: name, titel: H.name, aktionen: G });
+  const fig = figur3d(B); K.figuren.push(fig); fig.mesh.visible = false;
+  const g0 = Object.values(G)[0], obj = H.bau(), seite = g0.ansicht === "seite";
+  fig.mesh.position.set(-0.45, 0, 0); obj.position.set(-0.45 + g0.abstand, g0.sockel || 0, seite ? 0.25 : -0.62); K.gruppe.add(obj);
+  if (g0.sockel) kasten(K.gruppe, [1.3, g0.sockel, 1.0], [obj.position.x, 0, obj.position.z], 0x6a5a4a);
+  K.zeige = (t) => {
+    const T = takt(K, t), g = T.a;
+    if (K.runde !== T.runde) { K.runde = T.runde; K.effekte.leere(); if (g.effekt) { g.objekt(obj, g.treffer); const k = obj.userData.kontakt(); K.effekte.starte(g.effekt.typ, [k.x, k.y + (g.effekt.hoch || 0), k.z + 0.3], T.start + g.treffer, { saat: 4, liegend: g.effekt.typ === "schockwelle", groesse: g.effekt.groesse }); } }
+    fig.mesh.rotation.y = 0; fig.mesh.updateMatrixWorld();
+    g.objekt(obj, T.lokal); obj.updateMatrixWorld(true);
+    const x = g.bei(T.lokal, fig.zuFigur(obj.userData.kontakt()));
+    fig.zeichne({ pose: x.pose, gesicht: x.gesicht, kleidung: "hemd", frisur: "kurz", marke: T.lokal });
+    const gezeigt = fig.gezeigt?.marke ?? T.lokal; if (gezeigt <= T.lokal) g.objekt(obj, gezeigt);          // Objekt zeigt den Stand, zu dem das sichtbare Bild der Figur gehört
+    kamera([0.15, 1.25, 3.3], [0.15, 0.98, 0]); balken(K, T);
+  };
+}
+for (const n of Object.keys(WELTGRIFFE)) weltKarte(n);
+
+// ------------------------------------------------------------------ Fahrzeuge
+const STRASSE = 3.4, weich = (k) => k * k * (3 - 2 * k), zw = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const AUTO = {
+  vorbei: { name: "Vorbeifahren", dauer: 2.2, text: "Gleichmäßig durchs Bild. Die Räder drehen passend zur Strecke, die Karosserie wippt leicht.",
+    lage: (t) => ({ x: -8 + 7.3 * t, nick: 0, hub: 0.015 * Math.sin(t * 19), brems: 0 }) },
+  bremsen: { name: "Bremsen", dauer: 2.6, treffer: 0.5, text: "Kommt schnell an, die Nase taucht tief ein, Staub an den Vorderrädern. Beim Stillstand wippt der Wagen einmal zurück.",
+    lage(t) { const v = 10, t1 = 0.5, t2 = 1.45, a = v / (t2 - t1), x = t < t1 ? -7.2 + v * t : t < t2 ? -7.2 + v * t1 + v * (t - t1) - 0.5 * a * (t - t1) ** 2 : -7.2 + v * t1 + 0.5 * v * (t2 - t1);
+      const nick = t < t1 ? 0 : t < t2 ? 0.075 * Math.min(1, (t - t1) / 0.12) : -0.05 * Math.exp(-(t - t2) * 5) * Math.cos((t - t2) * 13);
+      return { x, nick, hub: 0, brems: t >= t1 ? 1 : 0, staub: [[t1, 1.1, 0.8], [t1 + 0.3, 1.1, 0.6]] }; } },
+  anfahren: { name: "Anfahren", dauer: 2.4, treffer: 0.6, text: "Steht und zittert, dann setzt sich das Heck ab, Staub hinter den Hinterrädern, der Wagen schießt aus dem Bild.",
+    lage(t) { const t1 = 0.6, x = t < t1 ? -2.2 : -2.2 + 0.5 * 9 * (t - t1) ** 2; return { x, nick: t < t1 ? 0 : -0.06 * Math.min(1, (t - t1) / 0.15) * Math.max(0.4, 1 - (t - t1) * 0.5), hub: t < t1 ? 0.012 * Math.sin(t * 60) : 0, brems: 0, staub: [[t1, -1.3, 1], [t1 + 0.18, -1.5, 0.7]] }; } },
+  unfall: { name: "Unfall", dauer: 3.4, treffer: 0.62, klotz: 2.9, text: "Rast ungebremst an, die Bremslichter kommen zu spät. Beim Aufprall wird die Front in 0,07 s eingedrückt, das Heck steigt hoch, Funken, Scherben, Staub und ein Druckring. Der Wagen prallt einen halben Meter zurück, wippt aus und qualmt. Der Klotz ruckt und kippt leicht.",
+    lage(t, L = 3.7) { const t1 = 0.62, v = 13, xh = 2.9 - 0.55 - L / 2, d = t - t1;
+      if (d < 0) return { x: xh + v * d, nick: d > -0.16 ? 0.06 : 0, hub: 0.012 * Math.sin(t * 19), brems: d > -0.16 ? 1 : 0, stauch: 0 };
+      const e = Math.min(1, d / 0.07), ab = 1 - Math.exp(-d * 5);
+      return { x: xh - 0.5 * ab, nick: 0.2 * e * Math.exp(-d * 5) * Math.cos(d * 11), hub: 0.05 * e * Math.exp(-d * 6), brems: 1, stauch: 0.13 * e - 0.02 * Math.min(1, d / 0.5), ruck: e * (0.3 + 0.7 * Math.exp(-d * 3.5)), schreck: true }; },
+    effekte: [["funken", 0.62, 2.3, 0.7, { groesse: 1.4 }], ["splitter", 0.62, 2.2, 0.85, { farbe: 0xcfe2ee }], ["staub", 0.62, 2.2, 0.05, { groesse: 1.4 }], ["schockwelle", 0.62, 2.3, 0.8, { groesse: 0.8 }], ["rauch", 0.9, 1.45, 0.95, { groesse: 1.25 }]] },
+  // Ein- und Aussteigen (B_dinge/04_objekte/insassen.js einsteigen): Der Wagen steht mit der Front nach links, so zeigt die Fahrertür zur Kamera. Die Kamera geht näher heran.
+  einsteigen: { name: "Einsteigen", dauer: EINSTIEG.dauer + 0.4, steigt: "ein", wende: true, kam: [[0.25, 1.45, STRASSE + 6.2], [0.25, 0.95, STRASSE], 50],
+    text: "Die Figur steht hinter der Türkante, greift den Griff und zieht die Tür auf. Drei Schritte zur Öffnung, das wagennahe Bein zuerst hinein, hinsetzen, das zweite Bein nachziehen. Dann zieht sie die Tür am Innengriff zu und legt die Hände ans Lenkrad. Der Wagen federt beim Hinsetzen kurz ein.",
+    lage(t) { const d = t - 2.05; return { x: -0.15, nick: 0, hub: d > 0 ? -0.018 * Math.min(1, d / 0.08) * Math.exp(-d * 5) * Math.cos(d * 13) : 0, brems: 0 }; } },
+  aussteigen: { name: "Aussteigen", dauer: EINSTIEG.dauer + 0.4, steigt: "aus", wende: true, kam: [[0.25, 1.45, STRASSE + 6.2], [0.25, 0.95, STRASSE], 50],
+    text: "Derselbe Ablauf rückwärts: Die Tür geht auf, ein Bein hinaus, aufstehen, das zweite Bein nachziehen, drei Schritte zurück, die Tür am Griff zudrücken. Der Wagen federt beim Aufstehen kurz aus.",
+    lage(t) { const d = t - (EINSTIEG.dauer - 2.0); return { x: -0.15, nick: 0, hub: d > 0 ? 0.014 * Math.min(1, d / 0.08) * Math.exp(-d * 5) * Math.cos(d * 13) : 0, brems: 0 }; } },
+};
+function klotzFuer(K) { const g = new THREE.Group(); kasten(g, [1.1, 1.0, 1.9], [0, 0, 0], 0x9ea1a6); for (const y of [0.2, 0.62]) kasten(g, [1.12, 0.14, 1.92], [0, y, 0], 0xe8b820); g.visible = false; K.gruppe.add(g); return g; }
+/** Aufprall: staucht das Auto (B_dinge/04_objekte/fahrzeuge.js stauche), rückt den Klotz und startet die Effekte der Aktion. neu = erste Zeichnung dieser Runde. */
+function aufprall(K, klotz, obj, a, T, L, z, neu) {
+  if (L.stauch !== undefined || obj.userData.gestaucht) { stauche(obj, L.stauch ?? 0); obj.userData.gestaucht = L.stauch !== undefined; }
+  klotz.visible = !!a.klotz; if (!a.klotz) return;
+  const ab = T.lokal > a.treffer ? 1 - Math.exp(-(T.lokal - a.treffer) * 6) : 0; klotz.position.set(a.klotz + 0.3 * ab, 0, z); klotz.rotation.z = -0.06 * ab;
+  if (neu) for (const [typ, zeit, x, y, opt] of a.effekte || []) K.effekte.starte(typ, [x, y, z + 0.5], T.start + zeit, { saat: 5, ...opt, ...(EFFEKTE[typ].schleife ? { bis: T.start + T.laenge } : {}) });
+}
+const bahn = {
+  fliegen: (t) => [0.6 * Math.sin(t * 1.57), 3.3 + 0.35 * Math.sin(t * 3.14 + 1)],
+  starten: (t) => { const x = -8.5 + 0.5 * 3.2 * t * t, k = zw(t, 1.7, 3.2); return [x, 0.78 + 5.5 * k * k]; },
+  sturz: (t) => { const k = t / 3; return [-8 + 16 * k, 1.5 + 6.5 * (2 * k - 1) ** 2 - 0.4 * Math.sin(k * 3.14)]; },
+};
+const FLUG = {
+  fliegen: { name: "Fliegen", dauer: 4, schleife: true, text: "Bleibt im Bild, steigt und sinkt leicht, legt sich in die Kurve. Wolken ziehen vorbei und zeigen die Geschwindigkeit.", tempo: 6, bahn: bahn.fliegen, roll: (t) => 0.3 * Math.sin(t * 1.57 + 1.2), wolken: true },
+  starten: { name: "Starten", dauer: 3.2, text: "Rollt an, wird schneller, die Nase hebt sich zuerst, dann löst sich das Fahrwerk vom Boden.", bahn: bahn.starten, roll: () => 0 },
+  sturz: { name: "Sturzflug mit Rauch", dauer: 3, text: "Stürzt steil herab, zieht eine Rauchfahne, fängt knapp über dem Boden ab und steigt wieder. Die Nase zeigt immer in Flugrichtung.", bahn: bahn.sturz, roll: (t) => 0.25 * Math.sin(t * 2), rauch: true },
+};
+function fahrzeugKarte(name, aktionen) {
+  const K = kaestchen(el("gross"), { id: name, titel: FAHRZEUGE[name].name, aktionen });
+  const obj = FAHRZEUGE[name].bau(); K.gruppe.add(obj); const klotz = klotzFuer(K);
+  const wolken = [], rauch = [];
+  if (name === "flugzeug") {
+    for (let i = 0; i < 5; i++) { const w = new THREE.Group(); for (let j = 0; j < 3; j++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.7 - j * 0.12, 10, 8), new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 })); m.position.set((j - 1) * 0.8, j % 2 * 0.15, 0); m.scale.y = 0.5; w.add(m); } K.gruppe.add(w); wolken.push(w); }
+    for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 1), new THREE.MeshLambertMaterial({ color: 0x3a3a40, transparent: true, depthWrite: false })); K.gruppe.add(m); rauch.push(m); }
+  }
+  K.zeige = (t) => {
+    const T = takt(K, t), a = T.a, u = T.lokal;
+    if (name === "auto") {
+      const L = a.lage(u), neu = K.runde !== T.runde; obj.position.set(L.x, 0, STRASSE); obj.userData.fahre(L.x, L.nick, L.hub, L.brems);
+      if (K.runde !== T.runde) { K.runde = T.runde; K.effekte.leere(); for (const [zeit, dx, gr] of L.staub || a.lage(a.treffer ?? 0).staub || []) K.effekte.starte("staub", [a.lage(zeit).x + dx, 0.05, STRASSE + 0.6], T.start + zeit, { groesse: gr, saat: 5 }); }
+      aufprall(K, klotz, obj, a, T, L, STRASSE, neu); kamera([0, 1.7, STRASSE + 9.5], [0, 1.0, STRASSE]);
+    } else {
+      const p = a.bahn(u), q = a.bahn(u + 0.03), nase = Math.atan2((q[1] - p[1]) / 0.03, a.tempo ?? Math.max(0.5, (q[0] - p[0]) / 0.03));
+      const amBoden = a === FLUG.starten && u < 1.7;
+      obj.position.set(p[0], p[1], 0); obj.userData.fliege(t, a === FLUG.starten ? 0.3 * weich(zw(u, 1.35, 1.9)) * (amBoden ? 1 : 1) + (amBoden ? 0 : Math.max(0, nase - 0.3) * 0.5) : nase * 0.9, a.roll(u));
+      wolken.forEach((w, i) => { w.visible = !!a.wolken; w.position.set(9 - ((t * (3 + i * 0.7) + i * 4.1) % 18), 1.6 + i * 0.85, -2.5 - i * 0.6); });
+      rauch.forEach((m, i) => { const alt = 0.06 + i * 0.07, z = u - alt; m.visible = !!a.rauch && z > 0; if (!m.visible) return; const r = a.bahn(z); m.position.set(r[0] - 1.6, r[1] + 0.1 + alt * 0.5, 0); m.scale.setScalar(0.7 + alt * 3.4); m.material.opacity = 0.8 * (1 - i / 16); });
+      kamera([0, 3.2, 12.5], [0, 3.4, 0], 48);
+    }
+    balken(K, T);
+  };
+}
+fahrzeugKarte("auto", Object.fromEntries(Object.entries(AUTO).filter(([, a]) => !a.steigt))); fahrzeugKarte("flugzeug", FLUG);      // das alte Einzelauto hat weder Türen noch Figur: ohne Ein- und Aussteigen
+
+// Fuhrpark (B_dinge/04_objekte/fahrzeuge.js): je Gruppe ein Kästchen. Das Fahrzeug wählt man in der zweiten Knopfzeile, die Fahrbewegung in der ersten.
+const ZWEIRAD = {
+  vorbei: { name: "Vorbeifahren", dauer: 2.2, text: "Rollt gleichmäßig durchs Bild. Räder und Tretkurbel drehen passend zur Strecke.",
+    lage: (t) => ({ x: -5.2 + 4.8 * t, nick: 0, hub: 0.008 * Math.sin(t * 17), brems: 0 }) },
+  bremsen: { name: "Bremsen", dauer: 2.4, treffer: 0.4, text: "Kommt schnell an, taucht vorn ein, etwas Staub am Vorderrad, bleibt stehen. Beim Motorrad und Roller leuchtet das Bremslicht.",
+    lage(t) { const v = 6.5, t1 = 0.4, t2 = 1.3, a = v / (t2 - t1), x = t < t1 ? -4.6 + v * t : t < t2 ? -4.6 + v * t1 + v * (t - t1) - 0.5 * a * (t - t1) ** 2 : -4.6 + v * t1 + 0.5 * v * (t2 - t1);
+      return { x, nick: t < t1 ? 0 : t < t2 ? 0.08 * Math.min(1, (t - t1) / 0.12) : -0.04 * Math.exp(-(t - t2) * 5) * Math.cos((t - t2) * 13), hub: 0, brems: t >= t1 ? 1 : 0, staub: [[t1, 0.6, 0.4]] }; } },
+  anfahren: { name: "Anfahren", dauer: 2.2, treffer: 0.5, text: "Steht, setzt sich hinten ab, etwas Staub am Hinterrad, zieht aus dem Bild.",
+    lage(t) { const t1 = 0.5, x = t < t1 ? -1.6 : -1.6 + 0.5 * 5.5 * (t - t1) ** 2; return { x, nick: t < t1 ? 0 : -0.07 * Math.min(1, (t - t1) / 0.15) * Math.max(0.3, 1 - (t - t1) * 0.6), hub: 0, brems: 0, staub: [[t1, -0.6, 0.45]] }; } },
+  // Auf- und Absteigen (B_dinge/04_objekte/insassen.js aufsteigen): Das Rad steht, die Kamera geht näher heran.
+  aufsteigen: { name: "Aufsteigen", dauer: AUFSTIEG.dauer + 0.3, steigt: "auf", kam: [[0, 1.2, STRASSE + 4.3], [0, 0.85, STRASSE], 50],
+    text: "Die Figur steht neben dem Rad, beide Hände am Lenker. Sie schwingt das ferne Bein hinten über den Sattel und setzt sich. Der kameranahe Fuß bleibt die ganze Zeit an derselben Stelle am Boden.",
+    lage: () => ({ x: -0.2, nick: 0, hub: 0, brems: 0 }) },
+  absteigen: { name: "Absteigen", dauer: AUFSTIEG.dauer + 0.3, steigt: "ab", kam: [[0, 1.2, STRASSE + 4.3], [0, 0.85, STRASSE], 50],
+    text: "Derselbe Ablauf rückwärts: Die Figur rutscht vom Sattel, schwingt das ferne Bein hinten herüber und steht neben dem Rad, die Hände bleiben am Lenker.",
+    lage: () => ({ x: -0.2, nick: 0, hub: 0, brems: 0 }) },
+};
+const ZUG = {
+  vorbei: { name: "Vorbeifahren", dauer: 3.6, text: "Fährt in voller Länge durchs Bild. Räder und Kuppelstangen der Dampflok laufen passend zur Strecke, der Dampf bleibt als Fahne zurück.",
+    lage: (t, L) => ({ x: -8 - L / 2 + (16 + L) * t / 3.6 }) },
+  einfahren: { name: "Einfahren und Halten", dauer: 4.2, text: "Kommt schnell an und bremst gleichmäßig, bis die Lok rechts im Bild steht. Züge bremsen lang und weich, ohne Nicken.",
+    lage(t, L) { const T = 3.4, v = 12, k = Math.max(0, T - t); return { x: 4.6 - L / 2 - 0.5 * (v / T) * k * k, brems: t < T ? 1 : 0 }; } },
+  anfahren: { name: "Anfahren", dauer: 4.4, treffer: 0.6, text: "Steht, dann zieht die Lok langsam an und wird stetig schneller. Die Dampfstöße kommen erst langsam, dann dichter.",
+    lage(t, L) { const k = Math.max(0, t - 0.6); return { x: 1.5 - L / 2 + 0.5 * 2.2 * k * k }; } },
+};
+const LOKKLEID = () => KLEIDUNG.hemd({ farbe: "#34507a", dunkel: "#243a5c" });
+const GAESTE = [["froh", "jacke"], ["neutral", () => KLEIDUNG.hemd({ farbe: "#b5533c", dunkel: "#8a3d2b" })], ["ueberlegen", "hemd"], ["neutral", () => KLEIDUNG.jacke({ farbe: "#5d8a4a", dunkel: "#456a36" })]];
+function fuhrparkKarte(id, titel, liste, aktionen, sicht) {
+  const K = kaestchen(el("gross"), { id, titel, aktionen }); let name = param(id, liste[0][0]), obj = null, schlot = null; const klotz = klotzFuer(K);
+  if (!liste.some(([k]) => k === name)) name = liste[0][0];
+  // Besetzung: Figuren auf dem Zweirad, im Auto oder im Zug (B_dinge/04_objekte/insassen.js). Mit Figur wird das Fahrzeug dafür gebaut: Fahrrad mit tiefem Sattel,
+  // Auto mit durchsichtigen Fenstern und Türen, die aufgehen, Lok und Personenwagen mit Fenstern zum Durchschauen.
+  const figs = sicht.besetzung ? Array.from({ length: sicht.figuren ?? 2 }, () => figur3d(B)) : []; for (const f of figs) f.mesh.visible = false;
+  let wer = sicht.besetzung ? param(id + "_wer", sicht.besetzung[1][0]) : "leer"; if (sicht.besetzung && !sicht.besetzung.some(([k]) => k === wer)) wer = sicht.besetzung[1][0];
+  // Jedes Bild einer Figur trägt die Nummer des Zustands, für den es gezeichnet wurde (Fahrzeug, Besetzung, Aktion). Eine Figur ist erst zu sehen,
+  // wenn ihr Bild zum jetzigen Zustand gehört: Sonst blitzt nach dem Umschalten ein bis zwei Bilder lang das alte Bild am neuen Platz auf.
+  let gen = 0, mitGebaut = null; K.marke = (u) => u + 1000 * gen;
+  const zeit = (f) => { const g = f.gezeigt?.marke; return g !== null && g !== undefined && Math.floor(g / 1000 + 1e-9) === gen ? g - 1000 * gen : null; };
+  const male1 = (f, u, opt) => { f.zeichne({ kleidung: "hemd", frisur: "kurz", ...opt, marke: K.marke(u) }); f.mesh.visible = zeit(f) !== null; };
+  const mitFigur = () => !!sicht.besetzung && (wer !== "leer" || !!K.aktionen[K.akt].steigt);      // Ein- und Aufsteigen zeigt immer eine Figur
+  function besetze(t, a, u, L, lang) {
+    if (!mitFigur()) return;
+    const R = obj.userData.reiter, P = obj.userData.plaetze, ruck = L.ruck ?? Math.max(-0.4, Math.min(0.5, (L.nick ?? 0) * 5)), bang = L.schreck || (a.klotz && u > a.treffer - 0.28);
+    if (R) {
+      for (const f of figs.slice(1)) f.mesh.visible = false;
+      if (a.steigt) { const r = aufsteigen(figs[0], obj, B.kamera, u, { ab: a.steigt === "ab" }); male1(figs[0], u, { pose: r.pose, gesicht: "neutral", blinzeln: blinzeln(t, 3) }); return; }
+      const still = (v) => Math.abs(a.lage(v + 0.02, lang).x - a.lage(v - 0.02, lang).x) < 0.004; let ab = 0; for (let i = 0; i < 6; i++) ab += still(u - i * 0.05) ? 1 / 6 : 0;      // im Stand geht der nahe Fuß in einer Viertelsekunde zu Boden
+      const r = reiter(figs[0], obj, B.kamera, { ruck: ruck * 1.6, fussAb: ab });
+      male1(figs[0], u, { pose: r.pose, gesicht: L.brems ? "streng" : "neutral", blinzeln: blinzeln(t, 3) });
+      // Die Kurbel zeigt den Stand, zu dem das sichtbare Bild der Figur gehört: So bleiben die Füße auf den Pedalen, obwohl das Bild der Figur ein bis zwei Bilder später kommt.
+      const g = zeit(figs[0]); if (R.kurbel && g !== null && g < u) { obj.userData.fahre(a.lage(g, lang).x); const w = R.kurbel.rotation.z; obj.userData.fahre(L.x, L.nick ?? 0, L.hub ?? 0, L.brems ?? 0); R.kurbel.rotation.z = w; }
+      return;
+    }
+    if (sicht.gleis) {      // Zug: Lokführer am Seitenfenster des Führerstands, je Personenwagen zwei Fahrgäste an den Fenstern zur Kamera
+      let i = 0; obj.updateMatrixWorld(true);
+      (obj.userData.teile || [obj]).forEach((tl, ti) => { const Pl = tl.userData.plaetze; if (!Pl) return;
+        for (const platz of Pl.length > 2 ? (ti % 2 ? [2, 8] : [0, 6]) : [0]) { if (i >= figs.length) return; const f = figs[i], r = insasse(f, tl, B.kamera, { platz, ansicht: "seite" });
+          male1(f, u, { pose: r.pose, gesicht: i ? GAESTE[i % 4][0] : L.brems ? "streng" : "neutral", kleidung: i ? GAESTE[i % 4][1] : LOKKLEID, blinzeln: blinzeln(t, 2 + i * 3) }); i++; } });
+      for (; i < figs.length; i++) figs[i].mesh.visible = false; return;
+    }
+    if (!P) { for (const f of figs) f.mesh.visible = false; return; }
+    const mit = wer === "beide" ? (P.length > 2 ? 3 : 1) : -1, eng = mit === 1;      // Mitfahrer: hinten rechts, im Zweisitzer daneben (dann rücken beide im Bild weit auseinander, damit man beide Gesichter sieht)
+    const steigt = a.steigt ? einsteigen(figs[0], obj, B.kamera, u, { raus: a.steigt === "aus", versatz: eng ? 0.22 : 0 }) : null;      // null: Fahrzeug ohne Tür, dann sitzt die Figur einfach
+    obj.userData.lenkrad.kranz.rotation.x = L.schreck || a.steigt ? 0 : 0.1 * Math.sin(t * 2.3);
+    [[0, eng ? 0.22 : 0], [mit, eng ? -0.2 : 0]].forEach(([platz, versatz], i) => {
+      if (platz < 0) { figs[i].mesh.visible = false; return; }
+      const r = i === 0 && steigt ? steigt : insasse(figs[i], obj, B.kamera, { platz, ruck, versatz });
+      male1(figs[i], u, { pose: r.pose, gesicht: bang ? "schock" : i ? "froh" : L.brems ? "streng" : "neutral", kleidung: i ? "jacke" : "hemd", blinzeln: bang ? 0 : blinzeln(t, 3 + i * 4) });
+    });
+  }
+  if (sicht.gleis) { const gl = FAHRZEUGE.gleis.bau(undefined, { laenge: 80 }); gl.position.z = sicht.z; K.gruppe.add(gl); }
+  const dampf = []; if (sicht.gleis) for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 1), new THREE.MeshLambertMaterial({ color: 0xf3f1ec, transparent: true, depthWrite: false })); m.visible = false; K.gruppe.add(m); dampf.push(m); }
+  const nimm = () => {
+    if (obj) { K.gruppe.remove(obj); obj.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); }
+    const [, , fz, opt, raucht] = liste.find(([k]) => k === name), mit = mitFigur(); mitGebaut = mit; gen++;
+    obj = FAHRZEUGE[fz].bau(undefined, mit ? { ...opt, innen: true, fahrer: true } : opt); K.gruppe.add(obj);
+    for (const f of figs) f.mesh.visible = false;
+    const U = obj.userData, sitze = (U.teile || [obj]).reduce((n, tl) => n + (tl.userData.plaetze ? (tl.userData.plaetze.length > 2 ? 2 : 1) : 0), 0);
+    K.figuren = !mit ? [] : U.reiter ? [figs[0]] : sicht.gleis ? figs.slice(0, sitze) : U.plaetze ? (wer === "beide" ? figs.slice(0, 2) : [figs[0]]) : [];
+    const lok = obj.userData.teile?.[0]; schlot = raucht ? (lok ? lok.position.x : 0) + 3.78 : null; K.runde = -1; K.spiel.frisch();
+  };
+  const zeile = document.createElement("div"); zeile.className = "akt"; K.el.querySelector(".akt").after(zeile);
+  knoepfe(zeile, liste.map(([k, n]) => [k, n]), name, (k) => { name = k; nimm(); }); nimm();
+  if (sicht.besetzung) { const z2 = document.createElement("div"); z2.className = "akt"; zeile.after(z2); knoepfe(z2, sicht.besetzung, wer, (k) => { wer = k; nimm(); }); }
+  K.wechsel = () => { gen++; if (mitGebaut !== mitFigur()) nimm(); };      // andere Aktion: alte Bilder gelten nicht mehr. Ein- und Aufsteigen braucht das Fahrzeug mit Türen und Plätzen
+  K.zeige = (t) => {
+    const T = takt(K, t), a = T.a, u = T.lokal, lang = obj.userData.laenge, L = a.lage(u, lang);
+    const neu = K.runde !== T.runde; obj.rotation.y = a.wende ? Math.PI : 0; obj.position.set(L.x, 0, sicht.z); obj.userData.fahre(L.x, L.nick ?? 0, L.hub ?? 0, L.brems ?? 0);
+    if (K.runde !== T.runde) { K.runde = T.runde; K.effekte.leere(); for (const [zeit, dx, gr] of a.lage(a.treffer ?? 0, lang).staub || []) K.effekte.starte("staub", [a.lage(zeit, lang).x + dx, 0.05, sicht.z + 0.4], T.start + zeit, { groesse: gr * (sicht.staub ?? 1), saat: 5 }); }
+    dampf.forEach((m, i) => { const alter = 0.04 + i * 0.13, z = u - alter; m.visible = schlot !== null && z > 0; if (!m.visible) return;
+      m.position.set(a.lage(z, lang).x + schlot, 4.15 + alter * 1.5 + 0.12 * Math.sin(i * 2.1), sicht.z + 0.15 * Math.sin(i * 1.3)); m.scale.setScalar(0.45 + alter * 0.95); m.material.opacity = 0.9 * (1 - i / 14); });
+    for (const w of ["fahrer", "beifahrer"]) obj.userData.tuer?.(w, a.steigt ? 0 : +param("tuer", 0));      // Türen zu (beim Einsteigen stellt einsteigen() die Tür). Prüfhilfe: ?tuer=0..1 hält beide Türen offen
+    aufprall(K, klotz, obj, a, T, L, sicht.z, neu); kamera(...(a.kam || [sicht.ort, sicht.blick, sicht.fov])); besetze(t, a, u, L, lang); balken(K, T);
+  };
+}
+fuhrparkKarte("autos", "Autos", [["kleinwagen", "Kleinwagen", "kleinwagen"], ["limousine", "Limousine", "limousine"], ["taxi", "Taxi", "limousine", { dach: "taxi" }], ["kombi", "Kombi mit Dachbox", "kombi", { dach: "box" }], ["gelaendewagen", "Geländewagen", "gelaendewagen"], ["cabrio", "Cabrio", "cabrio"], ["lieferwagen", "Lieferwagen", "lieferwagen"]],
+  AUTO, { z: STRASSE, ort: [0, 1.7, STRASSE + 9.5], blick: [0, 1.0, STRASSE], besetzung: [["leer", "Leer"], ["fahrer", "Mit Fahrer"], ["beide", "Fahrer und Mitfahrer"]] });
+fuhrparkKarte("zweiraeder", "Fahrräder und Motorräder", [["fahrrad", "Fahrrad", "fahrrad"], ["damenrad", "Damenrad", "fahrrad", { rahmen: "damen" }], ["rennrad", "Rennrad", "rennrad"], ["kinderrad", "Kinderrad", "kinderrad"], ["motorrad", "Motorrad", "motorrad"], ["chopper", "Chopper", "chopper"], ["roller", "Motorroller", "roller"]],
+  ZWEIRAD, { z: STRASSE, ort: [0, 1.25, STRASSE + 5.6], blick: [0, 0.72, STRASSE], staub: 1, besetzung: [["leer", "Ohne Fahrer"], ["fahrer", "Mit Fahrer"]] });
+fuhrparkKarte("zuege", "Züge", [["dampflok", "Dampflok", "dampflok", {}, true], ["diesellok", "Diesellok", "diesellok", {}], ["personenzug", "Personenzug", "zug", { lok: "dampf", wagen: ["personen", "personen"] }, true], ["gueterzug", "Güterzug", "zug", { lok: "diesel", wagen: ["gedeckt", "offen", "kessel", "holz"] }]],
+  ZUG, { z: 7.6, gleis: true, ort: [0, 2.3, 21.8], blick: [0, 2.5, 7.6], fov: 50, figuren: 5, besetzung: [["leer", "Leer"], ["besetzt", "Mit Lokführer und Fahrgästen"]] });      // das Gleis liegt vor der Landstraße: dort ist die Wiese frei
+
+// Im Auto: eigenes Innenraum-Set (B_dinge/04_objekte/insassen.js), der Wagen bleibt im Bild stehen, die Landstraße zieht vorbei. Die Welt der Bühne ist dafür ausgeblendet (K.ohneWelt).
+const INNEN = {
+  vorn: { name: "Durch die Frontscheibe", dauer: 4, schleife: true, kam: [[3.5, 1.36, 0], [0, 1.1, 0], 35], text: "Kamera auf der Motorhaube. Beide Figuren sitzen frontal, Fahrer im Bild rechts, Hände am Lenkrad. Der Beifahrer redet und dreht den Kopf zum Fahrer. Hinter ihnen läuft die Straße weg." },
+  hinten: { name: "Vom Rücksitz", dauer: 4, schleife: true, kam: [[-1.5, 1.32, 0], [1.4, 0.62, 0], 54], text: "Kamera auf der Rückbank. Man sieht Hinterköpfe (<code>ruecken: true</code>), Lehnen, Armaturenbrett und die Straße, die auf den Wagen zukommt." },
+  schnitt: { name: "Von der Seite, aufgeschnitten", dauer: 4, schleife: true, kam: [[-0.25, 0.95, 4.3], [-0.25, 0.72, 0], 37], text: "Rechte Wand und Beifahrersitz fehlen. Der Fahrer sitzt in der Seitenpose: Rücken an der Lehne, Hände am Lenkrad, Füße vorn im Fußraum. Durch das Fenster dahinter ziehen die Bäume vorbei." },
+};
+(function innenKarte() {
+  const K = kaestchen(el("gross"), { id: "innen", titel: "Im Auto: Innenansicht", aktionen: INNEN }); K.ohneWelt = true;
+  const raum = innenraum(), weg = strecke(); weg.position.y = -0.42; K.gruppe.add(raum, weg);
+  const figs = [figur3d(B), figur3d(B)]; K.figuren.push(...figs); for (const f of figs) f.mesh.visible = false;
+  // Nach dem Wechsel der Ansicht gilt das alte Bild der Figur nicht mehr (Gesicht statt Hinterkopf): Sie bleibt unsichtbar, bis ihr neues Bild da ist.
+  let gen = 0; K.marke = (u) => u + 1000 * gen; K.wechsel = () => { gen++; }; const gilt = (f) => Math.floor((f.gezeigt?.marke ?? -1) / 1000 + 1e-9) === gen;
+  K.zeige = (t) => {
+    const T = takt(K, t), a = T.a, U = raum.userData, schnitt = K.akt === "schnitt", rede = K.akt === "vorn" ? 0.5 + 0.5 * Math.sin(t * 1.57) : 0;
+    U.wandRechts.visible = U.sitzRechts.visible = !schnitt; raum.position.y = 0.01 * Math.sin(t * 9.4) + 0.006 * Math.sin(t * 23); U.lenkrad.kranz.rotation.x = 0.14 * Math.sin(t * 1.57);
+    weg.userData.lauf(t * 16); weg.userData.zeigeRechts(!schnitt); kamera(...a.kam); raum.updateMatrixWorld(true);
+    figs.forEach((f, i) => {
+      if (i && schnitt) { f.mesh.visible = false; return; }
+      const r = insasse(f, raum, B.kamera, { platz: i }), dreh = i ? 0.55 * weich(rede) : -0.3 * weich(zw(rede, 0.6, 1));
+      f.zeichne({ pose: r.ruecken || r.ansicht === "seite" ? r.pose : kopfDreh(r.pose, dreh), gesicht: i && K.akt === "vorn" ? sprechend("froh", t, 2) : "neutral", kleidung: i ? "jacke" : "hemd", frisur: "kurz", ruecken: r.ruecken, blinzeln: blinzeln(t, 2 + i * 5), marke: K.marke(T.lokal) }); f.mesh.visible = gilt(f);
+    });
+    balken(K, T);
+  };
+})();
+
+// Im Zug: Abteil-Set (B_dinge/04_objekte/insassen.js abteil), draußen zieht die Landschaft ohne Straße vorbei. Jede Bank ist für insasse() ein eigenes Fahrzeug.
+const ABTEIL = {
+  seite: { name: "Von der Seite, aufgeschnitten", dauer: 4, schleife: true, kam: [[0, 1.0, 4.7], [0, 0.94, 0], 33], text: "Die Gangwand fehlt. Zwei Figuren sitzen sich am Fenster gegenüber, beide in der Seitenpose. Zwischen ihnen das Fenster mit Klapptisch, dahinter ziehen Wiese und Bäume vorbei. Das ist die Grundeinstellung für Gespräche im Zug." },
+  gegenueber: { name: "Gegenüber", dauer: 4, schleife: true, kam: [[-0.95, 1.12, 0.5], [0.9, 0.9, -0.62], 56], text: "Kamera auf der Bank in Fahrtrichtung. Die Figur gegenüber sitzt frontal, redet und schaut zwischendurch aus dem Fenster. Links läuft die Landschaft nach hinten weg, rechts die Gangwand mit der Schiebetür." },
+  schulter: { name: "Über die Schulter", dauer: 4, schleife: true, kam: [[-2.35, 1.78, 0.3], [0.9, 0.78, -0.52], 42], text: "Die hintere Trennwand fehlt. Vorn Lehne und Hinterkopf (<code>ruecken: true</code>), dahinter die zweite Figur frontal, links das Fenster." },
+};
+(function abteilKarte() {
+  const K = kaestchen(el("gross"), { id: "abteil", titel: "Im Zug: Abteil", aktionen: ABTEIL }); K.ohneWelt = true;
+  const raum = abteil(), weg = strecke({ strasse: false, saat: 7, spur: 0 }); weg.position.y = -1.3; K.gruppe.add(raum, weg);
+  const figs = [figur3d(B), figur3d(B)]; K.figuren.push(...figs); for (const f of figs) f.mesh.visible = false;
+  let gen = 0; K.marke = (u) => u + 1000 * gen; K.wechsel = () => { gen++; }; const gilt = (f) => Math.floor((f.gezeigt?.marke ?? -1) / 1000 + 1e-9) === gen;
+  K.zeige = (t) => {
+    const T = takt(K, t), a = T.a, U = raum.userData, rede = 0.5 + 0.5 * Math.sin(t * 1.57);
+    U.wandGang.visible = K.akt !== "seite"; U.wandHinten.visible = K.akt !== "schulter"; raum.position.y = 0.008 * Math.sin(t * 7.85) + 0.005 * Math.sin(t * 20.4);
+    weg.userData.lauf(t * 24); weg.userData.zeigeRechts(false); kamera(...a.kam); raum.updateMatrixWorld(true);
+    figs.forEach((f, i) => {
+      const r = insasse(f, U.baenke[i], B.kamera, { platz: 0 }), frontal = r.ansicht === "vorn";
+      f.zeichne({ pose: frontal ? kopfDreh(r.pose, -0.6 * weich(zw(rede, 0.55, 1))) : r.pose, gesicht: i ? sprechend("froh", t, 2) : "neutral", kleidung: i ? "jacke" : "hemd", frisur: "kurz", ruecken: r.ruecken, blinzeln: blinzeln(t, 2 + i * 5), marke: K.marke(T.lokal) });
+      f.mesh.visible = gilt(f) && !(!i && K.akt === "gegenueber");      // gegenüber sitzt die Kamera auf dem Platz der ersten Figur
+    });
+    balken(K, T);
+  };
+})();
+
+// ------------------------------------------------------------------ Effekte: jeder in seinem Kästchen
+const BUEHNE_EFF = {
+  schockwelle: { ort: [0, 1.0, 0], kam: 5.2 }, blitz: { ort: [0, 0, 0], kam: 5.6 }, staub: { ort: [0, 0.02, 0], kam: 4.4 }, splitter: { ort: [0, 0.1, 0], kam: 5.6 },
+  funken: { ort: [0, 0.9, 0], kam: 3.4, ding: "amboss" }, feuer: { ort: [0, 0.08, 0], kam: 4.2, ding: "holz" }, rauch: { ort: [0, 0.75, 0], kam: 6.4, ding: "rohr" },
+  spritzer: { ort: [0, 0.05, 0], kam: 4.6, ding: "teich" }, schwall: { ort: [-1.1, 1.1, 0], kam: 5.0, opt: { richtung: 0.55 } }, strahl: { ort: [-1.25, 1.02, 0], kam: 4.6, ding: "hahn" },
+  schuss: { ort: [-1.5, 1.2, 0], kam: 5.0, opt: { richtung: 0, weite: 3 }, ding: "wand" }, explosion: { ort: [0, 0.05, 0], kam: 9.5 },
+  regen: { ort: [0, 0, 1], kam: 6.5, licht: "sturm" }, wind: { ort: [0, 0, 1], kam: 6.5 }, schnee: { ort: [0, 0, 1], kam: 6.5, licht: "schnee", schnee: 1 },
+};
+const DINGE = {
+  holz(g) { for (let i = 0; i < 5; i++) { const a = i * 1.257; kasten(g, [0.62, 0.1, 0.1], [Math.cos(a) * 0.12, 0.02, Math.sin(a) * 0.12], 0x4a3020, { drehY: a }); } },
+  rohr(g) { zylinder(g, [0.14, 0.16, 0.75, 14], [0, 0, 0], 0x5c646e, { mat: { metalness: 0.7, roughness: 0.35 } }); },
+  teich(g) {
+    // Wasserfläche: in der Mitte tiefblau, zum Ufer türkis, darauf helle Wellenbögen. Sehr glatt, damit sich der Himmel spiegelt.
+    const c = document.createElement("canvas"); c.width = c.height = 512; const z = c.getContext("2d"), v = z.createRadialGradient(256, 256, 30, 256, 256, 256);
+    [[0, "#1b5cb0"], [0.55, "#2a84d2"], [0.86, "#58bde6"], [0.97, "#c4eef8"], [1, "#ffffff"]].forEach(([s, f]) => v.addColorStop(s, f)); z.fillStyle = v; z.fillRect(0, 0, 512, 512);
+    let saat = 11; const r = () => (saat = saat * 16807 % 2147483647) / 2147483647; z.lineCap = "round";
+    for (let i = 0; i < 44; i++) { const a = r() * 6.283, d = 40 + r() * 190, x = 256 + Math.cos(a) * d, y = 256 + Math.sin(a) * d, l = 9 + r() * 24; z.strokeStyle = `rgba(255,255,255,${(0.14 + r() * 0.3).toFixed(2)})`; z.lineWidth = 2 + r() * 2.5; z.beginPath(); z.moveTo(x - l, y); z.quadraticCurveTo(x, y - 4 - r() * 5, x + l, y); z.stroke(); }
+    const bild = new THREE.CanvasTexture(c); bild.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.CircleGeometry(1.5, 40), new THREE.MeshStandardMaterial({ map: bild, roughness: 0.06, metalness: 0.35 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.02; m.receiveShadow = true; g.add(m);
+    // Ufer: Sandrand, Steine, hinten Schilf
+    const sand = new THREE.Mesh(new THREE.RingGeometry(1.44, 1.74, 40), new THREE.MeshStandardMaterial({ color: 0xd8c690, roughness: 0.95 })); sand.rotation.x = -Math.PI / 2; sand.position.y = 0.012; sand.receiveShadow = true; g.add(sand);
+    for (let i = 0; i < 9; i++) { const a = 0.4 + i * 0.7 + r() * 0.3, s = 0.07 + r() * 0.09; kugel(g, s, [Math.cos(a) * 1.62, s * 0.4, Math.sin(a) * 1.62], 0x8b9098, { skala: [1.25, 0.7, 1] }); }
+    for (const [x, zz, h] of [[-1.05, -1.2, 0.75], [-0.9, -1.33, 0.95], [-1.2, -1.08, 0.6], [1.15, -1.15, 0.85], [1.0, -1.3, 0.65]]) { zylinder(g, [0.012, 0.018, h, 6], [x, 0, zz], 0x4f8a3a); zylinder(g, [0.032, 0.032, 0.17, 8], [x, h - 0.03, zz], 0x5a3a22); }
+    // Glanzlichter: helle Striche auf dem Wasser, heller als 1,1, damit sie leicht glühen
+    const glanz = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(1.7), transparent: true, opacity: 0.9, depthWrite: false });
+    for (let i = 0; i < 9; i++) { const a = r() * 6.283, d = 0.5 + r() * 0.8, s = new THREE.Mesh(new THREE.PlaneGeometry(0.12 + r() * 0.18, 0.045), glanz); s.rotation.x = -Math.PI / 2; s.position.set(Math.cos(a) * d, 0.026, Math.sin(a) * d * 0.9); g.add(s); }
+  },
+  hahn(g) { zylinder(g, [0.05, 0.05, 1.05, 10], [-1.45, 0, 0], 0x5c646e, { mat: { metalness: 0.7, roughness: 0.35 } }); const r = zylinder(g, [0.05, 0.05, 0.3, 10], [0, 0, 0], 0x5c646e, { mat: { metalness: 0.7, roughness: 0.35 } }); r.rotation.z = Math.PI / 2; r.position.set(-1.35, 1.02, 0); },
+  wand(g) { kasten(g, [0.2, 2.2, 1.6], [1.6, 0, 0], 0xb8a890); },
+  amboss(g) { kasten(g, [0.5, 0.5, 0.3], [0, 0, 0], 0x5a4030); kasten(g, [0.7, 0.2, 0.26], [0, 0.5, 0], 0x4c5560, { mat: { metalness: 0.8, roughness: 0.3 } }); },
+};
+// Wetter in der Welt: Effekt, Licht und Schneedecke zusammen. Wind, Regen und Schneien stehen unten auch einzeln als Effekt.
+const WETTERLAGEN = {
+  regen: { name: "Regen", dauer: 4, schleife: true, licht: "sturm", eff: [["regen", { staerke: 1, wind: 2.5 }]], text: "Licht Sturm, dazu der Effekt Regen: schräge Striche im ganzen Raum, kleine Ringe am Boden." },
+  sturm: { name: "Sturm", dauer: 4, schleife: true, licht: "sturm", eff: [["regen", { staerke: 1.6, wind: 7 }], ["wind", { staerke: 1.5 }]], text: "Wolkenbruch mit starkem Wind: Der Regen fällt flach, Windlinien und Blätter jagen durchs Bild." },
+  wind: { name: "Wind", dauer: 4, schleife: true, eff: [["wind", {}]], text: "Nur Wind bei klarem Wetter: Windlinien mit Schleifen, wirbelnde Blätter, Staubstriche am Boden, alles in Böen." },
+  schneien: { name: "Es schneit ein", dauer: 7, licht: "schnee", eff: [["schnee", {}]], schnee: (t) => weich(zw(t, 0.3, 6)), text: "Licht Schnee, Effekt Schneien, und die Schneedecke wächst von 0 auf 1: Die Welt schneit langsam ein. Im Reel dauert das eine ganze Szene oder geschieht im Zeitsprung." },
+  winter: { name: "Winter", dauer: 4, schleife: true, licht: "schnee", eff: [["schnee", { staerke: 0.5 }]], schnee: () => 1, text: "Geschlossene Schneedecke auf allem, was nach oben zeigt: Boden, Straße, Baumkronen, Zaun. Dazu leichter Schneefall und das helle, kühle Schneelicht." },
+  winternacht: { name: "Winternacht", dauer: 4, schleife: true, licht: "nacht", eff: [["schnee", { staerke: 1.2, wind: 1.2 }]], schnee: () => 1, text: "Schneedecke bei Nacht: Der Schnee leuchtet blau im Mondlicht, das Lagerfeuer wirkt als warme Gegenfarbe. Dichtes Schneetreiben." },
+};
+(function wetterKarte() {
+  const K = kaestchen(el("eff"), { id: "wetter", titel: "Wetter in der Welt", aktionen: WETTERLAGEN });
+  const fig = figur3d(B); K.figuren.push(fig); fig.mesh.visible = false; let lage = "";
+  K.wetter = (t) => { const T = takt(K, t); return [T.a.licht, T.a.schnee ? T.a.schnee(T.lokal) : 0]; };
+  K.zeige = (t) => {
+    const T = takt(K, t), a = T.a;
+    if (lage !== K.akt) { lage = K.akt; K.effekte.leere(); for (const [typ, opt] of a.eff) K.effekte.starte(typ, [0, 0, 1], 0, { saat: 4, ...opt }); }
+    fig.mesh.position.set(-0.8, 0, 0.7); fig.mesh.rotation.y = 0; fig.zeichne({ pose: POSEN_W.stand, gesicht: "neutral", kleidung: "hemd", frisur: "kurz", blinzeln: blinzeln(t, 2) });
+    kamera([0, 1.6, 7.4], [0, 1.55, 0]); balken(K, T);
+  };
+})();
+for (const [name, E] of Object.entries(EFFEKTE)) {
+  const S = BUEHNE_EFF[name] || { ort: [0, 0.5, 0], kam: 5 };
+  const K = kaestchen(el("eff"), { id: "e_" + name, titel: E.name, klein: true, aktionen: { an: { name: E.name, text: E.text, dauer: E.dauer, treffer: E.schleife ? undefined : 0, schleife: E.schleife } } });
+  if (S.ding) DINGE[S.ding](K.gruppe);
+  K.eff = S; if (S.licht || S.schnee) K.wetter = () => [S.licht, S.schnee ?? 0];
+  K.zeige = (t) => {
+    const laenge = E.schleife ? 1e9 : E.dauer + 0.7, runde = Math.floor(t / laenge), start = runde * laenge + (E.schleife ? 0 : 0.25);
+    if (K.runde !== runde) { K.runde = runde; K.effekte.leere(); K.effekte.starte(name, S.ort, start, { saat: 3 + runde % 6, ...(S.opt || {}) }); }
+    B.kamera.aspect = KLEIN[0] / KLEIN[1]; kamera([0, 1.5, S.kam], [0, S.kam * 0.2, 0]);
+    const bk = K.el.querySelector(".balken"); bk.lastElementChild.style.left = E.schleife ? "0%" : (100 * (t - runde * laenge) / laenge).toFixed(1) + "%"; bk.firstElementChild.style.left = (100 * 0.25 / laenge).toFixed(1) + "%"; bk.firstElementChild.style.display = E.schleife ? "none" : "";
+  };
+}
+
+// ------------------------------------------------------------------ Umschalten und Zeichnen: Eine Bühne, jedes sichtbare Kästchen wird nacheinander gerendert und in sein Bild kopiert
+const BEREICHE = [["hand", "In der Hand"], ["gross", "In der Welt und Fahrzeuge"], ["eff", "Effekte"], ["regeln", "Regeln"]];
+let bereich = param("bereich", "hand"); if (!BEREICHE.some(([b]) => b === bereich)) bereich = "hand";
+const waehle = (id) => { bereich = id; for (const [b] of BEREICHE) el("s_" + b).classList.toggle("an", b === id); };
+knoepfe(el("wahl"), BEREICHE, bereich, waehle); waehle(bereich);
+const nur = param("nur");
+// Wetter je Kästchen: Licht-Stimmung und Schneedecke gelten für die ganze Bühne, darum stellt jedes Kästchen sie vor dem Zeichnen ein (K.wetter liefert [licht, schnee]).
+const GRUNDLICHT = param("licht", "mittag");
+function stelleWetter(licht, schnee) {
+  const L = licht || GRUNDLICHT; if (B.licht !== L) setzeLicht(B, L);
+  if (schnee > 0 && !B.schnee) schneedecke(B, schnee, B.welt); else if (B.schnee) B.schnee.staerke.value = schnee;
+}
+function male(K, t) {
+  stelleWetter(...(K.wetter ? K.wetter(t) : [null, 0]));
+  for (const k of karten) { k.gruppe.visible = k === K; for (const f of k.figuren) f.mesh.visible = k === K; }
+  if (B.welt) B.welt.visible = !K.ohneWelt;                               // die Innenansicht bringt ihre eigene Landstraße mit
+  B.kamera.aspect = K.b / K.h; K.zeige(t); B.kamera.updateProjectionMatrix();
+  K.effekte.zeige(t); B.render();
+}
+// Bildfolge zum Prüfen: ?folge=schaufel&akt=schlag&n=8 zeigt acht Einzelbilder einer Aktion nebeneinander
+if (param("folge")) {
+  const K = karten.find((k) => k.id === param("folge")), keys = param("akt", K.akt).split(","), n = +param("n", 8); let key = keys[0], a = K.aktionen[key];   // mehrere Aktionen nacheinander: ?akt=nah,linksNah,vorn
+  if (param("b") || param("gross")) { document.querySelector("header").style.display = "none"; el("s_" + bereich).style.display = "none"; }
+  const von = +param("von", 0), bis = +param("bis", a.dauer), box = document.createElement("div"); box.className = "zellen"; box.style.marginBottom = "14px"; el("wahl").after(box);
+  const bild = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });   // Weiterreichen ohne Bildtakt: läuft auch im Hintergrund-Tab zügig
+  for (key of keys) { a = K.aktionen[key]; K.akt = key; K.wechsel?.(key); K.runde = -1;
+  for (let i = 0; i < n; i++) {
+    const t = von + (bis - von) * i / (n - 1), c = document.createElement("canvas"); c.width = K.b * 2; c.height = K.h * 2; c.style.cssText = "width:" + param("b", 300) + "px;border-radius:8px"; c.title = t.toFixed(2);
+    const d = document.createElement("div"); d.style.cssText = "position:relative"; d.innerHTML = `<span style="position:absolute;left:6px;top:4px;background:#1c2030cc;border-radius:4px;padding:1px 6px;font-size:12px">${t.toFixed(2).replace(".", ",")} s</span>`; d.appendChild(c); box.appendChild(d);
+    male(K, t); const soll = K.marke ? K.marke(t) : K.id === "tragen" ? t % 0.8 : t;      // warten, bis jede Figur das Bild für genau diesen Moment zeigt
+    for (const ende = performance.now() + 2500, f = K.figuren[0]; f && performance.now() < ende && (Math.abs((f.gezeigt?.marke ?? -9) - soll) > 1e-6 || !K.figuren.every((g) => g.ruhig));) await bild();
+    male(K, t); c.getContext("2d").drawImage(B.renderer.domElement, 0, 0, c.width, c.height);
+  } }
+  if (param("gross")) { el("wahl").style.display = "none"; document.querySelector("main").style.padding = "0"; box.style.flexWrap = "nowrap"; box.style.gap = "3px"; for (const c of box.querySelectorAll("canvas")) c.style.width = Math.floor(1290 / n) + "px"; }
+  if (param("lupe")) { const [fx, fy, z] = param("lupe").split(",").map(Number), cs = [...box.querySelectorAll("canvas")], bw = Math.floor(1290 / cs.length);   // Prüfhilfe: Ausschnitt vergrößern
+    el("wahl").style.display = "none"; document.querySelector("main").style.padding = "0"; box.style.cssText = "display:flex;flex-wrap:nowrap;gap:4px";
+    for (const c of cs) { const d = c.parentElement; d.style.cssText = "width:" + bw + "px;height:1000px;overflow:hidden;position:relative;flex:none"; c.style.cssText = "position:absolute;width:" + bw * z + "px;left:" + (-fx * bw * z + bw / 2) + "px;top:" + (-fy * bw * z * c.height / c.width + 400) + "px"; } }
+  document.title = "fertig";
+} else
+schleife(() => {
+  for (const K of karten) {
+    if (K.el.parentElement.parentElement.id !== "s_" + bereich || (nur && K.id !== nur)) continue;
+    const r = K.el.getBoundingClientRect(); if (r.bottom < -60 || r.top > innerHeight + 60) continue;      // nur zeichnen, was im Fenster liegt
+    if (!K.spiel.braucht()) continue;                                   // steht still und ist fertig gezeichnet
+    male(K, K.spiel.zeit());
+    K.ctx.drawImage(B.renderer.domElement, 0, 0, K.ctx.canvas.width, K.ctx.canvas.height);
+  }
+});
+</script>
+</body>
+</html>

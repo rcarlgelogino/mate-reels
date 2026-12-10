@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 9 · Lagen: Figur und Ort</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  main { display: block; }
+  #wahl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .bereich { display: none; } .bereich.an { display: block; }
+  .zellen { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .karte { background: #262b40; border: 1px solid #3a4160; border-radius: 10px; padding: 10px; width: 400px; }
+  .karte .z { position: relative; border-radius: 8px; overflow: hidden; background: #12151f; }
+  .karte .z > span { position: absolute; left: 8px; top: 8px; background: #1c2030cc; border-radius: 4px; padding: 2px 8px; font-size: 13px; z-index: 2; }
+  .karte canvas { display: block; width: 100%; }
+  .karte .akt { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .karte .akt button { padding: 4px 9px; font-size: 13px; }
+  .karte p { margin: 8px 2px 0; font-size: 13px; opacity: .85; min-height: 7em; }
+  .karte p b { opacity: 1; } .karte p i { display: block; margin-top: 4px; opacity: .8; }
+  #werkbank { position: absolute; left: -9999px; top: 0; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 9 · Lagen: Figur und Ort</h1><span>Regeln: C_ort/09_lagen/regeln.md · Test-Orte ohne Texturen · Orte selbst entstehen pro Reel</span></header>
+<main>
+  <div id="wahl"></div>
+  <div class="bereich" id="s_lagen"><h2>Wo steht die Figur? In, hinter, auf, zwischen</h2><div class="zellen" id="lagen"></div></div>
+  <div class="bereich" id="s_regeln">
+    <h2>Feste Regeln</h2>
+    <table>
+      <tr><th>Regel</th><th>Wert</th></tr>
+      <tr><td>Orte</td><td>werden pro Reel aus Bausteinen gebaut. Fest ist nur, wie die Figur zu den Dingen am Ort steht</td></tr>
+      <tr><td>Verdecken</td><td>allein über die Tiefe. Was näher an der Kamera steht, verdeckt. Die Figur wird nie beschnitten oder zerteilt</td></tr>
+      <tr><td>Dahinter</td><td>Ding 0,4 bis 0,5 m näher an der Kamera als die Figur (Baum, Zaun, Wand, Hauskante)</td></tr>
+      <tr><td>Darin</td><td>Figur steht tiefer: Graben 1,0 m, Loch 1,25 m, Wasser 0,45 m (Knie), 0,9 m (Hüfte), 1,33 m (Hals)</td></tr>
+      <tr><td>Darauf</td><td>Figur steht um die Höhe des Dings höher. Sitzfläche immer 0,4 m, die Figur sitzt davor</td></tr>
+      <tr><td>Dazwischen</td><td>Dinge davor und dahinter mit einer Gasse von mindestens 1 m für die Figur (Feld, Wald, Fahrzeug)</td></tr>
+      <tr><td>Durch eine Öffnung</td><td>Fensterbrüstung 0,95 m: Figur ab der Brust sichtbar. In der Tür steht sie in der Wandebene</td></tr>
+      <tr><td>Kamera</td><td>bei „darin“ 0,3 bis 0,5 m höher als sonst, damit man über den Rand hineinsieht</td></tr>
+      <tr><td>Wasser</td><td>Fläche zu 80 % deckend, liegt über allem Tieferen. Zwei helle Ringe laufen an der Wasserlinie nach außen. Waten = 55 % Gehtempo</td></tr>
+      <tr><td>Bewegung</td><td>Gehen hinter Latten, Stämmen oder Halmen ersetzt eine Kamerafahrt: Das Flackern zeigt das Tempo</td></tr>
+      <tr><td>Getragenes</td><td>nahe Hand: Objekt vor dem Körper. Ferne Hand: Objekt hinter dem Körper (siehe Teil 4, Tragen im Gehen)</td></tr>
+    </table>
+  </div>
+  <div id="werkbank"></div>
+</main>
+<script type="module">
+import { buehne, figur3d, baueWelt, setzeLicht, THREE } from "../03_welt_licht/buehne.js";
+import { LAGEN } from "./lagen.js";
+import { blinzeln } from "../../A_figuren/01_figuren/figur.js";
+import { knoepfe, schleife, spieler, param } from "../../gemeinsam/seite.js";
+
+const BREITE = 380, HOEHE = 400;
+const B = buehne(document.getElementById("werkbank"), { breite: BREITE, hoehe: HOEHE });
+setzeLicht(B, param("licht", "mittag")); baueWelt(B, "wiese"); B.welt.visible = false;      // nur Himmel und Licht, den Boden bringt jede Lage selbst mit
+const el = (id) => document.getElementById(id), komma = (x) => x.toString().replace(".", ",");
+const karten = [];
+
+for (const [id, L] of Object.entries(LAGEN)) {
+  const d = document.createElement("div"); d.className = "karte";
+  d.innerHTML = `<div class="z"><span>${L.name}</span><canvas width="${BREITE * 2}" height="${HOEHE * 2}" style="aspect-ratio:${BREITE}/${HOEHE}"></canvas></div><div class="akt"></div><p></p>`;
+  el("lagen").appendChild(d);
+  const K = { id, L, el: d, ctx: d.querySelector("canvas").getContext("2d"), gruppe: new THREE.Group(), fig: figur3d(B), akt: Object.keys(L.aktionen)[0] };
+  B.szene.add(K.gruppe); K.gruppe.visible = false; K.fig.mesh.visible = false; L.bau(K.gruppe);
+  const still = (key) => 0.35 * (L.aktionen[key].dauer || 4);            // Standbild: gut ein Drittel der Aktion, dort ist die Figur meist zu sehen
+  K.spiel = spieler(d.querySelector(".z"), { still: still(K.akt), traege: 400, bereit: () => K.fig.ruhig });
+  const wahl = (key) => { K.akt = key; K.spiel.zeige(still(key)); const a = L.aktionen[key]; d.querySelector("p").innerHTML = `<b>${a.name}</b><br>${a.text || ""}<i>Regel: ${L.regel}.</i>`; };
+  knoepfe(d.querySelector(".akt"), Object.entries(L.aktionen).map(([k, a]) => [k, a.name]), K.akt, wahl); wahl(K.akt);
+  d.title = L.text;
+  karten.push(K);
+}
+
+function male(K, t) {
+  for (const k of karten) { k.gruppe.visible = k === K; k.fig.mesh.visible = k === K; }
+  const a = K.L.aktionen[K.akt], x = a.bei(t), kam = K.L.kamera;
+  K.fig.mesh.rotation.y = 0;                                             // der Standort kommt mit dem Bild der Pose (zeichne({ ort }))
+  K.fig.zeichne({ pose: x.pose, gesicht: x.gesicht || "neutral", kleidung: "hemd", frisur: "kurz", blinzeln: typeof x.gesicht === "string" && x.gesicht !== "neutral" ? 0 : blinzeln(t, 2), marke: K.akt + "|" + t, ort: x.ort });
+  K.gruppe.userData.lauf?.(t, x.ort, K.akt);
+  B.kamera.fov = kam.fov; B.kamera.aspect = BREITE / HOEHE; B.kamera.position.set(...kam.ort); B.kamera.lookAt(...kam.blick); B.kamera.updateProjectionMatrix();
+  B.render();
+}
+
+const BEREICHE = [["lagen", "Lagen"], ["regeln", "Regeln"]];
+let bereich = param("bereich", "lagen"); if (!BEREICHE.some(([b]) => b === bereich)) bereich = "lagen";
+const waehle = (id) => { bereich = id; for (const [b] of BEREICHE) el("s_" + b).classList.toggle("an", b === id); };
+knoepfe(el("wahl"), BEREICHE, bereich, waehle); waehle(bereich);
+
+// Bildfolge zum Prüfen: ?folge=graben&akt=geht&n=4 zeigt Einzelbilder nebeneinander. ?folge=alle zeigt je ein Bild jeder Lage und Aktion.
+if (param("folge")) {
+  document.querySelector("header").style.display = "none"; el("s_" + bereich).style.display = "none";
+  const box = document.createElement("div"); box.className = "zellen"; el("wahl").after(box);
+  const bild = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });   // Weiterreichen ohne Bildtakt: läuft auch im Hintergrund-Tab zügig
+  const liste = [];
+  if (param("folge") === "alle") { for (const K of karten) for (const key of Object.keys(K.L.aktionen)) liste.push([K, key, +param("zeit", 2.1)]); }
+  else { const K = karten.find((k) => k.id === param("folge")), key = param("akt", K.akt), n = +param("n", 4), a = K.L.aktionen[key], von = +param("von", 0), bis = +param("bis", a.dauer);
+    for (let i = 0; i < n; i++) liste.push([K, key, von + (bis - von) * i / Math.max(1, n - 1)]); }
+  for (const [K, key, t] of liste) {
+    K.akt = key; const c = document.createElement("canvas"); c.width = BREITE * 2; c.height = HOEHE * 2; c.style.cssText = "width:" + param("b", 240) + "px;border-radius:8px";
+    const d = document.createElement("div"); d.style.cssText = "position:relative"; d.innerHTML = `<span style="position:absolute;left:6px;top:4px;background:#1c2030cc;border-radius:4px;padding:1px 6px;font-size:12px">${K.L.name} · ${K.L.aktionen[key].name} · ${komma(t.toFixed(2))} s</span>`; d.appendChild(c); box.appendChild(d);
+    male(K, t); for (const ende = performance.now() + 2500; performance.now() < ende && K.fig.gezeigt?.marke !== key + "|" + t;) await bild();
+    male(K, t); c.getContext("2d").drawImage(B.renderer.domElement, 0, 0, c.width, c.height);
+  }
+  document.title = "fertig";
+} else
+schleife(() => {
+  if (bereich !== "lagen") return;
+  for (const K of karten) {
+    const r = K.el.getBoundingClientRect(); if (r.bottom < -60 || r.top > innerHeight + 60) continue;
+    if (!K.spiel.braucht()) continue;                                   // steht still und ist fertig gezeichnet
+    male(K, K.spiel.zeit()); K.ctx.drawImage(B.renderer.domElement, 0, 0, K.ctx.canvas.width, K.ctx.canvas.height);
+  }
+});
+</script>
+</body>
+</html>

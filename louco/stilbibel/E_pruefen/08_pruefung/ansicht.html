@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 8 · Qualitätsprüfung</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  main { display: block; max-width: 1000px; }
+  .zahlen { display: flex; gap: 12px; margin: 12px 0; flex-wrap: wrap; }
+  .zahlen div { background: #262b40; border: 1px solid #3a4160; border-radius: 8px; padding: 10px 16px; min-width: 120px; }
+  .zahlen b { display: block; font-size: 26px; line-height: 1.1; }
+  td.st { width: 5.5em; font-weight: 700; white-space: nowrap; }
+  tr.grp td { background: #262b40; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: 12px; opacity: .85; }
+  .hand label { padding: 6px 0; align-items: flex-start; }
+  .hand input { margin-top: 4px; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 8 · Qualitätsprüfung</h1><span>Regeln: E_pruefen/08_pruefung/regeln.md</span></header>
+<main>
+  <h2>Welches Reel prüfen</h2>
+  <div class="reihe" id="wahl"></div>
+  <div class="zahlen" id="zahlen"></div>
+  <h2>Automatische Prüfung der Einstellungsliste</h2>
+  <table><thead><tr><th>Ergebnis</th><th>Prüfung</th><th>Gemessen</th><th>Soll (Rick)</th><th>Hinweis</th></tr></thead><tbody id="tab"></tbody></table>
+  <h2>Von Hand am fertigen Reel</h2>
+  <div class="info hand" id="hand"></div>
+  <p class="klein">Die automatische Prüfung liest nur die Einstellungsliste. Sie sieht kein Bild und hört keinen Ton. Ob ein Bild gut aussieht, entscheidet die Handprüfung.</p>
+</main>
+<script type="module">
+import { DEMO } from "../../D_film/07_ablauf/reel.js";
+import { pruefe, schlechtesBeispiel, HANDPRUEFUNG } from "./pruefung.js";
+import { knoepfe, param } from "../../gemeinsam/seite.js";
+
+const NAME = { ok: "✓ gut", warn: "! prüfen", fehler: "✗ Fehler" };
+function zeige(welches) {
+  const r = pruefe(welches === "gut" ? structuredClone(DEMO) : schlechtesBeispiel(DEMO)), z = r.zahl;
+  document.getElementById("zahlen").innerHTML =
+    `<div><b class="ok">${z.ok}</b>bestanden</div><div><b class="warn">${z.warn}</b>zu prüfen</div><div><b class="fehler">${z.fehler}</b>Fehler</div>` +
+    `<div><b>${r.dauer.toFixed(1).replace(".", ",")} s</b>Länge</div><div><b>${r.woerter}</b>Wörter</div><div><b>${r.einstellungen}</b>Einstellungen</div>`;
+  let h = "", g = "";
+  for (const e of r.ergebnisse) {
+    if (e.gruppe !== g) { g = e.gruppe; h += `<tr class="grp"><td colspan="5">${g}</td></tr>`; }
+    h += `<tr><td class="st ${e.stand}">${NAME[e.stand]}</td><td>${e.name}</td><td>${e.ist}</td><td>${e.soll}</td><td class="klein">${e.hinweis}</td></tr>`;
+  }
+  document.getElementById("tab").innerHTML = h;
+}
+knoepfe(document.getElementById("wahl"), [["gut", "Demo-Reel"], ["schlecht", "Dasselbe mit eingebauten Fehlern"]], param("reel", "gut"), zeige);
+zeige(param("reel", "gut"));
+document.getElementById("hand").innerHTML = HANDPRUEFUNG.map(([a, b]) => `<label><input type="checkbox"><span><b>${a}:</b> ${b}</span></label>`).join("");
+</script>
+</body>
+</html>

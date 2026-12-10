@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 7 · Skript & Ablauf</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  #schwarz { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #seite { max-width: 760px; }
+  #beats { display: flex; height: 34px; border-radius: 6px; overflow: hidden; position: relative; cursor: pointer; }
+  #beats div { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #1c2030; overflow: hidden; white-space: nowrap; }
+  #beats b, #shotsLeiste b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; pointer-events: none; }
+  #shotsLeiste { display: flex; height: 16px; margin-top: 4px; position: relative; cursor: pointer; }
+  #shotsLeiste i { display: block; height: 100%; border-right: 2px solid #1c2030; background: #454d6b; }
+  #shotsLeiste i.an { background: #e8e8ee; }
+  tr.an td { background: #343b58; }
+  tbody tr { cursor: pointer; }
+  td.nr { opacity: .6; width: 2em; }
+  .chip { display: inline-block; padding: 0 7px; border-radius: 99px; font-size: 12px; font-weight: 600; color: #1c2030; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 7 · Skript &amp; Ablauf pro Reel</h1><span>Regeln: D_film/07_ablauf/regeln.md</span></header>
+<main>
+  <div id="bild"><div id="schwarz"></div></div>
+  <div id="seite">
+    <div class="reihe"><button id="play">Pause</button><button id="neu">Von vorn</button><button id="lin">Hilfslinien 9:16</button><button id="utAn" class="an">Untertitel</button>
+      <span id="zeit" style="margin-left:auto;font-variant-numeric:tabular-nums"></span></div>
+    <h2>Sechs Abschnitte</h2>
+    <div id="beats"></div><div id="shotsLeiste"></div>
+    <div class="info" id="jetzt"></div>
+    <h2>Einstellungen (ein Satzteil = eine Einstellung)</h2>
+    <table><thead><tr><th></th><th>Abschnitt</th><th>Text</th><th>Bild zeigt</th><th>Ort, Licht</th><th>Kamera</th><th>s</th></tr></thead><tbody id="liste"></tbody></table>
+    <p class="klein">Demo-Reel in halber Länge. Es zeigt die Form. Die Aussagen im Text sind erfunden bzw. nicht geprüft und keine Vorlage für ein echtes Reel. Stimme, Musik und Geräusche fehlen noch, die Wort-Zeiten sind aus dem Text geschätzt.</p>
+  </div>
+</main>
+<script type="module">
+import { buehne } from "../../C_ort/03_welt_licht/buehne.js";
+import { FAHRTEN } from "../05_kamera/kamera.js";
+import { WELT, LICHT } from "../../C_ort/03_welt_licht/buehne.js";
+import { Reel, DEMO, BEATS } from "./reel.js";
+import { hilfslinien, untertitelEbene, spielKnopf, param } from "../../gemeinsam/seite.js";
+
+const bildEl = document.getElementById("bild"), B = buehne(bildEl, { breite: 405 });
+const ut = untertitelEbene(bildEl, 405); let utAn = true;
+const R = new Reel(B, DEMO, { untertitel: (x) => ut(utAn ? x : ""), blende: document.getElementById("schwarz") });
+bildEl.appendChild(document.getElementById("schwarz"));
+const S = DEMO.shots, D = R.dauer, s1 = (x) => x.toFixed(1).replace(".", ",");
+
+// Leisten und Liste
+const beats = document.getElementById("beats"), leiste = document.getElementById("shotsLeiste"), liste = document.getElementById("liste");
+let letzter = null; const proBeat = {};
+for (const s of S) (proBeat[s.beat] ??= { von: s.von, bis: s.bis }).bis = s.bis;
+for (const [id, z] of Object.entries(proBeat)) beats.insertAdjacentHTML("beforeend", `<div style="width:${100 * (z.bis - z.von) / D}%;background:${BEATS[id].farbe}" title="${BEATS[id].text}">${BEATS[id].name}</div>`);
+for (const s of S) {
+  leiste.insertAdjacentHTML("beforeend", `<i style="width:${100 * (s.bis - s.von) / D}%" title="${s.nr}: ${s.text}"></i>`);
+  liste.insertAdjacentHTML("beforeend", `<tr data-t="${s.von}"><td class="nr">${s.nr}</td><td><span class="chip" style="background:${BEATS[s.beat].farbe}">${BEATS[s.beat].name}</span></td><td>${s.text}</td><td>${s.zeigt}</td><td>${WELT[s.welt].name}, ${LICHT[s.licht].name}${s.blende ? "<br><span class='klein'>mit Blende</span>" : ""}</td><td>${FAHRTEN[s.kamera.typ].name}</td><td>${s1(s.bis - s.von)}</td></tr>`);
+}
+beats.insertAdjacentHTML("beforeend", "<b></b>"); leiste.insertAdjacentHTML("beforeend", "<b></b>");
+
+// Uhr mit Pause und Springen
+let t = parseFloat(param("t", "0")), laeuft = false, zuletzt = performance.now(), wach = performance.now() + 1500;   // läuft erst nach Klick. wach: bis dahin wird das Standbild nachgezeichnet
+const springe = (x) => { t = Math.max(0, Math.min(D - 0.01, x)); };
+const klick = (el) => el.addEventListener("click", (e) => { const r = el.getBoundingClientRect(); springe(D * (e.clientX - r.left) / r.width); });
+klick(beats); klick(leiste);
+liste.addEventListener("click", (e) => { const tr = e.target.closest("tr"); if (tr) springe(parseFloat(tr.dataset.t) + 0.01); });
+const playBtn = document.getElementById("play"); playBtn.textContent = laeuft ? "Pause" : "Abspielen";
+const schalte = () => { laeuft = !laeuft; playBtn.textContent = laeuft ? "Pause" : "Abspielen"; oben(laeuft); };
+const oben = param("t") === null ? spielKnopf(bildEl, schalte) : () => {};   // derselbe Schalter noch einmal oben rechts im Bild
+playBtn.onclick = schalte;
+for (const art of ["click", "input"]) document.addEventListener(art, () => { wach = performance.now() + 900; }, true);
+document.getElementById("neu").onclick = () => springe(0);
+const linie = hilfslinien(bildEl);
+document.getElementById("lin").onclick = (e) => linie(e.target.classList.toggle("an"));
+document.getElementById("utAn").onclick = (e) => (utAn = e.target.classList.toggle("an"));
+
+const weiter = param("uhr") !== null ? (f) => setTimeout(f, 33) : (f) => requestAnimationFrame(f);   // ?uhr: Takt aus der Uhr, zum Prüfen im Hintergrund-Tab
+function bild() {
+  if (!laeuft && param("t") === null && performance.now() > wach) { zuletzt = performance.now(); weiter(bild); return; }   // steht still und ist gezeichnet: nichts tun
+  const jetzt = performance.now(); if (laeuft) { t += (jetzt - zuletzt) / 1000; if (t >= D + 0.8) t = 0; } zuletzt = jetzt;
+  const z = R.zeige(Math.min(t, D - 0.001)), s = z.shot;
+  document.getElementById("zeit").textContent = `${s1(Math.min(t, D))} / ${s1(D)} s`;
+  const x = (100 * Math.min(t, D) / D).toFixed(2) + "%"; beats.lastElementChild.style.left = x; leiste.lastElementChild.style.left = x;
+  if (s !== letzter) {
+    letzter = s;
+    [...leiste.querySelectorAll("i")].forEach((i, n) => i.classList.toggle("an", n === s.nr - 1));
+    [...liste.children].forEach((tr, n) => tr.classList.toggle("an", n === s.nr - 1));
+    const fig = s.figuren.map((f) => `${f.rolle}${f.geht ? " geht" : ""}${f.aktion ? `: ${f.aktion} auf „${f.aufWort}“` : ""}${f.spricht ? " (spricht)" : ""}${f.haelt ? ` mit ${f.haelt}` : ""}`).join(" · ");
+    document.getElementById("jetzt").innerHTML = `<b>Einstellung ${s.nr} von ${S.length}</b> · ${BEATS[s.beat].name}: <span class="klein">${BEATS[s.beat].text}</span><br>„${s.text}“<br><span class="klein">Kamera: ${FAHRTEN[s.kamera.typ].name} · Figuren: ${fig}${s.effekt ? ` · Effekt: ${s.effekt.typ} auf „${s.effekt.aufWort}“` : ""}</span>`;
+  }
+  if (param("t") === null) weiter(bild);
+}
+if (param("t") !== null) { let n = 0; const w = () => { bild(); if (n++ < 25) setTimeout(w, 120); }; w(); } else weiter(bild);
+</script>
+</body>
+</html>

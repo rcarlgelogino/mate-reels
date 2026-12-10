@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ausgabe · Video rendern</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  /* Die 3D-Fläche wird in voller Größe (1080 × 1920) berechnet und ist selbst nicht zu sehen. */
+  #werk { position: absolute; left: -30000px; top: 0; }
+  /* Zu sehen ist das fertig zusammengesetzte Bild, verkleinert. Es ist genau das Bild, das ins Video kommt. */
+  #leinwand { display: block; width: 405px; height: 720px; }
+  video { display: block; width: 405px; border-radius: 10px; background: #000; }
+  #zeit { margin-left: auto; font-variant-numeric: tabular-nums; }
+  #fehlt { display: none; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Ausgabe · Video rendern</h1><span>Anleitung: E_pruefen/ausgabe/regeln.md</span></header>
+<main>
+  <div id="bild"><canvas id="leinwand" width="1080" height="1920"></canvas></div>
+  <div id="seite">
+    <h2>Bild für Bild, so wie es ins Video kommt</h2>
+    <div class="reihe"><button id="play">Abspielen</button><button id="zurueck">◀ Bild</button><button id="vor">Bild ▶</button><button id="speichern">Dieses Bild speichern</button><span id="zeit"></span></div>
+    <label style="margin-top:8px"><input type="range" id="regler" min="0" max="1" step="1" value="0"></label>
+    <div class="info" id="jetzt"></div>
+    <h2>Fertiges Video</h2>
+    <video id="video" controls loop muted playsinline></video>
+    <div class="info" id="fehlt">Für dieses Reel gibt es noch keine Videodatei. So entsteht sie (im Projektordner ausführen):<pre id="befehl"></pre></div>
+    <p class="klein">Links läuft das Reel in voller Auflösung (1080 × 1920), Untertitel und Blende sind ins Bild gemalt. Das Video daneben ist die fertige Datei aus <code>ausgabe/</code>. Nennt das Reel eine Tonspur, hat das Video Ton und „Abspielen“ links spielt ihn mit. Sonst ist es stumm. Musik und Geräusche gibt es noch nicht.</p>
+  </div>
+</main>
+<div id="werk"></div>
+<script type="module">
+// Renderseite der Video-Ausgabe.
+// Ohne Zusatz in der Adresse: Ansichtsseite mit Regler. Mit ?auto=1 (so startet sie E_pruefen/ausgabe/render.mjs):
+// Sie berechnet Bild für Bild und schickt jedes als PNG an den kleinen Empfänger auf demselben Server.
+import { buehne, FORMAT, LICHT } from "../../C_ort/03_welt_licht/buehne.js";
+import { Reel } from "../../D_film/07_ablauf/reel.js";
+import { pruefe } from "../08_pruefung/pruefung.js";
+import { UT } from "../../D_film/06_untertitel/untertitel.js";
+import { param } from "../../gemeinsam/seite.js";
+
+const W = FORMAT.b, H = FORMAT.h, FPS = FORMAT.fps;
+const AUTO = param("auto") !== null, name = param("reel", "test10");
+const melde = (daten) => fetch("/__render/meldung", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten) }).catch(() => {});
+const abbruch = (text) => { console.error(text); if (AUTO) melde({ art: "fehler", text: String(text) }); else document.getElementById("jetzt").textContent = "Fehler: " + text; };
+addEventListener("error", (e) => abbruch(e.message + " (" + (e.filename || "").split("/").pop() + ":" + e.lineno + ")"));
+addEventListener("unhandledrejection", (e) => abbruch(e.reason?.stack || e.reason));
+
+// ------------------------------------------------------------------ Figuren-Bilder abwarten
+// figur3d() in C_ort/03_welt_licht/buehne.js zeichnet jede Figur über ein Bild (new Image) in ihre Textur. Das Bild lädt
+// zeitversetzt. Ohne Warten käme die Figur ein Bild zu spät ins Video. Darum zählen wir hier alle Bilder,
+// die gerade laden, und rendern erst, wenn keines mehr offen ist.
+const EchtesBild = window.Image; let offen = 0, wecker = [], bildFehler = 0;
+window.Image = function (...a) {
+  const img = new EchtesBild(...a); offen++;
+  const ab = (ok) => () => { if (!ok) bildFehler++; setTimeout(() => { offen--; if (!offen) { const w = wecker; wecker = []; w.forEach((f) => f()); } }, 0); };   // erst nach dem onload der Bühne
+  img.addEventListener("load", ab(true), { once: true }); img.addEventListener("error", ab(false), { once: true });
+  return img;
+};
+window.Image.prototype = EchtesBild.prototype;
+const figurenFertig = () => offen === 0 ? Promise.resolve() : new Promise((ok, nein) => {
+  const uhr = setTimeout(() => nein(new Error("Figuren-Bild lädt nicht (nach 8 s abgebrochen)")), 8000);
+  wecker.push(() => { clearTimeout(uhr); ok(); });
+});
+
+// ------------------------------------------------------------------ Reel laden, Bühne in voller Auflösung
+if (!/^[\w-]+$/.test(name)) throw new Error("Ungültiger Reel-Name: " + name);
+const modul = await import(`../../reels/${name}/${name}.js?v=${Date.now()}`);          // ?v= umgeht den Zwischenspeicher des Browsers
+const reel = modul.default ?? modul.REEL ?? Object.values(modul).find((x) => x?.shots);
+if (!reel?.shots) throw new Error(`reels/${name}/${name}.js enthält keine Einstellungsliste`);
+const pruefung = pruefe(structuredClone(reel));
+
+await document.fonts.load(`800 80px "Montserrat"`);                       // Schrift muss vor dem ersten Bild da sein
+const schriftDa = document.fonts.check(`800 80px "Montserrat"`) && [...document.fonts].some((f) => f.family.replace(/"/g, "") === "Montserrat" && f.weight === "800" && f.status === "loaded");
+if (!schriftDa) throw new Error("Untertitel-Schrift Montserrat 800 wurde nicht geladen");
+
+const B = buehne(document.getElementById("werk"), { breite: W });
+B.renderer.setPixelRatio(1); B.renderer.setSize(W, H);                    // unabhängig vom Bildschirm: genau 1080 × 1920
+B.composer.setPixelRatio(1); B.composer.setSize(W, H);                    // gilt auch für Leuchten (Bloom) und Ausgabe
+const gl = B.renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
+const grafik = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "unbekannt";
+
+let utText = ""; const blende = { style: { opacity: "0" } };              // statt der HTML-Elemente des Abspielers
+if (modul.LICHTER) Object.assign(LICHT, modul.LICHTER);      // eigene Licht-Stimmungen des Reels
+const R = new Reel(B, reel, { untertitel: (x) => (utText = x), blende, orte: modul.ORTE || null, hero: modul.HERO || null, requisiten: modul.REQUISITEN || null, kleider: modul.KLEIDER || null,
+  aktionen: modul.AKTIONEN || null, stimmungen: modul.STIMMUNGEN || null, haltungen: modul.HALTUNGEN || null });      // ORTE und HERO: eigene Orte und eigenes Hero-Objekt des Reels (siehe reels/pilot01/pilot01.js)
+const BILDER = Math.round(R.dauer * FPS);
+
+// ------------------------------------------------------------------ Zusammensetzen: 3D-Bild, Blende, Untertitel
+const leinwand = document.getElementById("leinwand"), g = leinwand.getContext("2d");
+const PX = Math.round(W * UT.groesse * 10) / 10, KONTUR = PX * UT.kontur * 2;     // 79,9 px Schrift, Kontur 7,6 px je Seite (wie #ut in seite.css)
+const UT_UNTER_BLENDE = param("utUnterBlende") !== null;                 // Abspieler: Blende liegt über dem Text. Video: Text bleibt lesbar
+function maleUntertitel(text) {
+  if (!text) return;
+  g.save();
+  g.font = `800 ${PX}px "Montserrat"`; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  const m = g.measureText(text), y = H * UT.position + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;   // Zeilenmitte bei 70 %
+  g.lineWidth = KONTUR; g.lineJoin = "miter"; g.miterLimit = 4; g.strokeStyle = "#000";      // spitze Ecken wie die HTML-Kontur im Abspieler
+  g.shadowColor = "rgba(0,0,0,.6)"; g.shadowOffsetY = PX * 0.05; g.shadowBlur = PX * 0.1;
+  g.strokeText(text, W / 2, y);
+  g.shadowColor = "transparent"; g.fillStyle = "#fff"; g.fillText(text, W / 2, y);
+  g.restore();
+  return m.width + KONTUR;
+}
+function maleBlende() { const a = parseFloat(blende.style.opacity) || 0; if (a > 0) { g.fillStyle = `rgba(0,0,0,${a})`; g.fillRect(0, 0, W, H); } return a; }
+
+/** Berechnet das Bild Nummer nr vollständig auf die Leinwand. Liefert Angaben zum Bild. */
+async function bild(nr) {
+  const t = nr / FPS, z = R.zeige(t);                                     // stellt alles ein und stößt das Zeichnen der Figuren an
+  await figurenFertig();                                                  // warten, bis jede Figur in ihrer Textur steht
+  if (bildFehler) throw new Error("Eine Figur konnte nicht gezeichnet werden (SVG-Fehler)");
+  B.render();                                                             // jetzt erst stimmt das 3D-Bild
+  g.drawImage(B.renderer.domElement, 0, 0, W, H);
+  let a, breit;
+  if (UT_UNTER_BLENDE) { breit = maleUntertitel(utText); a = maleBlende(); } else { a = maleBlende(); breit = maleUntertitel(utText); }
+  return { nr, t, shot: z.shot, text: utText, blende: a, zuBreit: breit > W * 0.94 };
+}
+
+// Mittlere Helligkeit des 3D-Bildes (ohne Blende und Text): fängt schwarze Bilder ab
+const probe = document.createElement("canvas"); probe.width = 27; probe.height = 48; const pg = probe.getContext("2d", { willReadFrequently: true });
+function helligkeit() { pg.drawImage(B.renderer.domElement, 0, 0, 27, 48); const d = pg.getImageData(0, 0, 27, 48).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; return s / (d.length / 4); }
+
+// ------------------------------------------------------------------ Automatischer Lauf (von E_pruefen/ausgabe/render.mjs gestartet)
+if (AUTO) {
+  const liste = param("bilder") ? param("bilder").split(",").map(Number).filter((n) => n >= 0 && n < BILDER) : [...Array(BILDER).keys()];
+  await melde({ art: "start", titel: reel.titel, dauer: R.dauer, bilder: BILDER, auswahl: liste.length, grafik, pruefung, ton: reel.ton || null,
+    einstellungen: reel.shots.map((s) => ({ nr: s.nr, von: s.von, bis: s.bis, text: s.text, kamera: s.kamera.typ })) });
+  if (param("nurpruefung") === null) {
+    for (const nr of liste) {
+      const info = await bild(nr), hell = helligkeit();
+      const blob = await new Promise((ok) => leinwand.toBlob(ok, "image/png"));
+      const q = new URLSearchParams({ nr, hell: hell.toFixed(1), blende: info.blende.toFixed(2), zuBreit: info.zuBreit ? 1 : 0, text: info.text });
+      const antwort = await fetch("/__render/bild?" + q, { method: "POST", headers: { "Content-Type": "image/png" }, body: blob });
+      if (!antwort.ok) throw new Error("Empfänger hat Bild " + nr + " nicht angenommen");
+    }
+  }
+  await melde({ art: "fertig" });
+} else {
+  // ---------------------------------------------------------------- Ansichtsseite mit Regler
+  const regler = document.getElementById("regler"), zeit = document.getElementById("zeit"), jetzt = document.getElementById("jetzt"), play = document.getElementById("play");
+  regler.max = BILDER - 1;
+  let nr = Math.min(BILDER - 1, Math.max(0, Math.round(parseFloat(param("t", "0")) * FPS))), laeuft = false, beschaeftigt = false, start = 0;
+  const s2 = (x) => x.toFixed(2).replace(".", ",");
+  let wunsch = null;
+  async function zeige(n) {
+    if (beschaeftigt) { wunsch = n; return; }                            // Regler schneller als das Rendern: das letzte gewünschte Bild kommt danach
+    beschaeftigt = true; nr = n; regler.value = n;
+    try {
+      const i = await bild(n), s = i.shot;
+      zeit.textContent = `Bild ${n + 1} von ${BILDER} · ${s2(i.t)} / ${s2(R.dauer)} s`;
+      jetzt.innerHTML = `<b>${reel.titel}</b> · Einstellung ${s.nr} von ${reel.shots.length}<br>„${s.text}“<br><span class="klein">Untertitel jetzt: ${i.text ? "„" + i.text + "“" : "keiner"} · Blende: ${Math.round(i.blende * 100)} % · Grafik: ${grafik}</span>`;
+    } finally { beschaeftigt = false; }
+    if (wunsch !== null) { const w = wunsch; wunsch = null; if (w !== nr) await zeige(w); }
+  }
+  // Hat das Reel eine Tonspur, läuft sie beim Abspielen mit. Das Bild folgt der Uhr: Kommt der Rechner nicht mit, fallen Bilder aus, Ton und Bild bleiben trotzdem zusammen.
+  const ton = reel.ton ? new Audio("../../" + reel.ton) : null; if (ton) ton.preload = "auto";
+  const tonAus = () => ton?.pause();
+  regler.oninput = () => { laeuft = false; ton?.pause(); play.textContent = "Abspielen"; zeige(+regler.value); };
+  document.getElementById("zurueck").onclick = () => { laeuft = false; ton?.pause(); play.textContent = "Abspielen"; zeige(Math.max(0, nr - 1)); };
+  document.getElementById("vor").onclick = () => { laeuft = false; ton?.pause(); play.textContent = "Abspielen"; zeige(Math.min(BILDER - 1, nr + 1)); };
+  play.onclick = () => { laeuft = !laeuft; play.textContent = laeuft ? "Pause" : "Abspielen"; const ab = nr >= BILDER - 1 ? 0 : nr; start = performance.now() - ab * 1000 / FPS;
+    if (laeuft) { if (ton) { ton.currentTime = ab / FPS; ton.play().catch(() => {}); } takt(); } else tonAus(); };
+  async function takt() {
+    if (!laeuft) return;
+    const n = Math.floor((performance.now() - start) * FPS / 1000);
+    if (n >= BILDER) { laeuft = false; tonAus(); play.textContent = "Abspielen"; return; }
+    if (n !== nr) await zeige(n);
+    requestAnimationFrame(takt);
+  }
+  document.getElementById("speichern").onclick = () => leinwand.toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `${name}_${String(nr).padStart(6, "0")}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, "image/png");
+  const video = document.getElementById("video");
+  document.getElementById("befehl").textContent = `node stilbibel/E_pruefen/ausgabe/render.mjs ${name}`;
+  video.onerror = () => { video.style.display = "none"; document.getElementById("fehlt").style.display = "block"; };
+  if (reel.ton) video.muted = false;                                      // Reel mit Tonspur: Das fertige Video hat Ton
+  video.src = `../../reels/${name}/${name}.mp4`;
+  await zeige(nr);
+  document.body.dataset.bereit = "1";
+}
+</script>
+</body>
+</html>

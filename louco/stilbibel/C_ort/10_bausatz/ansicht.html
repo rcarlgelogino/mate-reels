@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Teil 10 · Bausatz für Orte</title>
+<link rel="stylesheet" href="../../gemeinsam/seite.css">
+<script type="importmap">{ "imports": { "three": "../../gemeinsam/vendor/three/three.module.js", "three/addons/": "../../gemeinsam/vendor/three/addons/" } }</script>
+<style>
+  main { display: block; }
+  #wahl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  #leiste { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  #leiste button { padding: 4px 10px; font-size: 13px; }
+  .bereich { display: none; } .bereich.an { display: block; }
+  .zellen { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 8px; }
+  .karte { background: #262b40; border: 1px solid #3a4160; border-radius: 10px; padding: 10px; width: 400px; }
+  .karte.ort { width: 425px; }
+  .karte .z { position: relative; border-radius: 8px; overflow: hidden; background: #12151f; }
+  .karte .z > span { position: absolute; left: 8px; top: 8px; background: #1c2030cc; border-radius: 4px; padding: 2px 8px; font-size: 13px; z-index: 2; }
+  .karte canvas { display: block; width: 100%; }
+  .karte .akt { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+  .karte .akt button { padding: 4px 9px; font-size: 13px; }
+  .karte .akt .saat { font-size: 12.5px; opacity: .75; margin-left: 4px; }
+  .karte p { margin: 8px 2px 0; font-size: 13px; opacity: .85; min-height: 4.4em; }
+  .karte p code { font-size: 12px; }
+  .karte .fehler { font-size: 12.5px; }
+  #werkbank, #werkbank2 { position: absolute; left: -9999px; top: 0; }
+  #s_regeln table { max-width: 980px; }
+  #s_regeln pre { max-width: 980px; }
+</style>
+</head>
+<body>
+<header><a href="../../index.html">← Übersicht</a><h1>Teil 10 · Bausatz für Orte</h1><span>Regeln: C_ort/10_bausatz/regeln.md · Baustein: C_ort/10_bausatz/bausatz.js · gleiche Saat = exakt gleiches Teil · Knopf oben rechts im Fenster dreht das Teil</span></header>
+<main>
+  <div id="wahl"></div>
+  <div id="leiste"><span class="klein">Licht:</span><div class="reihe" id="licht"></div><button id="alleNeu">alle neu würfeln</button><button id="alleEins">alle auf Saat 1</button><button id="schnee">Schneedecke</button></div>
+  <div id="bereiche"></div>
+  <div class="bereich" id="s_regeln">
+    <h2>Feste Regeln</h2>
+    <table>
+      <tr><th>Regel</th><th>Wert</th></tr>
+      <tr><td>Einheit</td><td>Meter. Ursprung jedes Teils = Mitte der Standfläche auf dem Boden (y = 0), +Y nach oben, Vorderseite nach +Z</td></tr>
+      <tr><td>Maßstab</td><td>Figur 1,8 m · Tür 2,1 m hoch, 0,95 m breit · Sitzfläche 0,4 m · Tisch 0,75 m · Arbeitsplatte 0,9 m · Fensterbrüstung 0,95 m · Zimmerhöhe 2,7 m</td></tr>
+      <tr><td>Saat</td><td>Jedes Teil entsteht aus einer Saat. Gleiche Saat = exakt gleiches Teil. Im Bausatz gibt es kein <code>Math.random()</code>. Die Saat steht im Skript des Reels</td></tr>
+      <tr><td>Aufruf</td><td><code>BAUSATZ.baum.laubbaum.bau({ saat: 7 })</code> liefert eine <code>THREE.Group</code>. Weitere Angaben je Teil (laenge, groesse, farbe, laub …) stehen im Text unter dem Kästchen</td></tr>
+      <tr><td>Licht</td><td>Nach dem Einsetzen <code>anmelden(B, teil)</code> aufrufen (oder <code>bau({ B })</code>). Dann leuchten Fenster und Lampen passend zur Licht-Stimmung. Etwa zwei von drei Fenstern sind nachts hell</td></tr>
+      <tr><td>Streuen</td><td><code>streue(gruppe, ["gras.kurz", "gras.blueten"], { bereich, anzahl, saat, frei, groesse })</code>. Kreise in <code>frei</code> bleiben leer: dort stehen Figuren</td></tr>
+      <tr><td>Schatten</td><td>Alles wirft und empfängt Schatten. Ausnahme: gestreute Kleinteile (Gras, Kiesel) und die Hülle von Zimmern, damit das Sonnenlicht hineinfällt</td></tr>
+      <tr><td>Zimmer</td><td>nach vorn (+Z) offen, Ursprung = Mitte des Fußbodens. Wandteile (Bild, Uhr, Vorhang) haben ihren Ursprung am Boden direkt an der Wand</td></tr>
+      <tr><td>Einrichten</td><td><code>stelle(zimmer, "moebel.sofa", { saat: 2 }, "hinten", 0.5)</code> rückt ein Möbel mit dem Rücken an die Wand (<code>"hinten"</code>, <code>"links"</code>, <code>"rechts"</code>) oder frei in den Raum (<code>"frei"</code>, Ort x, <code>{ z, dreh }</code>)</td></tr>
+      <tr><td>Straße</td><td><code>draussen.strasse</code> läuft längs x. Fahrbahn bei y = 0,02, Gehweg bei y = 0,14 (<code>userData.gehweg</code>): Häuser und Figuren am Gehweg auf diese Höhe stellen</td></tr>
+      <tr><td>Fahrzeuge</td><td>Front zeigt nach +X (längs der Straße). Die Saat wählt Farbe, Nummernschild und Ausstattung. <code>teil.userData.fahre(weg)</code> dreht Räder, Kurbel und Kuppelstangen passend zur Strecke in Metern. Züge stehen auf der Schienenoberkante (0,44 m), <code>gleis: true</code> legt das Gleis darunter</td></tr>
+      <tr><td>Beispiel-Orte</td><td><code>ORTE.vorgarten.bau({ saat, B })</code> liefert einen fertigen Ort, dazu <code>ORTE.vorgarten.kamera</code> (ort, blick, fov) und <code>figur</code> (Standplatz). Vorhanden: vorgarten, waldrand, wohnzimmer, ladenstrasse</td></tr>
+      <tr><td>Bewegliches</td><td>Türblätter und eingesetzte Möbel bleiben eigene Gruppen: <code>teil.userData.teile</code>. Eine Tür öffnet sich über <code>rotation.y</code></td></tr>
+      <tr><td>Sitzen</td><td>Sitzmöbel nennen ihre Plätze in <code>teil.userData.sitz</code> (Punkte auf 0,4 m Höhe an der Vorderkante). Die Figur sitzt davor (Teil 9)</td></tr>
+      <tr><td>Aufwand</td><td>Jedes Teil ist je Material ein Netz. Gestreute Teile sind Instanzen. Unter jedem Kästchen stehen Netze und Dreiecke</td></tr>
+      <tr><td>Texturen</td><td>selbst per Canvas gezeichnet (Holz, Putz, Ziegel, Dachziegel, Stoff, Rinde, Pflaster …). Nichts wird geladen</td></tr>
+    </table>
+    <h2>So entsteht ein Ort</h2>
+<pre>import { BAUSATZ, ORTE, setze, stelle, streue, anmelden } from "./bausatz.js";
+
+const ort = new THREE.Group();
+setze(ort, "boden.wiese", { breite: 60, tiefe: 60 });
+setze(ort, "haus.wohnhaus", { saat: 4 }, [0, 0, -6]);                 // Ort [x, y, z], danach Drehung um die Hochachse
+setze(ort, "baum.laubbaum", { saat: 2 }, [-5, 0, -2]);
+setze(ort, "draussen.zaun", { saat: 1, laenge: 6 }, [-3, 0, 2]);
+streue(ort, [["gras.kurz", 4], "gras.lang", "gras.blueten"], { bereich: [-8, 8, -3, 6], anzahl: 400, saat: 11, frei: [[0, 0, 0.6]] });
+B.szene.add(ort); anmelden(B, ort);                                   // Fenster und Lampen folgen jetzt setzeLicht(B, ...)
+
+const zimmer = BAUSATZ.zimmer.leer.bau({ saat: 3, breite: 5, tiefe: 4, hoehe: 2.7, fenster: [{ wand: "links", x: 0 }], tueren: [{ wand: "hinten", x: 1.6 }] });
+stelle(zimmer, "moebel.sofa", { saat: 2 }, "hinten", -0.6);
+stelle(zimmer, "moebel.couchtisch", { saat: 2 }, "frei", -0.6, { z: 0.2 });
+zimmer.userData.teile.tuer.rotation.y = -1.2;                         // Tür aufschwenken</pre>
+  </div>
+  <div id="werkbank"></div><div id="werkbank2"></div>
+</main>
+<script type="module">
+import { buehne, figur3d, baueWelt, setzeLicht, LICHT, THREE } from "../03_welt_licht/buehne.js";
+import * as BS from "./bausatz.js";
+import { POSEN } from "../../A_figuren/01_figuren/figur.js";
+import { knoepfe, schleife, param, spieler } from "../../gemeinsam/seite.js";
+import { schneedecke } from "../../B_dinge/04_objekte/wetter.js";
+
+const { BAUSATZ, streue, anmelden, entferne, lichtAuffrischen } = BS, ORTE = BS.ORTE || {};
+const el = (id) => document.getElementById(id), tsd = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(".", ",") + " Tsd." : String(n));
+const BREITE = 380, HOEHE = 400, OB = 405, OH = 720;
+const B = buehne(el("werkbank"), { breite: BREITE, hoehe: HOEHE });
+let licht = param("licht", "mittag"); if (!LICHT[licht]) licht = "mittag";
+let schnee = param("schnee") ? 1 : 0;
+// Unter dem Horizont zeigt der Himmel sonst die Bodenfarbe des Streulichts. Für die Kästchen: ruhiger dunklerer Ton des Horizonts (wie ein Studio).
+const studio = (S) => { const u = S.himmel.material.uniforms; u.unten.value.copy(u.horizont.value).multiplyScalar(0.62); };
+const stimme = (S, name) => { setzeLicht(S, name); if (S === B) studio(S); };
+stimme(B, licht); baueWelt(B, "wiese"); B.welt.visible = false; studio(B);             // nur Himmel und Licht, den Boden bringt jedes Kästchen selbst mit
+const STAND = { pose: POSEN.stand, gesicht: "neutral", kleidung: "hemd", frisur: "kurz" };
+const F = figur3d(B); F.zeichne(STAND); F.mesh.visible = false;                       // eine Figur als Maßstab, wandert von Kästchen zu Kästchen
+let BO = null, FO = null;                                                              // zweite Bühne im Hochformat für die Beispiel-Orte, entsteht erst beim Öffnen des Reiters
+
+// ------------------------------------------------------------------ Streu-Beispiele (zeigen streue() mit freiem Kreis für die Figur)
+const rund = (r) => (x, z) => (Math.hypot(x, z) < r ? 1 : 0);
+const STREU = {
+  wiese: { name: "Wiese", text: "420 Büschel aus fünf Arten, dazu Steinchen. Der Kreis um die Figur bleibt frei (<code>frei: [[0, 0, 0.5]]</code>).", ansicht: { boden: "keiner", figur: [0, 0, 0], hoch: 0.42, radius: 3.6 }, bau(saat) { const g = new THREE.Group();
+    g.add(BAUSATZ.boden.wiese.bau({ radius: 3.6, dicke: 0.25 }));
+    streue(g, [["gras.kurz", 6], ["gras.lang", 2], "gras.breit", ["gras.blueten", 2], "gras.klee"], { bereich: [-3.5, 3.5, -3.5, 3.5], anzahl: 420, saat, frei: [[0, 0, 0.5]], dichte: rund(3.4) });
+    streue(g, ["stein.kiesel", "stein.steinchen"], { bereich: [-3.5, 3.5, -3.5, 3.5], anzahl: 22, saat: saat + 1, frei: [[0, 0, 0.5]], dichte: rund(3.3) }); return g; } },
+  wald: { name: "Waldboden", text: "Farn, Pilze, lange Halme und Steine, dazu Bäume mit Mindestabstand (<code>abstand: 2.2</code>). Bäume werfen Schatten, Gras nicht.", ansicht: { boden: "keiner", figur: [0, 0, 0.6], hoch: 0.36, radius: 5.2 }, bau(saat) { const g = new THREE.Group();
+    g.add(BAUSATZ.boden.wiese.bau({ radius: 5.2, dicke: 0.3, farbe: 0x4f8f3a }));
+    streue(g, ["baum.tanne", "baum.birke", "baum.laubbaum"], { bereich: [-4.4, 4.4, -4.6, 0.4], anzahl: 7, saat, abstand: 2.2, dichte: rund(4.6), groesse: [0.7, 1], varianten: 2 });
+    streue(g, [["gras.farn", 3], ["gras.lang", 3], ["gras.kurz", 4], "gras.pilze", "gras.breit"], { bereich: [-5, 5, -5, 5], anzahl: 380, saat: saat + 1, frei: [[0, 0.6, 0.5]], dichte: rund(5) });
+    streue(g, ["stein.brocken", "stein.moosfels", "stein.steinchen", "baum.stumpf"], { bereich: [-4.5, 4.5, -4.5, 4.5], anzahl: 9, saat: saat + 2, frei: [[0, 0.6, 0.9]], abstand: 1.2, dichte: rund(4.5), varianten: 2 }); return g; } },
+  feld: { name: "Kornfeld mit Gasse", text: "600 Büschel Getreide, dicht gestreut. Eine Gasse bleibt über Kreise in <code>frei</code> offen: Dort geht die Figur.", ansicht: { boden: "keiner", figur: [0, 0, 0], hoch: 0.4, radius: 3.6 }, bau(saat) { const g = new THREE.Group(), frei = [];
+    for (let x = -3.6; x <= 3.6; x += 0.3) frei.push([x, 0, 0.48]);
+    g.add(BAUSATZ.boden.erde.bau({ radius: 3.6, dicke: 0.25 }));
+    streue(g, "gras.getreide", { bereich: [-3.5, 3.5, -3.5, 3.5], anzahl: 600, saat, frei, dichte: rund(3.4), groesse: [0.9, 1.15] });
+    streue(g, ["gras.kurz", "stein.kiesel"], { bereich: [-3.5, 3.5, -0.5, 0.5], anzahl: 40, saat: saat + 1, dichte: rund(3.4) }); return g; } },
+  ufer: { name: "Kiesufer mit Schilf", text: "Kiesflecken und Kiesel dicht an dicht, hinten Schilf. Zeigt Steine in vielen Größen und Tönen.", ansicht: { boden: "keiner", figur: [0, 0, 0.3], hoch: 0.42, radius: 3.6 }, bau(saat) { const g = new THREE.Group();
+    g.add(BAUSATZ.boden.sand.bau({ radius: 3.2, dicke: 0.22 }));
+    streue(g, [["stein.kies", 3], ["stein.steinchen", 3], ["stein.kiesel", 2]], { bereich: [-3, 3, -3, 3], anzahl: 130, saat, frei: [[0, 0.3, 0.45]], dichte: rund(3), schatten: true });
+    streue(g, ["stein.brocken", "stein.platte", "stein.findling"], { bereich: [-2.6, 2.6, -2.6, 2.6], anzahl: 5, saat: saat + 1, frei: [[0, 0.3, 1.3]], abstand: 1.4, dichte: rund(2.6), varianten: 2, groesse: [0.6, 1] });
+    streue(g, ["gras.schilf", "gras.lang"], { bereich: [-3, 3, -3, -1.2], anzahl: 34, saat: saat + 2, dichte: rund(3) }); return g; } },
+};
+
+// ------------------------------------------------------------------ Reiter und Kästchen
+const REITER = [
+  ["gras", "Gras und Steine", [["gras", "Gras: Büschel-Arten, je Saat andere Form, Höhe, Neigung und Farbe"], ["stein", "Steine: verformte Klumpen, je Saat anders"], ["streu", "Streuen: viele Teile auf einer Fläche, Kreis für die Figur bleibt frei"]]],
+  ["baum", "Bäume", [["baum", "Bäume, Büsche und Hecke"]]],
+  ["haus", "Häuser", [["haus", "Häuser von außen. Fenster leuchten bei Abend und Nacht"]]],
+  ["zimmer", "Zimmer und Möbel", [["zimmer", "Zimmer: nach vorn offen, dazu fertige Einrichtungen als Beispiel"], ["moebel", "Möbel und Kleinteile"]]],
+  ["draussen", "Draußen", [["draussen", "Draußen: Zaun, Bank, Laterne und mehr"], ["boden", "Böden"]]],
+  ["fahrzeug", "Fahrzeuge", [["fahrzeug", "Fahrzeuge als Kulisse: Die Saat wählt Farbe, Nummernschild und Ausstattung. Der Knopf oben rechts dreht das Fahrzeug, die Räder laufen mit. Wie sie fahren, zeigt Teil 4 (Objekte)"]]],
+  ["orte", "Beispiel-Orte", []],
+  ["regeln", "Regeln", []],
+];
+const BODEN_ART = { gras: "wiese", pflaster: "pflaster", platten: "platten", dielen: "dielen", fliesen: "fliesen", erde: "erde", asphalt: "asphalt" };
+const karten = [], ortKarten = [];
+function karte(zellen, reiter, id, E, bau, ort = null) {
+  const d = document.createElement("div"), b = ort ? OB : BREITE, h = ort ? OH : HOEHE; d.className = "karte" + (ort ? " ort" : "");
+  d.innerHTML = `<div class="z"><span>${E.name}</span><canvas width="${b * 2}" height="${h * 2}" style="aspect-ratio:${b}/${h}"></canvas></div><div class="akt"><button data-a="neu">andere Saat</button><button data-a="-" title="Saat minus 1">‹</button><button data-a="+" title="Saat plus 1">›</button><span class="saat"></span></div><p>${E.text}</p>`;
+  zellen.appendChild(d);
+  const K = { reiter, id, E, bau, ort, el: d, ctx: d.querySelector("canvas").getContext("2d"), saat: Math.max(1, +param("saat", 1) || 1), halter: null, obj: null, m: null, A: E.ansicht || {}, info: "", fehler: null };
+  K.zeige = () => { d.querySelector(".saat").innerHTML = "Saat " + K.saat + (K.info ? " · " + K.info : "") + (K.fehler ? ` · <span class="fehler">${K.fehler}</span>` : ""); };
+  K.setze = (s) => { K.saat = s; K.fehler = null; raeume(K); K.zeige(); };
+  // Nichts läuft von allein: Standbild, erst der Knopf oben rechts dreht das Teil (oder schwenkt die Kamera) und bewegt den Himmel
+  K.spiel = spieler(d.querySelector(".z"), { still: 0, traege: 400, bereit: () => (ort ? FO : F)?.ruhig ?? true });
+  d.querySelector(".akt").onclick = (e) => { const a = e.target.dataset.a; if (a) K.setze(a === "neu" ? 1 + Math.floor(Math.random() * 9999) : Math.max(1, K.saat + (a === "+" ? 1 : -1))); };
+  K.zeige(); (ort ? ortKarten : karten).push(K); return K;
+}
+for (const [rid, , gruppen] of REITER) { if (rid === "regeln") continue;
+  const s = document.createElement("div"); s.className = "bereich"; s.id = "s_" + rid; el("bereiche").appendChild(s);
+  for (const [gid, titel] of gruppen) { const liste = gid === "streu" ? STREU : BAUSATZ[gid]; if (!liste) continue;
+    const h = document.createElement("h2"); h.textContent = titel; const z = document.createElement("div"); z.className = "zellen"; s.append(h, z);
+    for (const [id, E] of Object.entries(liste)) karte(z, rid, id, E, gid === "streu" ? (saat) => E.bau(saat) : (saat) => E.bau({ saat, ...(E.ansicht?.opt || {}) })); }
+  if (rid === "orte") { const h = document.createElement("h2"); h.textContent = "Fertig zusammengesetzte Orte, nur aus dem Bausatz. Licht oben umschalten: Fenster und Lampen leuchten bei Abend und Nacht"; const z = document.createElement("div"); z.className = "zellen"; s.append(h, z);
+    for (const [id, O] of Object.entries(ORTE)) karte(z, rid, id, O, (saat) => O.bau({ saat }), O); }
+}
+
+function zaehle(g) { let netze = 0, dreiecke = 0; g.traverse((o) => { if (o.isMesh) { netze++; dreiecke += o.geometry.attributes.position.count / 3 * (o.isInstancedMesh ? o.count : 1); } }); return netze + " Netze · " + tsd(Math.round(dreiecke)) + " Dreiecke"; }
+function raeume(K) { const BB = K.ort ? BO : B; if (K.halter) { for (const c of [...K.halter.children]) entferne(BB, c); K.halter.parent?.remove(K.halter); } K.halter = K.obj = K.m = null; }
+/** Baut das Teil eines Kästchens, misst es und stellt es auf eine runde Standfläche. */
+function errichte(K) {
+  const H = new THREE.Group(); H.visible = false; K.halter = H; B.szene.add(H);
+  let obj; try { obj = K.bau(K.saat); } catch (e) { console.error("Bausatz " + K.id + " Saat " + K.saat, e); K.fehler = e.message; obj = new THREE.Group(); }
+  H.add(obj); K.obj = obj; anmelden(B, obj); K.info = zaehle(obj); K.zeige();
+  const box = new THREE.Box3().setFromObject(obj), A = K.A; let r = 0;
+  if (box.isEmpty()) box.set(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(0.5, 1, 0.5));
+  const raum = obj.userData.raum; if (raum) box.set(new THREE.Vector3(-raum.breite / 2, 0, -raum.tiefe / 2), new THREE.Vector3(raum.breite / 2, raum.hoehe, raum.tiefe / 2));
+  for (const x of [box.min.x, box.max.x]) for (const z of [box.min.z, box.max.z]) r = Math.max(r, Math.hypot(x, z)); if (A.radius) r = A.radius;
+  const fig = A.figur === true, steht = Array.isArray(A.figur) ? A.figur : null;
+  K.m = { r, hoch: Math.max(box.max.y, 0.02), fig, steht, fx: -(r + 0.55), b: box.max.x - box.min.x, box, d: null, y0: A.wand && !fig ? Math.max(0, box.min.y - 0.3) : 0 };
+  if (A.boden !== "keiner" && !A.wand) { const rad = fig ? r + 1.35 : r * 1.35 + 0.04; H.add(BAUSATZ.boden[BODEN_ART[A.boden || "gras"]].bau({ radius: rad, dicke: Math.max(0.03, rad * 0.07) })); }
+  if (A.wand) { const xa = fig ? K.m.fx - 0.75 : box.min.x - 0.6, xb = box.max.x + 0.6, wb = xb - xa, wh = Math.max(K.m.hoch + 0.5, fig ? 2.4 : 0), mx = (xa + xb) / 2;
+    const w = new THREE.Mesh(new THREE.BoxGeometry(wb, wh, 0.12), new THREE.MeshStandardMaterial({ color: 0xe9dfc9, roughness: 0.95 })); w.material.userData.eigen = true; w.position.set(mx, wh / 2, -0.06); w.receiveShadow = true; H.add(w);
+    const bo = BAUSATZ.boden.dielen.bau({ breite: wb, tiefe: 1.8 }); bo.position.set(mx, 0, 0.78); H.add(bo); }
+  if (schnee) schneedecke(B, 1, H);
+}
+let gezeigt = null;
+/** Stellt die Kamera eines Kästchens: Richtung az um die Hochachse, Abstand d. */
+function stelleKamera(K, az, d) {
+  const { r, hoch, fig, steht, fx } = K.m, A = K.A, kam = B.kamera, hoehe = A.hoch ?? (A.wand ? 0.1 : hoch < r * 0.7 ? 0.5 : hoch > r * 2.2 ? 0.2 : 0.3);
+  const x0 = fig ? fx - 0.5 : -r, cx = (x0 + r) / 2, y0 = K.m.y0, hh = (Math.max(hoch, fig || steht ? 1.9 : 0) - y0) / 2;
+  kam.fov = A.fov || 26; kam.aspect = BREITE / HOEHE; kam.position.set(cx + Math.sin(az) * Math.cos(hoehe) * d, y0 + hh + Math.sin(hoehe) * d, Math.cos(az) * Math.cos(hoehe) * d); kam.lookAt(cx, y0 + hh * 0.92, 0); kam.updateProjectionMatrix(); kam.updateMatrixWorld();
+  return { cx, hh, w: (r - x0) / 2 };
+}
+/** Sucht den kleinsten Abstand, bei dem Teil und Maßstabsfigur ganz im Bild sind (auch beim Drehen und Schwenken). */
+function passe(K) {
+  const { r, hoch, fig, steht, fx, box } = K.m, A = K.A, fest = A.fest || A.wand, P = [], v = new THREE.Vector3(), sw = A.schwenk ?? 0.4;
+  if (fest) { for (const x of [box.min.x, box.max.x]) for (const y of [Math.min(K.m.y0, box.min.y), box.max.y]) for (const z of [box.min.z, box.max.z]) P.push([x, y, z]); }
+  else for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; P.push([Math.cos(a) * r, 0, Math.sin(a) * r], [Math.cos(a) * r, hoch, Math.sin(a) * r]); }
+  const fp = steht || (fig ? [fx, 0, A.wand ? 0.5 : 0] : null); if (fp) for (const dx of [-0.45, 0.45]) for (const y of [0, 1.9]) P.push([fp[0] + dx, fp[1] + y, fp[2]]);
+  const drin = (az, d) => { stelleKamera(K, az, d); return P.every(([x, y, z]) => { v.set(x, y, z).project(B.kamera); return Math.abs(v.x) < 0.9 && v.y < 0.78 && v.y > -0.88; }); };
+  let d = 0.6; for (let i = 0; i < 90 && !(fest ? drin(sw, d) && drin(-sw, d) : drin(0.5, d)); i++) d *= 1.06;
+  return d * (A.nah ?? 1);
+}
+function male(K, t) {
+  if (gezeigt && gezeigt !== K && gezeigt.halter) gezeigt.halter.visible = false; gezeigt = K; K.halter.visible = true;
+  const { r, fig, steht, fx } = K.m, A = K.A, kam = B.kamera, fest = A.fest || A.wand; K.m.d ??= passe(K);
+  K.obj.rotation.y = fest ? 0 : t * 0.4; K.obj.userData.fahre?.(t * 1.6);
+  const { cx, hh, w } = stelleKamera(K, fest ? Math.sin(t * 0.5) * (A.schwenk ?? 0.4) : 0.5, K.m.d);
+  F.mesh.visible = fig || !!steht; if (F.mesh.visible) { F.mesh.position.set(...(steht ? steht : [fx, 0, A.wand ? 0.5 : 0])); F.zuKamera(kam); }
+  // Schatten eng um das Teil legen: So werfen auch Kiesel und Halme saubere Schatten
+  const s = Math.max(w + Math.abs(cx), r, hh + K.m.y0 / 2) * 1.5 + 0.3, sc = B.sonne.shadow.camera; sc.left = sc.bottom = -s; sc.right = sc.top = s; sc.near = Math.max(0.5, 30 - s * 3 - 2); sc.far = 30 + s * 3 + 2; sc.updateProjectionMatrix(); B.sonne.shadow.normalBias = Math.min(0.03, s * 0.004);
+  if (B.schnee) B.schnee.staerke.value = schnee && K.reiter !== "zimmer" ? 1 : 0;                       // drinnen liegt kein Schnee
+  B.szene.fog.density = LICHT[licht].nebel * Math.min(1, 16 / K.m.d);       // lange Teile (Zug) stehen weit weg: Dunst zurücknehmen
+  B.himmelZeit = t; B.render();
+}
+function oeffneOrte() { if (BO) return; BO = buehne(el("werkbank2"), { breite: OB, hoehe: OH }); setzeLicht(BO, licht); baueWelt(BO, "wiese"); BO.welt.visible = false; FO = figur3d(BO); FO.zeichne(STAND); FO.mesh.visible = false; }
+function errichteOrt(K) { const H = new THREE.Group(); K.halter = H; BO.szene.add(H); let obj; try { obj = K.bau(K.saat); } catch (e) { console.error("Ort " + K.id, e); K.fehler = e.message; obj = new THREE.Group(); } H.add(obj); K.obj = obj; anmelden(BO, obj); K.info = zaehle(obj); K.zeige(); if (schnee) schneedecke(BO, 1, BO.szene); }
+function maleOrt(K, t) {
+  for (const k of ortKarten) if (k.halter) k.halter.visible = k === K;
+  const k = K.ort.kamera, kam = BO.kamera, sw = Math.sin(t * 0.35) * (k.schwenk ?? 0.5);
+  kam.fov = k.fov || 50; kam.aspect = OB / OH; kam.position.set(k.ort[0] + sw, k.ort[1], k.ort[2]); kam.lookAt(...k.blick); kam.updateProjectionMatrix();
+  const fp = K.obj.userData.figur || K.ort.figur; FO.mesh.visible = !!fp; if (fp) { FO.mesh.position.set(...fp); FO.zuKamera(kam); }
+  if (BO.schnee) BO.schnee.staerke.value = schnee && K.id !== "wohnzimmer" ? 1 : 0;
+  BO.himmelZeit = t; BO.render();
+}
+
+// ------------------------------------------------------------------ Bedienung
+let reiter = param("reiter", param("folge", "gras")); if (!REITER.some(([r]) => r === reiter)) reiter = "gras";
+const waehle = (id) => { reiter = id; for (const [r] of REITER) el("s_" + r).classList.toggle("an", r === id); if (id === "orte") oeffneOrte(); el("leiste").style.display = id === "regeln" ? "none" : ""; };
+knoepfe(el("wahl"), REITER.map(([id, name]) => [id, name]), reiter, waehle); waehle(reiter);
+knoepfe(el("licht"), Object.entries(LICHT).map(([id, L]) => [id, L.name]), licht, (id) => { licht = id; stimme(B, id); if (BO) setzeLicht(BO, id); });
+el("alleNeu").onclick = () => { for (const K of [...karten, ...ortKarten]) if (K.reiter === reiter) K.setze(1 + Math.floor(Math.random() * 9999)); };
+el("alleEins").onclick = () => { for (const K of [...karten, ...ortKarten]) if (K.reiter === reiter) K.setze(1); };
+// Schneedecke: färbt alles weiß, was nach oben zeigt (B_dinge/04_objekte/wetter.js). Passt zum Licht Schnee. Auch per ?schnee=1
+const zeigeSchnee = () => { schneedecke(B, schnee, B.szene); if (BO) schneedecke(BO, schnee, BO.szene); el("schnee").style.background = schnee ? "#e9eef8" : ""; el("schnee").style.color = schnee ? "#1c2030" : ""; for (const K of [...karten, ...ortKarten]) K.spiel?.frisch(); };
+el("schnee").onclick = () => { schnee = schnee ? 0 : 1; zeigeSchnee(); }; if (schnee) zeigeSchnee();
+
+/** Prüfung: Jedes Teil zweimal mit derselben Saat bauen und vergleichen, dazu einmal mit anderer Saat. In der Konsole: pruefeSaat(3) */
+window.pruefeSaat = (saat = 3) => {
+  const summe = (g) => { let h = 0, n = 0; g.updateMatrixWorld(true); g.traverse((o) => { for (const v of o.matrixWorld.elements) h = (Math.imul(h, 31) + Math.round(v * 1e4)) | 0;
+    if (!o.isMesh) return; const mc = o.material.color; if (mc) h = (Math.imul(h, 31) + Math.round((mc.r + mc.g * 3 + mc.b * 7) * 1e4)) | 0; for (const name of ["position", "color", "uv"]) { const a = o.geometry.attributes[name]?.array; if (!a) continue; n += a.length; for (let i = 0; i < a.length; i += 5) h = (Math.imul(h, 31) + Math.round(a[i] * 1e4)) | 0; }
+    if (o.isInstancedMesh) for (const v of o.instanceMatrix.array) h = (Math.imul(h, 31) + Math.round(v * 1e4)) | 0; }); return h + ":" + n; };
+  const ungleich = [], starr = []; let geprueft = 0;
+  const pruefe = (name, bau) => { const a = bau(saat), b = bau(saat), c = bau(saat + 1), ha = summe(a), hb = summe(b), hc = summe(c); geprueft++; if (ha !== hb) ungleich.push(name); else if (ha === hc) starr.push(name); for (const x of [a, b, c]) entferne(null, x); };
+  for (const [gr, T] of Object.entries(BAUSATZ)) for (const [id, E] of Object.entries(T)) pruefe(gr + "." + id, (s) => E.bau({ saat: s, ...(E.ansicht?.opt || {}) }));
+  for (const [id, E] of Object.entries(STREU)) pruefe("streu." + id, (s) => E.bau(s));
+  for (const [id, O] of Object.entries(ORTE)) pruefe("ort." + id, (s) => O.bau({ saat: s }));
+  return { geprueft, ungleichBeiGleicherSaat: ungleich, gleichTrotzAndererSaat: starr };
+};
+
+// Prüfmodus ohne Bildtakt: ?folge=<reiter> rendert jedes Kästchen des Reiters genau einmal und setzt danach den Titel auf "fertig".
+// Dazu: &nur=id1,id2 (nur diese Teile) · &saat=7 · &t=2 (Zeitpunkt der Drehung) · &b=240 (Bildbreite) · &licht=nacht
+if (param("folge")) {
+  document.querySelector("header").style.display = "none"; el("leiste").style.display = "none"; el("wahl").style.display = "none"; for (const [r] of REITER) el("s_" + r).classList.remove("an");
+  const box = document.createElement("div"); box.className = "zellen"; el("wahl").after(box);
+  const bild = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });      // Weiterreichen ohne Bildtakt: läuft auch im Hintergrund-Tab zügig
+  const warte = async (fig) => { for (const ende = performance.now() + 3000; performance.now() < ende && !fig.gezeigt;) await bild(); };
+  const nur = param("nur") ? param("nur").split(",") : null, t = +param("t", 2), b = +param("b", 240), orte = reiter === "orte";
+  const rahmen = (K) => { const c = document.createElement("canvas"); c.width = (orte ? OB : BREITE) * 2; c.height = (orte ? OH : HOEHE) * 2; c.style.cssText = "width:" + b + "px;border-radius:8px;display:block";
+    const d = document.createElement("div"); d.style.cssText = "position:relative"; d.innerHTML = `<span style="position:absolute;left:6px;top:4px;background:#1c2030cc;border-radius:4px;padding:1px 6px;font-size:12px">${K.E.name} · Saat ${K.saat}</span>`; d.appendChild(c); box.appendChild(d); return c; };
+  if (orte) { oeffneOrte(); await warte(FO); lichtAuffrischen(BO);
+    for (const K of ortKarten) { if (nur && !nur.includes(K.id)) continue; const c = rahmen(K); errichteOrt(K); lichtAuffrischen(BO); maleOrt(K, t); c.getContext("2d").drawImage(BO.renderer.domElement, 0, 0, c.width, c.height); await bild(); } }
+  else { await warte(F);
+    for (const K of karten) { if (K.reiter !== reiter || (nur && !nur.includes(K.id))) continue; const c = rahmen(K); errichte(K); lichtAuffrischen(B); male(K, t); c.getContext("2d").drawImage(B.renderer.domElement, 0, 0, c.width, c.height); if (K.fehler) c.parentNode.querySelector("span").textContent += " · FEHLER " + K.fehler; await bild(); } }
+  document.title = "fertig";
+} else
+schleife(() => {
+  if (reiter === "regeln") return;
+  let neu = 0; const sichtbar = (K) => { const q = K.el.getBoundingClientRect(); return q.bottom > -60 && q.top < innerHeight + 60; };
+  const orte = reiter === "orte", BB = orte ? BO : B; let frisch = false;
+  for (const K of orte ? ortKarten : karten) { if (K.reiter !== reiter || !sichtbar(K)) continue;
+    if (!K.halter) { if (neu++) continue; if (orte) errichteOrt(K); else errichte(K); K.spiel.frisch(); }   // je Bild höchstens ein Neubau, danach das Standbild neu zeichnen
+    if (!K.spiel.braucht()) continue;                                   // steht still und ist fertig gezeichnet
+    if (!frisch) { lichtAuffrischen(BB); frisch = true; }
+    if (orte) maleOrt(K, K.spiel.zeit()); else male(K, K.spiel.zeit());
+    K.ctx.drawImage(BB.renderer.domElement, 0, 0, K.ctx.canvas.width, K.ctx.canvas.height); }
+});
+</script>
+</body>
+</html>

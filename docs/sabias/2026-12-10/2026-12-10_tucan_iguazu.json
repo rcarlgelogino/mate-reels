@@ -1,0 +1,3712 @@
+{
+  "id": "2026-12-10_tucan_iguazu",
+  "title": "Mate con un tucán",
+  "thumb": {
+    "lines": [
+      "NUNCA LE DES MATE",
+      "A UN TUCÁN"
+    ]
+  },
+  "caption": "¿Sabías que si le convidás un mate a un tucán en Puerto Iguazú, al otro día vuelve con toda la bandada? 🧉🦜\nSeguime para más datos de mate.",
+  "hashtags": [
+    "#mate",
+    "#misiones",
+    "#argentina",
+    "#humor",
+    "#sabiasque"
+  ],
+  "story": {
+    "logline": "Chain reaction from one kind gesture: a toucan in Puerto Iguazú gets a mate, uses its 20 cm beak as a bombilla, loves it and returns with two hundred toucans; they finish the kilo of yerba in ten minutes and fly off with the termo.",
+    "timeline": [
+      "Day 1 afternoon (1-3a), next morning (3b-7), same patio."
+    ],
+    "links": [
+      "1 the offer -> 2 the beak works as a bombilla",
+      "2 -> 3 it loves it, leaves, returns with the flock",
+      "3 -> 4 the queue (counter)",
+      "4 -> 5 the yerba runs out",
+      "5 -> 6 they take the termo",
+      "6 -> 7 call to action"
+    ],
+    "objects": [
+      "gourd: on the table in 1-4, then in Matías' hand (5-7), empty from 6",
+      "termo: Matías' left hand until 6, then flies away",
+      "first toucan: table (1-2), leaves (3a), on Matías' head (7)"
+    ],
+    "facts": [
+      "The toco toucan lives in Misiones, around Iguazú.",
+      "Its bill is about 20 cm long; a bombilla is about 20 cm."
+    ],
+    "places": {
+      "patio": "a family patio in Puerto Iguazú, Misiones"
+    }
+  },
+  "cast": {
+    "vos": "Matías, about 25, dark curly hair, yellow shirt, jeans",
+    "tucan": "a toco toucan: black body, white chest, big orange beak"
+  },
+  "segments": [
+    {
+      "text": "¿Sabías que si le convidás un mate a un tucán en Puerto Iguazú,",
+      "emo": "neutral",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Wide sunny patio in Misiones: brick floor, a lemon tree, the parrilla smoking at the back. Matías (curly hair, yellow shirt) sits behind the round table with the termo; on the table a black toucan with a white chest and a huge orange beak stands next to the gourd. Matías points at the mate: \"dale, probá\". Label PUERTO IGUAZÚ · MISIONES.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.95
+              }
+            ],
+            "props": [
+              {
+                "id": "gourd",
+                "kind": "mate",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -0.12,
+                    "py": 0.465,
+                    "pz": -0.25
+                  }
+                ]
+              },
+              {
+                "id": "tucan",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.28,
+                    "py": 0.465,
+                    "pz": -0.25,
+                    "ry": 3.141592653589793,
+                    "s3": 1.4
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "birds"
+              },
+              {
+                "u": 0.2,
+                "type": "lib:pop_2"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#e9c3a0",
+                  "hair": "#2a1a10",
+                  "hairStyle": "curly",
+                  "shirt": "#f2a922",
+                  "pants": "#3b5b9a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.95,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "termo",
+                    "face": "happy",
+                    "look": "tucan",
+                    "pose": "point",
+                    "talk": true
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.2,
+                "text": "PUERTO IGUAZÚ · MISIONES",
+                "xy": [
+                  520,
+                  520
+                ],
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 6,
+                "r": 4.6,
+                "h": 2,
+                "ax": 0,
+                "ay": 0.6,
+                "az": -0.5,
+                "shot": "wide"
+              },
+              {
+                "u": 0.55,
+                "a": 6,
+                "r": 4.6,
+                "h": 2
+              },
+              {
+                "u": 1,
+                "r": 3.6,
+                "h": 1.6,
+                "dur": 0.45
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "usa el pico de bombilla, porque mide unos veinte centímetros.",
+      "emo": "excited",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Insert on the table: the toucan dips its long orange beak into the gourd and sips, again and again. Label PICO · 20 CM next to the beak, then BOMBILLA · 20 CM. Matías watches, delighted.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.95
+              }
+            ],
+            "props": [
+              {
+                "id": "gourd",
+                "kind": "mate",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -0.12,
+                    "py": 0.465,
+                    "pz": -0.25
+                  }
+                ]
+              },
+              {
+                "id": "tucan",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.28,
+                    "py": 0.465,
+                    "pz": -0.25,
+                    "ry": 3.141592653589793,
+                    "s3": 1.4,
+                    "peck": true
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.15,
+                "type": "suck"
+              },
+              {
+                "u": 0.2,
+                "type": "lib:pop_1"
+              },
+              {
+                "u": 0.55,
+                "type": "suck"
+              },
+              {
+                "u": 0.6,
+                "type": "lib:pop_1"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#e9c3a0",
+                  "hair": "#2a1a10",
+                  "hairStyle": "curly",
+                  "shirt": "#f2a922",
+                  "pants": "#3b5b9a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.95,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "termo",
+                    "face": "starstruck",
+                    "look": "tucan"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.15,
+                "text": "PICO · 20 CM",
+                "at": "tucan",
+                "dy": -130,
+                "big": true
+              },
+              {
+                "u0": 0.55,
+                "text": "BOMBILLA · 20 CM",
+                "at": "gourd",
+                "dy": -60
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "gourd",
+                "shot": "insert",
+                "a": 8,
+                "r": 1.6,
+                "h": 0.3,
+                "ax": 0.15,
+                "ay": 0.12,
+                "az": 0
+              },
+              {
+                "u": 1,
+                "r": 1.35,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Le encanta, y al otro día vuelve con toda la bandada?",
+      "emo": "surprised",
+      "shots": [
+        {
+          "f": 0.8,
+          "direction": "The toucan lifts its head, little music notes and sparkles over it; it flaps away happily over the wall. Matías waves goodbye, proud.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.95
+              }
+            ],
+            "props": [
+              {
+                "id": "gourd",
+                "kind": "mate",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -0.12,
+                    "py": 0.465,
+                    "pz": -0.25
+                  }
+                ]
+              },
+              {
+                "id": "tucan",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.28,
+                    "py": 0.465,
+                    "pz": -0.25,
+                    "ry": 3.141592653589793,
+                    "s3": 1.4
+                  },
+                  {
+                    "u": 0.4,
+                    "fly": true,
+                    "ry": 1.0471975511965976
+                  },
+                  {
+                    "u": 1,
+                    "px": 1.5,
+                    "py": 4,
+                    "pz": -6,
+                    "dur": 0.6
+                  }
+                ]
+              }
+            ],
+            "fx": [
+              {
+                "kind": "notes",
+                "u0": 0,
+                "u1": 0.5,
+                "at": "tucan"
+              },
+              {
+                "kind": "sparkle",
+                "u0": 0,
+                "u1": 0.5,
+                "at": "tucan",
+                "size": 0.1
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "sparkle"
+              },
+              {
+                "u": 0.4,
+                "type": "lib:whoosh_2",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#e9c3a0",
+                  "hair": "#2a1a10",
+                  "hairStyle": "curly",
+                  "shirt": "#f2a922",
+                  "pants": "#3b5b9a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.95,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "termo",
+                    "face": "proud",
+                    "look": "tucan",
+                    "pose": "wave"
+                  }
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 10,
+                "r": 3.4,
+                "h": 1,
+                "ax": 0.2,
+                "ay": 0.7,
+                "az": -0.4,
+                "shot": "two"
+              },
+              {
+                "u": 1,
+                "ay": 1.6,
+                "r": 4.2,
+                "dur": 1
+              }
+            ]
+          }
+        },
+        {
+          "f": 1.2,
+          "direction": "Next morning, wide and low from the front: the sky above the back wall fills with toucans, dozens of black birds with orange beaks flapping in and landing in rows on the bricks. Matías' mouth falls open. Label AL OTRO DÍA.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.95
+              }
+            ],
+            "props": [
+              {
+                "id": "gourd",
+                "kind": "mate",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -0.12,
+                    "py": 0.465,
+                    "pz": -0.25
+                  }
+                ]
+              },
+              {
+                "id": "b0",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -7.6,
+                    "py": 5,
+                    "pz": -12,
+                    "ry": -1.205,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.405,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -3.2,
+                    "dur": 0.405
+                  },
+                  {
+                    "u": 0.415,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 4.4,
+                    "py": 5.7,
+                    "pz": -12,
+                    "ry": -2.006,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.419,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -3.2,
+                    "dur": 0.419
+                  },
+                  {
+                    "u": 0.429,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b2",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -9.6,
+                    "py": 6.4,
+                    "pz": -12,
+                    "ry": -1.053,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.432,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -3.2,
+                    "dur": 0.432
+                  },
+                  {
+                    "u": 0.442,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b3",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 6.4,
+                    "py": 7.1,
+                    "pz": -12,
+                    "ry": -2.148,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.446,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -3.2,
+                    "dur": 0.446
+                  },
+                  {
+                    "u": 0.456,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b4",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -11.6,
+                    "py": 7.8,
+                    "pz": -12,
+                    "ry": -0.924,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.46,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -3.2,
+                    "dur": 0.46
+                  },
+                  {
+                    "u": 0.47,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b5",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 8.4,
+                    "py": 5,
+                    "pz": -12,
+                    "ry": -2.268,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.474,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -3.2,
+                    "dur": 0.474
+                  },
+                  {
+                    "u": 0.484,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b6",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -6.8,
+                    "py": 5.7,
+                    "pz": -13.5,
+                    "ry": -1.096,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.488,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -2.45,
+                    "dur": 0.488
+                  },
+                  {
+                    "u": 0.498,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b7",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 5.2,
+                    "py": 6.4,
+                    "pz": -13.5,
+                    "ry": -2.128,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.501,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -2.45,
+                    "dur": 0.501
+                  },
+                  {
+                    "u": 0.511,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b8",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -8.8,
+                    "py": 7.1,
+                    "pz": -13.5,
+                    "ry": -0.919,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.515,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -2.45,
+                    "dur": 0.515
+                  },
+                  {
+                    "u": 0.525,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b9",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 7.2,
+                    "py": 7.8,
+                    "pz": -13.5,
+                    "ry": -2.288,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.529,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -2.45,
+                    "dur": 0.529
+                  },
+                  {
+                    "u": 0.539,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b10",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -10.8,
+                    "py": 5,
+                    "pz": -13.5,
+                    "ry": -0.779,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.543,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -2.45,
+                    "dur": 0.543
+                  },
+                  {
+                    "u": 0.553,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b11",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 9.2,
+                    "py": 5.7,
+                    "pz": -13.5,
+                    "ry": -2.414,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.556,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -2.45,
+                    "dur": 0.556
+                  },
+                  {
+                    "u": 0.566,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b12",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -6,
+                    "py": 6.4,
+                    "pz": -15,
+                    "ry": -0.909,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.57,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -1.7,
+                    "dur": 0.57
+                  },
+                  {
+                    "u": 0.58,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b13",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 6,
+                    "py": 7.1,
+                    "pz": -15,
+                    "ry": -2.328,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.584,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -1.7,
+                    "dur": 0.584
+                  },
+                  {
+                    "u": 0.594,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b14",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -8,
+                    "py": 7.8,
+                    "pz": -15,
+                    "ry": -0.712,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.598,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -1.7,
+                    "dur": 0.598
+                  },
+                  {
+                    "u": 0.608,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b15",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 8,
+                    "py": 5,
+                    "pz": -15,
+                    "ry": -2.495,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.611,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -1.7,
+                    "dur": 0.611
+                  },
+                  {
+                    "u": 0.621,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b16",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -10,
+                    "py": 5.7,
+                    "pz": -15,
+                    "ry": -0.577,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.625,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -1.7,
+                    "dur": 0.625
+                  },
+                  {
+                    "u": 0.635,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b17",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 10,
+                    "py": 6.4,
+                    "pz": -15,
+                    "ry": -2.611,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.639,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -1.7,
+                    "dur": 0.639
+                  },
+                  {
+                    "u": 0.649,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b18",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -5.2,
+                    "py": 7.1,
+                    "pz": -16.5,
+                    "ry": -0.555,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.653,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -0.95,
+                    "dur": 0.653
+                  },
+                  {
+                    "u": 0.663,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b19",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 6.8,
+                    "py": 7.8,
+                    "pz": -16.5,
+                    "ry": -2.669,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.666,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -0.95,
+                    "dur": 0.666
+                  },
+                  {
+                    "u": 0.676,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b20",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -7.2,
+                    "py": 5,
+                    "pz": -16.5,
+                    "ry": -0.395,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.68,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -0.95,
+                    "dur": 0.68
+                  },
+                  {
+                    "u": 0.69,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b21",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 8.8,
+                    "py": 5.7,
+                    "pz": -16.5,
+                    "ry": -2.792,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.694,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -0.95,
+                    "dur": 0.694
+                  },
+                  {
+                    "u": 0.704,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b22",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -9.2,
+                    "py": 6.4,
+                    "pz": -16.5,
+                    "ry": -0.304,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.708,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -0.95,
+                    "dur": 0.708
+                  },
+                  {
+                    "u": 0.718,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b23",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 10.8,
+                    "py": 7.1,
+                    "pz": -16.5,
+                    "ry": -2.865,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.721,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -0.95,
+                    "dur": 0.721
+                  },
+                  {
+                    "u": 0.731,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b24",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -4.4,
+                    "py": 7.8,
+                    "pz": -18,
+                    "ry": 0.044,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.735,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -0.2,
+                    "dur": 0.735
+                  },
+                  {
+                    "u": 0.745,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b25",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 7.6,
+                    "py": 5,
+                    "pz": -18,
+                    "ry": 3.105,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.749,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -0.2,
+                    "dur": 0.749
+                  },
+                  {
+                    "u": 0.759,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b26",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -6.4,
+                    "py": 5.7,
+                    "pz": -18,
+                    "ry": 0.03,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.763,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -0.2,
+                    "dur": 0.763
+                  },
+                  {
+                    "u": 0.773,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b27",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 9.6,
+                    "py": 6.4,
+                    "pz": -18,
+                    "ry": 3.116,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.776,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -0.2,
+                    "dur": 0.776
+                  },
+                  {
+                    "u": 0.786,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b28",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -8.4,
+                    "py": 7.1,
+                    "pz": -18,
+                    "ry": 0.022,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.79,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -0.2,
+                    "dur": 0.79
+                  },
+                  {
+                    "u": 0.8,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b29",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 11.6,
+                    "py": 7.8,
+                    "pz": -18,
+                    "ry": 3.121,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.804,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -0.2,
+                    "dur": 0.804
+                  },
+                  {
+                    "u": 0.814,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b30",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -3.6,
+                    "py": 5,
+                    "pz": -19.5,
+                    "ry": 0.616,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.818,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": 0.55,
+                    "dur": 0.818
+                  },
+                  {
+                    "u": 0.828,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b31",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 8.4,
+                    "py": 5.7,
+                    "pz": -19.5,
+                    "ry": 2.613,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.831,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": 0.55,
+                    "dur": 0.831
+                  },
+                  {
+                    "u": 0.841,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b32",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -5.6,
+                    "py": 6.4,
+                    "pz": -19.5,
+                    "ry": 0.444,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.845,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": 0.55,
+                    "dur": 0.845
+                  },
+                  {
+                    "u": 0.855,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b33",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 10.4,
+                    "py": 7.1,
+                    "pz": -19.5,
+                    "ry": 2.747,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.859,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": 0.55,
+                    "dur": 0.859
+                  },
+                  {
+                    "u": 0.869,
+                    "fly": false,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b34",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -7.6,
+                    "py": 7.8,
+                    "pz": -19.5,
+                    "ry": 0.344,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.873,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": 0.55,
+                    "dur": 0.873
+                  },
+                  {
+                    "u": 0.883,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b35",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 12.4,
+                    "py": 5,
+                    "pz": -19.5,
+                    "ry": 2.828,
+                    "s3": 1.3,
+                    "fly": true
+                  },
+                  {
+                    "u": 0.886,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": 0.55,
+                    "dur": 0.886
+                  },
+                  {
+                    "u": 0.896,
+                    "fly": false,
+                    "peck": false
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0,
+                "type": "lib:record_scratch_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.15,
+                "type": "lib:whoosh_5"
+              },
+              {
+                "u": 0.4,
+                "type": "birds"
+              },
+              {
+                "u": 0.7,
+                "type": "lib:vine_boom_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#e9c3a0",
+                  "hair": "#2a1a10",
+                  "hairStyle": "curly",
+                  "shirt": "#f2a922",
+                  "pants": "#3b5b9a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.95,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "termo",
+                    "face": "shock",
+                    "look": "center"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.05,
+                "text": "AL OTRO DÍA",
+                "xy": [
+                  520,
+                  460
+                ]
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.6,
+                "u1": 0.8,
+                "a": 2
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 0,
+                "r": 7.5,
+                "h": 1.2,
+                "ax": 0,
+                "ay": 2.6,
+                "az": -2.5,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "a": 4,
+                "r": 7.5,
+                "h": 2.4,
+                "ay": 0.8,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Doscientos tucanes haciendo fila en tu patio,",
+      "emo": "excited",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "High wide shot: the patio is packed with toucans in neat rows on both sides of the table, all looking at the gourd; some peck the bricks impatiently. A yellow counter runs to 200 with the label TUCANES EN LA RONDA. Matías sits in the middle, tiny.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.95
+              }
+            ],
+            "props": [
+              {
+                "id": "gourd",
+                "kind": "mate",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -0.12,
+                    "py": 0.465,
+                    "pz": -0.25
+                  }
+                ]
+              },
+              {
+                "id": "b0",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -1.205,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.006,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b2",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -1.053,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b3",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.148,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b4",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -0.924,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b5",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.268,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b6",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -1.096,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b7",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.128,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b8",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -0.919,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b9",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.288,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b10",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -0.779,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b11",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.414,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b12",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.909,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b13",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.328,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b14",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.712,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b15",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.495,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b16",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.577,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b17",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.611,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b18",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.555,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b19",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.669,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b20",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.395,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b21",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.792,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b22",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.304,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b23",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.865,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b24",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 0.044,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b25",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 3.105,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b26",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 0.03,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b27",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 3.116,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b28",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 0.022,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b29",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 3.121,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b30",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 0.616,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b31",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 2.613,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b32",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 0.444,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b33",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 2.747,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b34",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 0.344,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b35",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 2.828,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "lib:cash_3",
+                "gain": 0.5
+              },
+              {
+                "u": 0.8,
+                "type": "lib:coin_2"
+              },
+              {
+                "u": 0.3,
+                "type": "birds"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#e9c3a0",
+                  "hair": "#2a1a10",
+                  "hairStyle": "curly",
+                  "shirt": "#f2a922",
+                  "pants": "#3b5b9a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.95,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "termo",
+                    "face": "worried",
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "counter": {
+              "u0": 0.1,
+              "u1": 0.8,
+              "from": 0,
+              "to": 200,
+              "label": "TUCANES EN LA RONDA"
+            },
+            "cam3": [
+              {
+                "u": 0,
+                "a": 0,
+                "r": 8,
+                "h": 6,
+                "ax": 0,
+                "ay": 0,
+                "az": -1.6,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "a": 8,
+                "r": 9,
+                "h": 7,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "en diez minutos se toman el paquete de un kilo,",
+      "emo": "tense",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Medium on Matías: sweating, he pours and pours from the termo into his gourd and holds it out, again and again; toucans peck at the table around him. A counter runs the yerba down: 1.000 g → 0 g, label YERBA. A label 10 MINUTOS pops in.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.95
+              }
+            ],
+            "props": [
+              {
+                "id": "b0",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -1.205,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.006,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b2",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -1.053,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b3",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.148,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b4",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -0.924,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b5",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.268,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b6",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -1.096,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b7",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.128,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b8",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -0.919,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b9",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.288,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b10",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -0.779,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b11",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.414,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b12",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.909,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b13",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.328,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b14",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.712,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b15",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.495,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b16",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.577,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b17",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.611,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b18",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.555,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b19",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.669,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b20",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.395,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b21",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.792,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b22",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.304,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b23",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.865,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b24",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 0.044,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b25",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 3.105,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b26",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 0.03,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b27",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 3.116,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b28",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 0.022,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b29",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -0.2,
+                    "ry": 3.121,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b30",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 0.616,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b31",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 2.613,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b32",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 0.444,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b33",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 2.747,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              },
+              {
+                "id": "b34",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 0.344,
+                    "s3": 1.3,
+                    "peck": true
+                  }
+                ]
+              },
+              {
+                "id": "b35",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": 0.55,
+                    "ry": 2.828,
+                    "s3": 1.3,
+                    "peck": false
+                  }
+                ]
+              }
+            ],
+            "fx": [
+              {
+                "kind": "stream",
+                "u0": 0.12,
+                "u1": 0.45,
+                "at": "vos.spout",
+                "to": "vos.mate",
+                "color": "#cfeeff",
+                "w": 7
+              },
+              {
+                "kind": "stream",
+                "u0": 0.57,
+                "u1": 0.9,
+                "at": "vos.spout",
+                "to": "vos.mate",
+                "color": "#cfeeff",
+                "w": 7
+              },
+              {
+                "kind": "sweat",
+                "u0": 0,
+                "u1": 1,
+                "at": "vos.head"
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.12,
+                "type": "pour"
+              },
+              {
+                "u": 0.57,
+                "type": "pour"
+              },
+              {
+                "u": 0.05,
+                "type": "lib:tik_tik_1"
+              },
+              {
+                "u": 0.9,
+                "type": "lib:disappointed_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#e9c3a0",
+                  "hair": "#2a1a10",
+                  "hairStyle": "curly",
+                  "shirt": "#f2a922",
+                  "pants": "#3b5b9a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.95,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "face": "worried",
+                    "look": "center"
+                  },
+                  {
+                    "u": 0.1,
+                    "pour": 0.6,
+                    "dur": 0.12
+                  },
+                  {
+                    "u": 0.45,
+                    "pour": 0,
+                    "dur": 0.1
+                  },
+                  {
+                    "u": 0.55,
+                    "pour": 0.6,
+                    "dur": 0.12
+                  },
+                  {
+                    "u": 0.9,
+                    "pour": 0,
+                    "dur": 0.1
+                  }
+                ]
+              }
+            ],
+            "counter": {
+              "u0": 0.05,
+              "u1": 0.9,
+              "from": 1000,
+              "to": 0,
+              "unit": " g",
+              "label": "YERBA",
+              "lin": true
+            },
+            "labels": [
+              {
+                "u0": 0.3,
+                "text": "10 MINUTOS",
+                "xy": [
+                  520,
+                  520
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "shot": "medium",
+                "a": -6,
+                "r": 3,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.35,
+                "az": 0
+              },
+              {
+                "u": 1,
+                "r": 2.6,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "y cuando no hay más, se llevan el termo volando.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1.3,
+          "direction": "The whole flock takes off at once in a storm of black wings; in the middle of them the green termo rises out of Matías' hand and flies away over the wall. Matías stands up with the empty gourd, arms reaching after it. Label CHAU TERMO.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.95
+              }
+            ],
+            "props": [
+              {
+                "id": "b0",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -1.205,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.15,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.75,
+                    "py": 6,
+                    "pz": -9,
+                    "dur": 0.85
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.006,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.158,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.25,
+                    "py": 6.8,
+                    "pz": -10,
+                    "dur": 0.842
+                  }
+                ]
+              },
+              {
+                "id": "b2",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -1.053,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.166,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.42,
+                    "py": 7.6,
+                    "pz": -11,
+                    "dur": 0.834
+                  }
+                ]
+              },
+              {
+                "id": "b3",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.148,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.174,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.58,
+                    "py": 8.4,
+                    "pz": -12,
+                    "dur": 0.826
+                  }
+                ]
+              },
+              {
+                "id": "b4",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -0.924,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.182,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.09,
+                    "py": 6,
+                    "pz": -13,
+                    "dur": 0.818
+                  }
+                ]
+              },
+              {
+                "id": "b5",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -3.2,
+                    "ry": -2.268,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.19,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.91,
+                    "py": 6.8,
+                    "pz": -9,
+                    "dur": 0.81
+                  }
+                ]
+              },
+              {
+                "id": "b6",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -1.096,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.198,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.75,
+                    "py": 7.6,
+                    "pz": -10,
+                    "dur": 0.802
+                  }
+                ]
+              },
+              {
+                "id": "b7",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.128,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.206,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.25,
+                    "py": 8.4,
+                    "pz": -11,
+                    "dur": 0.794
+                  }
+                ]
+              },
+              {
+                "id": "b8",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -0.919,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.214,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.42,
+                    "py": 6,
+                    "pz": -12,
+                    "dur": 0.786
+                  }
+                ]
+              },
+              {
+                "id": "b9",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.288,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.222,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.58,
+                    "py": 6.8,
+                    "pz": -13,
+                    "dur": 0.778
+                  }
+                ]
+              },
+              {
+                "id": "b10",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -0.779,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.23,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.09,
+                    "py": 7.6,
+                    "pz": -9,
+                    "dur": 0.77
+                  }
+                ]
+              },
+              {
+                "id": "b11",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -2.45,
+                    "ry": -2.414,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.238,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.91,
+                    "py": 8.4,
+                    "pz": -10,
+                    "dur": 0.762
+                  }
+                ]
+              },
+              {
+                "id": "b12",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.909,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.246,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.75,
+                    "py": 6,
+                    "pz": -11,
+                    "dur": 0.754
+                  }
+                ]
+              },
+              {
+                "id": "b13",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.328,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.254,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.25,
+                    "py": 6.8,
+                    "pz": -12,
+                    "dur": 0.746
+                  }
+                ]
+              },
+              {
+                "id": "b14",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.712,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.262,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.42,
+                    "py": 7.6,
+                    "pz": -13,
+                    "dur": 0.738
+                  }
+                ]
+              },
+              {
+                "id": "b15",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.495,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.27,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.58,
+                    "py": 8.4,
+                    "pz": -9,
+                    "dur": 0.73
+                  }
+                ]
+              },
+              {
+                "id": "b16",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -0.577,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.278,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.09,
+                    "py": 6,
+                    "pz": -10,
+                    "dur": 0.722
+                  }
+                ]
+              },
+              {
+                "id": "b17",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -1.7,
+                    "ry": -2.611,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.286,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.91,
+                    "py": 6.8,
+                    "pz": -11,
+                    "dur": 0.714
+                  }
+                ]
+              },
+              {
+                "id": "b18",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.25,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.555,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.294,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.75,
+                    "py": 7.6,
+                    "pz": -12,
+                    "dur": 0.706
+                  }
+                ]
+              },
+              {
+                "id": "b19",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.25,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.669,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.302,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.25,
+                    "py": 8.4,
+                    "pz": -13,
+                    "dur": 0.698
+                  }
+                ]
+              },
+              {
+                "id": "b20",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.8,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.395,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.31,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.42,
+                    "py": 6,
+                    "pz": -9,
+                    "dur": 0.69
+                  }
+                ]
+              },
+              {
+                "id": "b21",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.8,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.792,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.318,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.58,
+                    "py": 6.8,
+                    "pz": -10,
+                    "dur": 0.682
+                  }
+                ]
+              },
+              {
+                "id": "b22",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -2.35,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -0.304,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.326,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 0.09,
+                    "py": 7.6,
+                    "pz": -11,
+                    "dur": 0.674
+                  }
+                ]
+              },
+              {
+                "id": "b23",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.35,
+                    "py": 0,
+                    "pz": -0.95,
+                    "ry": -2.865,
+                    "s3": 1.3
+                  },
+                  {
+                    "u": 0.334,
+                    "fly": true,
+                    "ry": 1.5707963267948966
+                  },
+                  {
+                    "u": 1,
+                    "px": 2.91,
+                    "py": 8.4,
+                    "pz": -12,
+                    "dur": 0.666
+                  }
+                ]
+              },
+              {
+                "id": "termo",
+                "kind": "termo",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -0.25,
+                    "py": 0.62,
+                    "pz": -0.8
+                  },
+                  {
+                    "u": 0.25,
+                    "px": -0.25,
+                    "py": 0.62,
+                    "pz": -0.8
+                  },
+                  {
+                    "u": 1,
+                    "px": 1.2,
+                    "py": 6,
+                    "pz": -9,
+                    "rot": 0.6,
+                    "dur": 0.75
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.15,
+                "type": "lib:whoosh_5"
+              },
+              {
+                "u": 0.25,
+                "type": "birds"
+              },
+              {
+                "u": 0.5,
+                "type": "lib:faah_1",
+                "gain": 0.7
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#e9c3a0",
+                  "hair": "#2a1a10",
+                  "hairStyle": "curly",
+                  "shirt": "#f2a922",
+                  "pants": "#3b5b9a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.95,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "face": "shock",
+                    "look": "center",
+                    "mateEmpty": true
+                  },
+                  {
+                    "u": 0.5,
+                    "face": "cry"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.45,
+                "text": "CHAU TERMO",
+                "xy": [
+                  520,
+                  540
+                ],
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 0,
+                "r": 5.5,
+                "h": 1.2,
+                "ax": 0,
+                "ay": 1.4,
+                "az": -1.5,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "ay": 3.2,
+                "h": 1.6,
+                "r": 6.5,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Seguime para más datos de mate.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Close on Matías alone in the empty patio, crying, holding the empty gourd; the first toucan sits on top of his head and pecks his curls. Labels SIN YERBA, SIN TERMO, CON TUCÁN stack beside him. Slow push-in.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.95
+              }
+            ],
+            "props": [
+              {
+                "id": "tucan",
+                "kind": "bird",
+                "keys": [
+                  {
+                    "u": 0,
+                    "at": "vos.head",
+                    "dy": -95,
+                    "ry": -1.0471975511965976,
+                    "s3": 1.1,
+                    "peck": true
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.02,
+                "type": "lib:record_scratch_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.3,
+                "type": "lib:pop_1"
+              },
+              {
+                "u": 0.6,
+                "type": "lib:bruh_1",
+                "gain": 0.7
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#e9c3a0",
+                  "hair": "#2a1a10",
+                  "hairStyle": "curly",
+                  "shirt": "#f2a922",
+                  "pants": "#3b5b9a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.95,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "face": "cry",
+                    "look": "cam",
+                    "mateEmpty": true
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.05,
+                "text": "SIN YERBA",
+                "xy": [
+                  520,
+                  560
+                ]
+              },
+              {
+                "u0": 0.12,
+                "text": "SIN TERMO",
+                "xy": [
+                  520,
+                  660
+                ]
+              },
+              {
+                "u0": 0.19,
+                "text": "CON TUCÁN",
+                "xy": [
+                  520,
+                  760
+                ],
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "shot": "medium",
+                "a": 4,
+                "r": 3,
+                "h": 0.1,
+                "ax": 0,
+                "ay": -0.2,
+                "az": 0
+              },
+              {
+                "u": 1,
+                "r": 2.5,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

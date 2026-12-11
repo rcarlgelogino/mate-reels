@@ -1,12 +1,12 @@
 {
- "read": "2026-12-11T16:16:29.130Z",
+ "read": "2026-12-11T23:16:45.638Z",
  "insights": true,
  "reels": [
   {
-   "id": "17993648547082519",
-   "posted": "2026-12-11T16:14:39+0000",
-   "link": "https://www.instagram.com/reel/Dg0IfvOh6gh/",
-   "title": "¿Cebarías con lava volcánica? 🌋🧉 Seguime para más datos de mate.",
+   "id": "17964418686266184",
+   "posted": "2026-12-11T23:14:52+0000",
+   "link": "https://www.instagram.com/reel/Dg04nLlI-qo/",
+   "title": "¿Se puede tomar mate en medio de un F5? 🌪️🧉 Seguime para más datos de mate.",
    "likes": 0,
    "comments": 0,
    "reach": 0,
@@ -18,19 +18,34 @@
    "ig_reels_video_view_total_time": 0
   },
   {
+   "id": "17993648547082519",
+   "posted": "2026-12-11T16:14:39+0000",
+   "link": "https://www.instagram.com/reel/Dg0IfvOh6gh/",
+   "title": "¿Cebarías con lava volcánica? 🌋🧉 Seguime para más datos de mate.",
+   "likes": 63,
+   "comments": 0,
+   "reach": 1159,
+   "views": 1413,
+   "saved": 0,
+   "shares": 15,
+   "total_interactions": 81,
+   "ig_reels_avg_watch_time": 12202,
+   "ig_reels_video_view_total_time": 14581464
+  },
+  {
    "id": "18121766669011349",
    "posted": "2026-12-10T23:18:49+0000",
    "link": "https://www.instagram.com/reel/DgyUQWOMSzw/",
    "title": "¿Sabías que si te cruza el tornado de Moore se complica seguir la ronda? 🌪️🧉 Seguime par",
-   "likes": 60,
+   "likes": 61,
    "comments": 0,
-   "reach": 1051,
-   "views": 1281,
+   "reach": 1054,
+   "views": 1290,
    "saved": 0,
    "shares": 6,
-   "total_interactions": 66,
-   "ig_reels_avg_watch_time": 11355,
-   "ig_reels_video_view_total_time": 12184952
+   "total_interactions": 67,
+   "ig_reels_avg_watch_time": 11361,
+   "ig_reels_video_view_total_time": 12269900
   },
   {
    "id": "18126144221317045",
@@ -39,13 +54,13 @@
    "title": "¿Sabías que para cebar mate lo recomendable es agua caliente y no lava de volcán? 🌋🧉 Seg",
    "likes": 77,
    "comments": 0,
-   "reach": 1374,
-   "views": 1683,
+   "reach": 1376,
+   "views": 1685,
    "saved": 1,
    "shares": 12,
    "total_interactions": 91,
-   "ig_reels_avg_watch_time": 12240,
-   "ig_reels_video_view_total_time": 16842979
+   "ig_reels_avg_watch_time": 12234,
+   "ig_reels_video_view_total_time": 16871229
   },
   {
    "id": "17875966566648312",
@@ -69,13 +84,13 @@
    "title": "¿Sabías que para cebar mate lo recomendable es agua caliente y no petróleo de Vaca Muerta?",
    "likes": 58,
    "comments": 0,
-   "reach": 1312,
-   "views": 1654,
+   "reach": 1314,
+   "views": 1658,
    "saved": 1,
    "shares": 9,
    "total_interactions": 70,
-   "ig_reels_avg_watch_time": 13500,
-   "ig_reels_video_view_total_time": 18063957
+   "ig_reels_avg_watch_time": 13487,
+   "ig_reels_video_view_total_time": 18087273
   },
   {
    "id": "18650635396000094",
@@ -159,13 +174,13 @@
    "title": "¿Sabías que si le cebás un mate con canela a tu vecina, le estás declarando tu amor? 🧉❤️",
    "likes": 176,
    "comments": 2,
-   "reach": 2811,
-   "views": 3694,
+   "reach": 2815,
+   "views": 3700,
    "saved": 39,
    "shares": 31,
    "total_interactions": 256,
    "ig_reels_avg_watch_time": 15730,
-   "ig_reels_video_view_total_time": 44738181
+   "ig_reels_video_view_total_time": 44817372
   },
   {
    "id": "17916380640487288",
@@ -204,13 +219,13 @@
    "title": "¿Sabías que para cargar el mate lo recomendable es llenarlo hasta dos tercios con yerba y ",
    "likes": 105,
    "comments": 2,
-   "reach": 1573,
-   "views": 2015,
+   "reach": 1575,
+   "views": 2016,
    "saved": 2,
    "shares": 12,
    "total_interactions": 126,
-   "ig_reels_avg_watch_time": 15720,
-   "ig_reels_video_view_total_time": 25089805
+   "ig_reels_avg_watch_time": 15717,
+   "ig_reels_video_view_total_time": 25101098
   },
   {
    "id": "18113522579261965",
@@ -592,15 +607,15 @@
    "posted": "2026-11-27T18:01:55+0000",
    "link": "https://www.instagram.com/reel/DgQRpU2MoNg/",
    "title": "Sabias esto?",
-   "likes": 1846,
+   "likes": 1848,
    "comments": 6,
    "reach": 36747,
-   "views": 56784,
+   "views": 56798,
    "saved": 94,
    "shares": 278,
-   "total_interactions": 2291,
+   "total_interactions": 2293,
    "ig_reels_avg_watch_time": 22215,
-   "ig_reels_video_view_total_time": 820804506
+   "ig_reels_video_view_total_time": 820996980
   },
   {
    "id": "17910038781598274",
@@ -712,15 +727,15 @@
    "posted": "2026-11-26T00:22:46+0000",
    "link": "https://www.instagram.com/reel/DgLzl1DPSyL/",
    "title": "Sabias esto?",
-   "likes": 8289,
+   "likes": 8301,
    "comments": 27,
-   "reach": 73954,
-   "views": 96545,
+   "reach": 73965,
+   "views": 96661,
    "saved": 377,
-   "shares": 4977,
-   "total_interactions": 14076,
-   "ig_reels_avg_watch_time": 14146,
-   "ig_reels_video_view_total_time": 1071985251
+   "shares": 4996,
+   "total_interactions": 14108,
+   "ig_reels_avg_watch_time": 14147,
+   "ig_reels_video_view_total_time": 1073318914
   },
   {
    "id": "18034881284681303",
@@ -772,13 +787,13 @@
    "posted": "2026-11-25T11:14:29+0000",
    "link": "https://www.instagram.com/reel/DgKZceETWxU/",
    "title": "Si tu mate tiene olor a detergente, no lo laves más así 🧉",
-   "likes": 42,
+   "likes": 41,
    "comments": 0,
    "reach": 1119,
    "views": 1311,
    "saved": 2,
    "shares": 0,
-   "total_interactions": 44,
+   "total_interactions": 43,
    "ig_reels_avg_watch_time": 14048,
    "ig_reels_video_view_total_time": 15663882
   },
@@ -886,21 +901,6 @@
    "total_interactions": 96,
    "ig_reels_avg_watch_time": 19160,
    "ig_reels_video_view_total_time": 30331847
-  },
-  {
-   "id": "18077056313759283",
-   "posted": "2026-11-22T16:15:45+0000",
-   "link": "https://www.instagram.com/reel/DgDNgzNCPC0/",
-   "title": "Si te pasaron la yerba en una bolsa de nylon, sos de acá 🧉",
-   "likes": 50,
-   "comments": 0,
-   "reach": 1584,
-   "views": 1868,
-   "saved": 4,
-   "shares": 1,
-   "total_interactions": 55,
-   "ig_reels_avg_watch_time": 18794,
-   "ig_reels_video_view_total_time": 29808640
   }
  ]
 }

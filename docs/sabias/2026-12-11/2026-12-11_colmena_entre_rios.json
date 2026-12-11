@@ -1,0 +1,1438 @@
+{
+  "id": "2026-12-11_colmena_entre_rios",
+  "title": "Endulzar el mate con una colmena",
+  "thumb": {
+    "lines": [
+      "MATE CON MIEL",
+      "DE UNA COLMENA ENTERA"
+    ]
+  },
+  "caption": "¿Sabías que para endulzar el mate lo recomendable es una cucharadita de miel y no una colmena entera de Entre Ríos? 🧉🍯🐝\nSeguime para más datos de mate.",
+  "hashtags": [
+    "#mate",
+    "#datoscuriosos",
+    "#argentina",
+    "#humor",
+    "#sabiasque"
+  ],
+  "story": {
+    "logline": "A \"did you know\" gag: you sweeten mate with a teaspoon of honey, not with a whole Entre Ríos beehive; the termo pours honey and 50,000 bees, each bee makes only 1/12 of a teaspoon in its life, so twelve bee lives go down in three sips; the bees take revenge: no yerba, no bombilla, a stung tongue.",
+    "timeline": [
+      "One morning in the kitchen; one continuous moment."
+    ],
+    "links": [
+      "1 normal honey -> 2 the termo now holds a whole hive: honey and bees",
+      "2 -> 3 how many bees (counter)",
+      "3 -> 4 how little honey each makes",
+      "4 -> 5 twelve lives in three sips",
+      "5 -> 6 the bees take revenge in three steps",
+      "6 -> 7 call to action"
+    ],
+    "objects": [
+      "termo: left hand throughout, pours honey 1-4",
+      "mate: right hand; yerba blown out (6a), bombilla flown away (6b)"
+    ],
+    "facts": [
+      "A strong beehive holds about 50,000 bees in summer.",
+      "A worker bee makes about 1/12 of a teaspoon of honey in its lifetime (National Honey Board).",
+      "Entre Ríos is one of the main honey-producing provinces of Argentina.",
+      "A bee sting on the tongue makes it swell."
+    ],
+    "places": {
+      "casita": "the dollhouse kitchen on a lawn"
+    }
+  },
+  "cast": {
+    "vos": "Tomás, about 25, short dark hair, light blue shirt, beige trousers"
+  },
+  "segments": [
+    {
+      "text": "¿Sabías que para endulzar el mate lo recomendable es una cucharadita de miel,",
+      "emo": "neutral",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Wide dollhouse kitchen in the morning sun: Tomás (short dark hair, light blue shirt) sits at the table, green termo in the left hand, gourd in the right. A thin golden thread of honey drips into the gourd. Label 1 CUCHARADITA DE MIEL pops in over the gourd. Camera high front, slow push-in.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "stream",
+                "u0": 0.25,
+                "u1": 0.8,
+                "at": "vos.spout",
+                "to": "vos.mate",
+                "color": "#f0a41e",
+                "glow": "#ffb02a",
+                "w": 4
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.25,
+                "type": "pour"
+              },
+              {
+                "u": 0.35,
+                "type": "lib:pop_1"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "happy",
+                    "look": "cam"
+                  },
+                  {
+                    "u": 0.2,
+                    "pour": 0.5,
+                    "dur": 0.12
+                  },
+                  {
+                    "u": 0.8,
+                    "pour": 0,
+                    "dur": 0.1
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.35,
+                "text": "1 CUCHARADITA DE MIEL",
+                "at": "vos.mate",
+                "dy": -150
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 6,
+                "r": 4.8,
+                "h": 2.6,
+                "ax": 0,
+                "ay": 0.7,
+                "az": -0.6,
+                "shot": "wide"
+              },
+              {
+                "u": 0.5,
+                "a": 6,
+                "r": 4.8,
+                "h": 2.6
+              },
+              {
+                "u": 1,
+                "r": 4,
+                "h": 2.2,
+                "dur": 0.5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "y no una colmena entera de Entre Ríos, con abejas y todo?",
+      "emo": "surprised",
+      "shots": [
+        {
+          "f": 0.9,
+          "direction": "Insert on the termo: the label COLMENA · ENTRE RÍOS slams onto it, and now a thick golden river of honey glugs out of the spout into the gourd. Tomás looks down, surprised.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "stream",
+                "u0": 0,
+                "u1": 1,
+                "at": "vos.spout",
+                "to": "vos.mate",
+                "color": "#f0a41e",
+                "glow": "#ffb02a",
+                "w": 12
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.15,
+                "type": "lib:vine_boom_1",
+                "gain": 0.7
+              },
+              {
+                "u": 0.4,
+                "type": "pour"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "surprised",
+                    "look": "center",
+                    "pour": 0.6
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.15,
+                "text": "COLMENA · ENTRE RÍOS",
+                "at": "vos.spout",
+                "dy": -80,
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.mate",
+                "shot": "insert",
+                "a": 10,
+                "r": 1.8,
+                "h": 0.35,
+                "ax": 0,
+                "ay": 0.2,
+                "az": 0
+              },
+              {
+                "u": 1,
+                "r": 1.5,
+                "dur": 1
+              }
+            ]
+          }
+        },
+        {
+          "f": 0.9,
+          "direction": "Same insert, wider: with the honey, a cloud of yellow-and-black bees tumbles out of the termo and swarms around the gourd. Buzzing. Tomás' eyes go wide.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "stream",
+                "u0": 0,
+                "u1": 1,
+                "at": "vos.spout",
+                "to": "vos.mate",
+                "color": "#f0a41e",
+                "glow": "#ffb02a",
+                "w": 12
+              },
+              {
+                "kind": "burst",
+                "u0": 0.1,
+                "u1": 1,
+                "at": "vos.spout",
+                "n": 30,
+                "speed": 0.8,
+                "secs": 1.4,
+                "colors": [
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0,
+                  0.6,
+                  0.6
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "buzz"
+              },
+              {
+                "u": 0.5,
+                "type": "buzz"
+              },
+              {
+                "u": 0.3,
+                "type": "lib:huh_cat_1",
+                "gain": 0.5
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "shock",
+                    "look": "center",
+                    "pour": 0.6
+                  }
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "shot": "medium",
+                "a": 6,
+                "r": 3,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.35,
+                "az": 0
+              },
+              {
+                "u": 1,
+                "r": 2.7,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Una colmena tiene cincuenta mil abejas,",
+      "emo": "neutral",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Wide and high: bees keep pouring out of the termo with the honey and fill the whole kitchen in a buzzing cloud. A yellow counter runs 0 → 50.000 with the label ABEJAS. Tomás sits frozen with the termo still pouring.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "stream",
+                "u0": 0,
+                "u1": 1,
+                "at": "vos.spout",
+                "to": "vos.mate",
+                "color": "#f0a41e",
+                "glow": "#ffb02a",
+                "w": 12
+              },
+              {
+                "kind": "burst",
+                "u0": 0,
+                "u1": 0.5,
+                "at": "vos.spout",
+                "n": 50,
+                "speed": 1.4,
+                "secs": 1.4,
+                "colors": [
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0.8
+                ]
+              },
+              {
+                "kind": "burst",
+                "u0": 0.45,
+                "u1": 1,
+                "at": "vos.spout",
+                "n": 60,
+                "speed": 1.6,
+                "secs": 1.4,
+                "colors": [
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0.4,
+                  1,
+                  0.6
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "buzz"
+              },
+              {
+                "u": 0.1,
+                "type": "lib:cash_3",
+                "gain": 0.5
+              },
+              {
+                "u": 0.5,
+                "type": "buzz"
+              },
+              {
+                "u": 0.85,
+                "type": "lib:coin_2"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "worried",
+                    "look": "center",
+                    "pour": 0.6
+                  }
+                ]
+              }
+            ],
+            "counter": {
+              "u0": 0.1,
+              "u1": 0.85,
+              "from": 0,
+              "to": 50000,
+              "label": "ABEJAS"
+            },
+            "cam3": [
+              {
+                "u": 0,
+                "a": 16,
+                "r": 6.5,
+                "h": 3.4,
+                "ax": 0,
+                "ay": 0.8,
+                "az": -0.6,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "a": 12,
+                "r": 5.6,
+                "h": 3,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "y cada una, en toda su vida, hace una doceava parte de una cucharadita.",
+      "emo": "neutral",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Insert on the gourd: one single drop of honey falls from the termo onto the yerba, tiny. Label 1/12 DE CUCHARADITA, then a second label TODA SU VIDA. Camera close, slight push-in.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "drops",
+                "u0": 0.1,
+                "u1": 1,
+                "at": "vos.spout",
+                "n": 2,
+                "color": "#f0a41e",
+                "size": 0.025,
+                "fall": 80
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.2,
+                "type": "lib:pop_2"
+              },
+              {
+                "u": 0.6,
+                "type": "lib:tik_tik_1"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "confused",
+                    "look": "center",
+                    "pour": 0.4
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.2,
+                "text": "1/12 DE CUCHARADITA",
+                "at": "vos.mate",
+                "dy": -170,
+                "big": true
+              },
+              {
+                "u0": 0.6,
+                "text": "TODA SU VIDA",
+                "at": "vos.mate",
+                "dy": -90
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.mate",
+                "shot": "insert",
+                "a": -8,
+                "r": 1.5,
+                "h": 0.3,
+                "ax": 0,
+                "ay": 0.15,
+                "az": 0
+              },
+              {
+                "u": 1,
+                "r": 1.3,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Doce abejas trabajan toda la vida para tu mate, y te lo tomás en tres sorbos.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Medium: twelve bees hover in a little line over the gourd; counter shows 12 ABEJAS · TODA LA VIDA. Tomás, happy again, lifts the gourd and drinks.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "burst",
+                "u0": 0,
+                "u1": 1,
+                "at": "vos.mate",
+                "n": 12,
+                "speed": 0.3,
+                "secs": 1.4,
+                "colors": [
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0,
+                  0.4,
+                  0.3
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "buzz"
+              },
+              {
+                "u": 0.4,
+                "type": "lib:coin_2"
+              },
+              {
+                "u": 0.6,
+                "type": "suck"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "happy",
+                    "look": "cam"
+                  },
+                  {
+                    "u": 0.55,
+                    "act": "drink",
+                    "face": "sip",
+                    "look": "center"
+                  }
+                ]
+              }
+            ],
+            "counter": {
+              "u0": 0.05,
+              "u1": 0.4,
+              "from": 0,
+              "to": 12,
+              "label": "ABEJAS · TODA LA VIDA",
+              "lin": true
+            },
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "shot": "medium",
+                "a": 4,
+                "r": 3,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.35,
+                "az": 0
+              },
+              {
+                "u": 0.5,
+                "r": 3
+              },
+              {
+                "u": 1,
+                "r": 2.6,
+                "dur": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "f": 0.9,
+          "direction": "Close on Tomás sipping: a label pops in at the bombilla for every sip, 1, 2, 3. The twelve bees stop in the air and stare at him.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "burst",
+                "u0": 0,
+                "u1": 1,
+                "at": "vos.head",
+                "n": 12,
+                "speed": 0.3,
+                "secs": 1.4,
+                "colors": [
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0,
+                  0.3,
+                  0.3
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "suck"
+              },
+              {
+                "u": 0.4,
+                "type": "suck"
+              },
+              {
+                "u": 0.7,
+                "type": "suck"
+              },
+              {
+                "u": 0.9,
+                "type": "lib:record_scratch_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "sip",
+                    "look": "center",
+                    "act": "drink"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.1,
+                "text": "SORBO 1",
+                "at": "vos.mouth",
+                "dy": -120
+              },
+              {
+                "u0": 0.4,
+                "text": "SORBO 2",
+                "at": "vos.mouth",
+                "dy": -170
+              },
+              {
+                "u0": 0.7,
+                "text": "SORBO 3",
+                "at": "vos.mouth",
+                "dy": -220,
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "shot": "close",
+                "a": 0,
+                "r": 2.3,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.1,
+                "az": 0
+              },
+              {
+                "u": 1,
+                "r": 2,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Lo más probable es que te quedes sin yerba, sin bombilla y con la lengua como un chorizo.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 0.9,
+          "direction": "The angry bees dive into the gourd and burst back out carrying the yerba: green flakes and bees explode upwards. Label SIN YERBA. Small shake.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "burst",
+                "u0": 0.25,
+                "u1": 1,
+                "at": "vos.mate",
+                "n": 60,
+                "speed": 1.4,
+                "secs": 1.3,
+                "colors": [
+                  "#4f8a2a",
+                  "#6aa83a",
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0,
+                  1.3,
+                  0.6
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.2,
+                "type": "buzz"
+              },
+              {
+                "u": 0.25,
+                "type": "lib:explosion_2",
+                "gain": 0.5
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "shock",
+                    "look": "center"
+                  },
+                  {
+                    "u": 0.3,
+                    "mateEmpty": true
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.3,
+                "text": "SIN YERBA",
+                "at": "vos.head",
+                "dy": -150
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.25,
+                "u1": 0.45,
+                "a": 3
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 4,
+                "r": 3.6,
+                "h": 1.4,
+                "ax": 0,
+                "ay": 0.6,
+                "az": -0.6,
+                "shot": "full"
+              }
+            ]
+          }
+        },
+        {
+          "f": 0.8,
+          "direction": "The bees lift the bombilla out of the gourd and fly it away into the sky like a rocket with a trail. Tomás looks up. Label SIN BOMBILLA.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "rocket",
+                "u0": 0.1,
+                "u1": 1,
+                "at": "vos.mate",
+                "h": 9
+              },
+              {
+                "kind": "burst",
+                "u0": 0.1,
+                "u1": 1,
+                "at": "vos.mate",
+                "n": 20,
+                "speed": 1.6,
+                "secs": 1.4,
+                "colors": [
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "lib:whoosh_5"
+              },
+              {
+                "u": 0.15,
+                "type": "buzz"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "surprised",
+                    "look": null,
+                    "mateEmpty": true
+                  },
+                  {
+                    "u": 0.1,
+                    "mateNoBomb": true
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.25,
+                "text": "SIN BOMBILLA",
+                "xy": [
+                  520,
+                  700
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 4,
+                "r": 5.5,
+                "h": 1.3,
+                "ax": 0,
+                "ay": 1.4,
+                "az": -0.6
+              },
+              {
+                "u": 1,
+                "ay": 4.5,
+                "h": 2,
+                "dur": 1
+              }
+            ]
+          }
+        },
+        {
+          "f": 1.1,
+          "direction": "Close: the last bee stings Tomás right on the tongue. His face turns red, tongue out, he jumps and shakes. Label LENGUA COMO UN CHORIZO.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "burst",
+                "u0": 0,
+                "u1": 0.35,
+                "at": "vos.mouth",
+                "n": 4,
+                "speed": 0.3,
+                "secs": 1.4,
+                "colors": [
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0,
+                  0.2,
+                  0.5
+                ]
+              },
+              {
+                "kind": "stars",
+                "u0": 0.35,
+                "u1": 1,
+                "at": "vos.head"
+              },
+              {
+                "kind": "sweat",
+                "u0": 0.4,
+                "u1": 1,
+                "at": "vos.head"
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "buzz"
+              },
+              {
+                "u": 0.35,
+                "type": "lib:faah_1",
+                "gain": 0.8
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "surprised",
+                    "look": "center",
+                    "mateEmpty": true,
+                    "mateNoBomb": true
+                  },
+                  {
+                    "u": 0.35,
+                    "face": "rage",
+                    "jump": 0.05
+                  },
+                  {
+                    "u": 0.6,
+                    "face": "disgusted"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.4,
+                "text": "LENGUA COMO UN CHORIZO",
+                "at": "vos.head",
+                "dy": -160,
+                "big": true
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.35,
+                "u1": 0.6,
+                "a": 4
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "shot": "close",
+                "a": 0,
+                "r": 2.2,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.1,
+                "az": 0
+              },
+              {
+                "u": 0.35,
+                "r": 2.2
+              },
+              {
+                "u": 0.6,
+                "r": 1.8,
+                "dur": 0.25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Seguime para más datos de mate.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Tomás sits sticky with honey, tongue out, a few bees circling his head, the empty gourd in his hand. Three labels around him: SIN YERBA, SIN BOMBILLA, LENGUA CHORIZO. Slow push-in, then hold.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "burst",
+                "u0": 0,
+                "u1": 1,
+                "at": "vos.head",
+                "n": 8,
+                "speed": 0.3,
+                "secs": 1.4,
+                "colors": [
+                  "#ffc61a",
+                  "#1c1c1c",
+                  "#ffd84a",
+                  "#1c1c1c"
+                ],
+                "dir": [
+                  0,
+                  0.3,
+                  0.3
+                ]
+              },
+              {
+                "kind": "drops",
+                "u0": 0,
+                "u1": 1,
+                "at": "vos.head",
+                "n": 3,
+                "color": "#f0a41e",
+                "size": 0.02,
+                "fall": 90
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.02,
+                "type": "lib:record_scratch_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.3,
+                "type": "buzz"
+              },
+              {
+                "u": 0.6,
+                "type": "lib:bruh_1",
+                "gain": 0.7
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#8fc3ea",
+                  "pants": "#d8c39a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "disgusted",
+                    "look": "cam",
+                    "mateEmpty": true,
+                    "mateNoBomb": true
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.05,
+                "text": "SIN YERBA",
+                "at": "vos.head",
+                "dy": -230
+              },
+              {
+                "u0": 0.12,
+                "text": "SIN BOMBILLA",
+                "at": "vos.L",
+                "dy": 40
+              },
+              {
+                "u0": 0.19,
+                "text": "LENGUA CHORIZO",
+                "at": "vos.R",
+                "dy": 120
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "a": -6,
+                "r": 3.4,
+                "h": 0.4,
+                "ax": 0,
+                "ay": -0.25,
+                "az": 0,
+                "shot": "medium"
+              },
+              {
+                "u": 1,
+                "r": 2.8,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

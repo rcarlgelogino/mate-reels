@@ -180,5 +180,19 @@
   "src": "gemini",
   "label": "¿Sabías que si estás tomando mate y te pasa por arriba el tornado de Moore de 2013, ya no podés seguir tomando mate?",
   "id": "tornado_moore"
+ },
+ {
+  "day": "2026-12-11",
+  "kind": "recomendable",
+  "src": "gemini",
+  "label": "¿Sabías que para cebar mate lo recomendable es usar agua a setenta y cinco grados, y no lava fresca del volcán Kilauea?",
+  "id": "lava_kilauea"
+ },
+ {
+  "day": "2026-12-11",
+  "kind": "si",
+  "src": "gemini",
+  "label": "¿Sabías que si estás tomando mate y te pasa por encima el tornado de San Justo, ya no podés seguir tomando mate?",
+  "id": "tornado_san_justo"
  }
 ]

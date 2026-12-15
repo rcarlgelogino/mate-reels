@@ -1,0 +1,1335 @@
+{
+  "id": "2026-12-15_estornudo_casamiento",
+  "title": "Estornudo en el casamiento",
+  "thumb": {
+    "lines": [
+      "NUNCA ESTORNUDES",
+      "ARRIBA DEL MATE"
+    ]
+  },
+  "caption": "¿Sabías que si estornudás arriba del mate en el casamiento de tu prima, la yerba le cae entera en el vestido blanco? 🧉🤧👰\nSeguime para más datos de mate.",
+  "hashtags": [
+    "#mate",
+    "#casamiento",
+    "#argentina",
+    "#humor",
+    "#sabiasque"
+  ],
+  "story": {
+    "logline": "Over-specific chain gag: you sneeze over your mate at cousin Sofía's wedding in Chascomús, the yerba flies like confetti onto her white dress, she turns green and red with rage, the photographer shoots, and that photo stays in the family album forever.",
+    "timeline": [
+      "A wedding party on a sunny afternoon in a family patio in Chascomús; one continuous moment."
+    ],
+    "links": [
+      "1 the situation, the sneeze builds",
+      "2 the sneeze blows the yerba out of the gourd towards Sofía",
+      "3 it lands on the white dress",
+      "4 green dress, red face",
+      "5 the flash at that exact moment",
+      "6 the photo forever, you beside her",
+      "7 call to action"
+    ],
+    "objects": [
+      "mate: Tomás' right hand; full -> empty from 2 on",
+      "dress: white until 3, green from 4"
+    ],
+    "facts": [
+      "Chascomús is a town in Buenos Aires province, by the Chascomús lagoon.",
+      "Dry yerba is light, loose flakes: a strong blow scatters it."
+    ],
+    "places": {
+      "patio": "family patio dressed for a wedding party"
+    }
+  },
+  "cast": {
+    "vos": "Tomás, about 25, short dark hair, dark suit, red scarf",
+    "sofi": "Sofía, his cousin, the bride: long white dress, brown hair in a bun"
+  },
+  "segments": [
+    {
+      "text": "¿Sabías que si estornudás arriba del mate en el casamiento de tu prima Sofía, en Chascomús,",
+      "emo": "tense",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Wide on a family patio decorated for a wedding party, sunny afternoon: you (Tomás, dark suit, red scarf) sit at the round table with a full gourd; your cousin Sofía, the bride, in a long white dress with her hair in a bun, stands beside you smiling at the camera. Labels CASAMIENTO DE SOFÍA, then CHASCOMÚS. Slow push-in.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.15,
+                "type": "lib:party_horn_1",
+                "gain": 0.5
+              },
+              {
+                "u": 0.55,
+                "type": "lib:pop_1"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "happy",
+                    "look": "cam"
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#6b3e22",
+                  "hairStyle": "bun",
+                  "shirt": "#ffffff",
+                  "dress": "#ffffff",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "love",
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.15,
+                "text": "CASAMIENTO DE SOFÍA",
+                "xy": [
+                  520,
+                  560
+                ],
+                "big": true
+              },
+              {
+                "u0": 0.55,
+                "text": "CHASCOMÚS",
+                "xy": [
+                  520,
+                  660
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": -6,
+                "r": 5.4,
+                "h": 2.2,
+                "ax": -0.4,
+                "ay": 0.7,
+                "az": -1,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "r": 4.6,
+                "h": 1.8,
+                "dur": 1
+              }
+            ]
+          }
+        },
+        {
+          "f": 1,
+          "direction": "Close on Tomás over his gourd: his nose twitches, his head tips back, eyes squeezed... a-a-a... Tense pause.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "lib:hells_kitchen_suspense_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "derp",
+                    "look": "cam"
+                  },
+                  {
+                    "u": 0.3,
+                    "face": "pain",
+                    "dur": 0.4
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#6b3e22",
+                  "hairStyle": "bun",
+                  "shirt": "#ffffff",
+                  "dress": "#ffffff",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "happy",
+                    "look": "vos"
+                  }
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "a": -10,
+                "r": 2.6,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.25,
+                "az": 0,
+                "shot": "close"
+              },
+              {
+                "u": 1,
+                "r": 2.2,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "la yerba sale volando como papel picado",
+      "emo": "excited",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "ACHÍS: Tomás bends forward over the gourd and sneezes; all the yerba blasts out of the mate in a green cloud of flakes, like confetti, straight towards Sofía. Small shake. Label ¡ACHÍS! big.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "burst",
+                "u0": 0.15,
+                "u1": 1,
+                "at": "vos.mate",
+                "n": 120,
+                "speed": 2,
+                "secs": 1.4,
+                "colors": [
+                  "#6f9a3a",
+                  "#8fb84a",
+                  "#4f7a2a"
+                ],
+                "dir": [
+                  -1.25,
+                  0.6,
+                  -0.52
+                ]
+              },
+              {
+                "kind": "puff",
+                "u0": 0.12,
+                "u1": 0.6,
+                "at": "vos.mouth",
+                "size": 0.12,
+                "n": 4
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.12,
+                "type": "lib:boom_2",
+                "gain": 0.5
+              },
+              {
+                "u": 0.14,
+                "type": "lib:whoosh_5"
+              },
+              {
+                "u": 0.4,
+                "type": "lib:party_horn_1",
+                "gain": 0.5
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "scream",
+                    "look": "center"
+                  },
+                  {
+                    "u": 0.1,
+                    "bow": 0.25,
+                    "dur": 0.08
+                  },
+                  {
+                    "u": 0.2,
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#6b3e22",
+                  "hairStyle": "bun",
+                  "shirt": "#ffffff",
+                  "dress": "#ffffff",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "happy",
+                    "look": "vos"
+                  },
+                  {
+                    "u": 0.3,
+                    "face": "surprised"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.12,
+                "text": "¡ACHÍS!",
+                "at": "vos.head",
+                "dy": -170,
+                "big": true
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.12,
+                "u1": 0.35,
+                "a": 4
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": -8,
+                "r": 4.6,
+                "h": 1.6,
+                "ax": -0.4,
+                "ay": 0.7,
+                "az": -1,
+                "shot": "two"
+              },
+              {
+                "u": 1,
+                "r": 4.1,
+                "h": 1.4,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "y le cae entera en el vestido blanco?",
+      "emo": "surprised",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Full shot on Sofía: the green flakes rain down over her, the white dress turns green in one go, even her hair bun. She freezes, mouth open. Label VESTIDO BLANCO, crossed out by VESTIDO VERDE.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "drops",
+                "u0": 0,
+                "u1": 1,
+                "at": "sofi.head",
+                "n": 10,
+                "color": "#6f9a3a",
+                "size": 0.03,
+                "fall": 140
+              },
+              {
+                "kind": "burst",
+                "u0": 0,
+                "u1": 0.6,
+                "at": "sofi.head",
+                "n": 40,
+                "speed": 0.6,
+                "secs": 1.2,
+                "colors": [
+                  "#6f9a3a",
+                  "#8fb84a",
+                  "#4f7a2a"
+                ],
+                "dir": [
+                  0,
+                  -0.6,
+                  0.2
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "lib:pop_2"
+              },
+              {
+                "u": 0.5,
+                "type": "lib:glass_crack_1",
+                "gain": 0.5
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "shock",
+                    "look": "sofi",
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#6b3e22",
+                  "hairStyle": "bun",
+                  "shirt": "#ffffff",
+                  "dress": "#ffffff",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "shock",
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.1,
+                "text": "VESTIDO BLANCO",
+                "at": "sofi.head",
+                "dy": -190
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "sofi.head",
+                "a": 92.6,
+                "r": 3.6,
+                "h": -0.3,
+                "ax": 0,
+                "ay": -0.6,
+                "az": 0,
+                "shot": "full"
+              },
+              {
+                "u": 1,
+                "r": 3.3,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Sofía queda verde de la cabeza a los pies, y roja de furia.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Same frame, now Sofía stands completely green, dress and hair, flakes still falling. Label VERDE YERBA. Beat.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "drops",
+                "u0": 0,
+                "u1": 1,
+                "at": "sofi.head",
+                "n": 4,
+                "color": "#6f9a3a",
+                "size": 0.025,
+                "fall": 120
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "lib:huh_cat_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "worried",
+                    "look": "sofi",
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#4f7a2a",
+                  "hairStyle": "bun",
+                  "shirt": "#6f9a3a",
+                  "dress": "#6f9a3a",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "derp",
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.1,
+                "text": "VERDE YERBA",
+                "at": "sofi.head",
+                "dy": -190,
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "sofi.head",
+                "a": 92.6,
+                "r": 3.3,
+                "h": -0.3,
+                "ax": 0,
+                "ay": -0.6,
+                "az": 0,
+                "shot": "full"
+              }
+            ]
+          }
+        },
+        {
+          "f": 1,
+          "direction": "Close-up punchline on Sofía: her face goes bright red with rage, steam out of her ears, she clenches her fists. Label ROJA DE FURIA. Push-in.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "smoke",
+                "u0": 0.2,
+                "u1": 1,
+                "at": "sofi.head",
+                "size": 0.35,
+                "color": "#e8e8e8"
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.25,
+                "type": "lib:vine_boom_1",
+                "gain": 0.9
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "scared",
+                    "look": "sofi",
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#4f7a2a",
+                  "hairStyle": "bun",
+                  "shirt": "#6f9a3a",
+                  "dress": "#6f9a3a",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "rage",
+                    "look": "cam"
+                  },
+                  {
+                    "u": 0.3,
+                    "jump": 0.04,
+                    "pose": "arms_up"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.25,
+                "text": "ROJA DE FURIA",
+                "at": "sofi.head",
+                "dy": -180,
+                "big": true
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.25,
+                "u1": 0.5,
+                "a": 3
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "sofi.head",
+                "a": 92.6,
+                "r": 2.6,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.15,
+                "az": 0,
+                "shot": "close"
+              },
+              {
+                "u": 0.25,
+                "r": 2.6
+              },
+              {
+                "u": 0.5,
+                "r": 2.1,
+                "dur": 0.25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Y justo en ese momento, el fotógrafo saca la foto.",
+      "emo": "tense",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Two-shot of Tomás with the empty gourd and green, furious Sofía beside him, both facing the camera: white flash, shutter click, the image freezes like a photo. Label CLIC.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.45,
+                "type": "lib:camera_shutter_1"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "scared",
+                    "look": "cam",
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#4f7a2a",
+                  "hairStyle": "bun",
+                  "shirt": "#6f9a3a",
+                  "dress": "#6f9a3a",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "rage",
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "flash": 0.45,
+            "freeze": 0.5,
+            "labels": [
+              {
+                "u0": 0.48,
+                "text": "CLIC",
+                "xy": [
+                  520,
+                  560
+                ],
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": -8,
+                "r": 4.6,
+                "h": 1.6,
+                "ax": -0.4,
+                "ay": 0.7,
+                "az": -1,
+                "shot": "two"
+              },
+              {
+                "u": 1,
+                "r": 4.1,
+                "h": 1.4,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Y esa foto queda en el álbum de la familia para siempre, con vos al costado y cara de culpa.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "The frozen photo: slow push-in on it while labels appear: ÁLBUM FAMILIAR, then PARA SIEMPRE. Sofía green and red-faced, Tomás tiny beside her.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "lib:pop_1"
+              },
+              {
+                "u": 0.5,
+                "type": "lib:undertaker_bell_1",
+                "gain": 0.5
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "scared",
+                    "look": "cam",
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#4f7a2a",
+                  "hairStyle": "bun",
+                  "shirt": "#6f9a3a",
+                  "dress": "#6f9a3a",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "rage",
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "freeze": 0,
+            "labels": [
+              {
+                "u0": 0.1,
+                "text": "ÁLBUM FAMILIAR",
+                "xy": [
+                  520,
+                  560
+                ],
+                "big": true
+              },
+              {
+                "u0": 0.5,
+                "text": "PARA SIEMPRE",
+                "xy": [
+                  520,
+                  660
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": -8,
+                "r": 4.1,
+                "h": 1.4,
+                "ax": -0.4,
+                "ay": 0.7,
+                "az": -1,
+                "shot": "two"
+              },
+              {
+                "u": 1,
+                "r": 3.6,
+                "dur": 1
+              }
+            ]
+          }
+        },
+        {
+          "f": 1,
+          "direction": "Close on Tomás in the photo: guilty face, holding up the empty gourd with no yerba in it. Label CARA DE CULPA.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "sweat",
+                "u0": 0.1,
+                "u1": 1,
+                "at": "vos.head"
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.2,
+                "type": "lib:awkward_pause_3",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "worried",
+                    "look": "cam",
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#4f7a2a",
+                  "hairStyle": "bun",
+                  "shirt": "#6f9a3a",
+                  "dress": "#6f9a3a",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "rage",
+                    "look": "vos"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.2,
+                "text": "CARA DE CULPA",
+                "at": "vos.head",
+                "dy": -170
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "vos.head",
+                "a": 0,
+                "r": 2.6,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.25,
+                "az": 0,
+                "shot": "close"
+              },
+              {
+                "u": 1,
+                "r": 2.3,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Seguime para más datos de mate.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Wide on the patio: green Sofía glares at Tomás, who sips from the empty gourd as if nothing happened; green flakes everywhere on the bricks. Slow pull back.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "drops",
+                "u0": 0,
+                "u1": 1,
+                "at": "sofi.head",
+                "n": 3,
+                "color": "#6f9a3a",
+                "size": 0.025,
+                "fall": 120
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.02,
+                "type": "lib:record_scratch_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.4,
+                "type": "suck"
+              },
+              {
+                "u": 0.7,
+                "type": "lib:bruh_1",
+                "gain": 0.7
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2f3a",
+                  "pants": "#2b2f3a",
+                  "scarf": "#d43a3a"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "sip",
+                    "look": "cam",
+                    "act": "drink",
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "sofi",
+                "look": {
+                  "skin": "#f3d2b4",
+                  "hair": "#4f7a2a",
+                  "hairStyle": "bun",
+                  "shirt": "#6f9a3a",
+                  "dress": "#6f9a3a",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 540,
+                    "face": "angry",
+                    "look": "vos"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.1,
+                "text": "NO ESTORNUDES EN EL MATE",
+                "xy": [
+                  520,
+                  560
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": -6,
+                "r": 4.4,
+                "h": 1.6,
+                "ax": -0.4,
+                "ay": 0.7,
+                "az": -1,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "r": 5.2,
+                "h": 2.1,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

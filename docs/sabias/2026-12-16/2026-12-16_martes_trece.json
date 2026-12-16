@@ -1,0 +1,1674 @@
+{
+  "id": "2026-12-16_martes_trece",
+  "title": "Martes trece y mate dado vuelta",
+  "thumb": {
+    "lines": [
+      "MARTES 13",
+      "7 AÑOS DE MATE LAVADO"
+    ]
+  },
+  "caption": "¿Sabías que si un martes 13, a las 13:13, en Bariloche, se te da vuelta el mate, tenés siete años de mate lavado? 🧉📅😭\nSeguime para más datos de mate.",
+  "hashtags": [
+    "#mate",
+    "#martes13",
+    "#bariloche",
+    "#humor",
+    "#sabiasque"
+  ],
+  "story": {
+    "logline": "An over-specific bad-luck \"did you know\": four conditions (Tuesday the 13th, 13:13, Bariloche, the gourd tips over) each get a tick, then seven years of washed-out mate until 2033; new yerba and perfect water do not help.",
+    "timeline": [
+      "A Tuesday the 13th at 13:13, one continuous moment in the kitchen in Bariloche."
+    ],
+    "links": [
+      "1 calendar -> 2 clock -> 3 town sign -> 4 the gourd tips over",
+      "4 -> 5 the curse: counter to 2033",
+      "5 -> 6/7 new yerba, still lavado",
+      "7 -> 8/9 perfect water, still lavado",
+      "9 -> 10 call to action"
+    ],
+    "objects": [
+      "termo: left hand throughout",
+      "mate: right hand; full -> spilled (4) -> refilled (6) -> lavado"
+    ],
+    "facts": [
+      "Martes trece is the traditional unlucky day in Argentina and Spain.",
+      "Bariloche is a city in Río Negro province.",
+      "2026 + 7 = 2033."
+    ],
+    "places": {
+      "casita": "the dollhouse kitchen in Bariloche: calendar and red digital clock on the back wall, a town sign on the lawn"
+    }
+  },
+  "cast": {
+    "caro": "Caro, about 30, brown ponytail, red sweater, white scarf, dark trousers"
+  },
+  "segments": [
+    {
+      "text": "¿Sabías que si un martes trece,",
+      "emo": "tense",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Wide dollhouse kitchen: Caro (brown ponytail, red sweater, white scarf) sits behind the table with termo and gourd, happy. On the back wall a calendar page says MARTES 13 in red. Camera pushes in on the calendar. Label MARTES 13 ✔.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.3,
+                "type": "lib:suspense_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.4,
+                "type": "lib:correct_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "happy",
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.4,
+                "text": "MARTES 13 ✔",
+                "xy": [
+                  520,
+                  560
+                ],
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 6,
+                "r": 4.8,
+                "h": 2.4,
+                "ax": 0,
+                "ay": 0.9,
+                "az": -1,
+                "shot": "wide"
+              },
+              {
+                "u": 0.3,
+                "r": 4.8
+              },
+              {
+                "u": 0.6,
+                "a": -10,
+                "r": 2.6,
+                "h": 0.6,
+                "ax": -1.2,
+                "ay": 1.5,
+                "az": -2.2,
+                "dur": 0.3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "a las trece y trece,",
+      "emo": "tense",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Whip to the red digital clock on the wall: 13:12 flips to 13:13. Label 13:13 ✔ joins the tick list.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:12",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  },
+                  {
+                    "u": 0.35,
+                    "text": "13:13"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.35,
+                "type": "tick"
+              },
+              {
+                "u": 0.4,
+                "type": "lib:correct_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "happy",
+                    "look": "center"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0,
+                "text": "MARTES 13 ✔",
+                "xy": [
+                  520,
+                  560
+                ]
+              },
+              {
+                "u0": 0.4,
+                "text": "13:13 ✔",
+                "xy": [
+                  520,
+                  660
+                ],
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 10,
+                "r": 2.6,
+                "h": 0.5,
+                "ax": 1.2,
+                "ay": 1.6,
+                "az": -2.2
+              },
+              {
+                "u": 1,
+                "r": 2.2,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "en Bariloche,",
+      "emo": "tense",
+      "shots": [
+        {
+          "f": 0.9,
+          "direction": "Outside on the lawn next to the kitchen: a wooden town sign BARILOCHE · RÍO NEGRO, Caro visible behind it at her table. Label BARILOCHE ✔.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.3,
+                "type": "lib:correct_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "happy",
+                    "look": "center"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0,
+                "text": "MARTES 13 ✔",
+                "xy": [
+                  520,
+                  560
+                ]
+              },
+              {
+                "u0": 0,
+                "text": "13:13 ✔",
+                "xy": [
+                  520,
+                  660
+                ]
+              },
+              {
+                "u0": 0.3,
+                "text": "BARILOCHE ✔",
+                "xy": [
+                  520,
+                  760
+                ],
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 25,
+                "r": 5.5,
+                "h": 1.2,
+                "ax": 1.8,
+                "ay": 1,
+                "az": 0,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "r": 4.8,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "se te da vuelta el mate,",
+      "emo": "surprised",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Insert on the gourd: it slips, tips over and the whole yerba falls out onto the white tablecloth in a green cloud. Caro freezes. Label MATE DADO VUELTA ✔.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [
+              {
+                "kind": "burst",
+                "u0": 0.25,
+                "u1": 1,
+                "at": "caro.mate",
+                "n": 60,
+                "speed": 0.9,
+                "secs": 1.2,
+                "colors": [
+                  "#6f8f2a",
+                  "#8aa83a",
+                  "#4f6a1e"
+                ],
+                "dir": [
+                  0,
+                  -0.6,
+                  0.6
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.25,
+                "type": "lib:body_thud_1",
+                "gain": 0.5
+              },
+              {
+                "u": 0.3,
+                "type": "rustle"
+              },
+              {
+                "u": 0.4,
+                "type": "lib:correct_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "shock",
+                    "look": null
+                  },
+                  {
+                    "u": 0.3,
+                    "mateEmpty": true,
+                    "mateNoBomb": true
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.4,
+                "text": "MATE DADO VUELTA ✔",
+                "at": "caro.mate",
+                "dy": -170,
+                "big": true
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.25,
+                "u1": 0.4,
+                "a": 3
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "caro.mate",
+                "a": 10,
+                "r": 1.9,
+                "h": 0.3,
+                "ax": 0,
+                "ay": 0.15,
+                "az": 0,
+                "shot": "insert"
+              },
+              {
+                "u": 0.3,
+                "r": 1.9
+              },
+              {
+                "u": 0.55,
+                "r": 1.6,
+                "dur": 0.25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "tenés siete años de mate lavado?",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1.2,
+          "direction": "Close on Caro: the four ticks stacked beside her, then a big yellow counter runs from 2026 to 2033 with the label MATE LAVADO HASTA. Her face drops from shock to despair. Undertaker bell.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.15,
+                "type": "lib:undertaker_bell_1",
+                "gain": 0.7
+              },
+              {
+                "u": 0.8,
+                "type": "lib:disappointed_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "shock",
+                    "look": "cam",
+                    "mateEmpty": true,
+                    "mateNoBomb": true
+                  },
+                  {
+                    "u": 0.5,
+                    "face": "sad"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0,
+                "text": "MARTES 13 ✔",
+                "xy": [
+                  520,
+                  460
+                ]
+              },
+              {
+                "u0": 0,
+                "text": "13:13 ✔",
+                "xy": [
+                  520,
+                  540
+                ]
+              },
+              {
+                "u0": 0,
+                "text": "BARILOCHE ✔",
+                "xy": [
+                  520,
+                  620
+                ]
+              },
+              {
+                "u0": 0,
+                "text": "MATE DADO VUELTA ✔",
+                "xy": [
+                  520,
+                  700
+                ]
+              }
+            ],
+            "counter": {
+              "u0": 0.15,
+              "u1": 0.8,
+              "from": 2026,
+              "to": 2033,
+              "label": "MATE LAVADO HASTA",
+              "lin": true
+            },
+            "cam3": [
+              {
+                "u": 0,
+                "on": "caro.head",
+                "a": 0,
+                "r": 3,
+                "h": -0.2,
+                "ax": 0,
+                "ay": -0.35,
+                "az": 0,
+                "shot": "medium"
+              },
+              {
+                "u": 1,
+                "r": 2.6,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Le ponés yerba nueva:",
+      "emo": "neutral",
+      "shots": [
+        {
+          "f": 0.9,
+          "direction": "Full shot: Caro tips a fresh yerba pack into the gourd, green flakes fall in, bombilla back in. Label YERBA NUEVA on the pack. Hopeful face.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [
+              {
+                "kind": "burst",
+                "u0": 0.1,
+                "u1": 0.7,
+                "at": "caro.mate",
+                "n": 25,
+                "speed": 0.3,
+                "secs": 0.8,
+                "colors": [
+                  "#6f8f2a",
+                  "#8aa83a"
+                ],
+                "dir": [
+                  0,
+                  0.5,
+                  0
+                ]
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "bag"
+              },
+              {
+                "u": 0.2,
+                "type": "lib:pop_1"
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "determined",
+                    "look": null
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.2,
+                "text": "YERBA NUEVA",
+                "at": "caro.mate",
+                "dy": -170
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 6,
+                "r": 3.6,
+                "h": 1.6,
+                "ax": 0,
+                "ay": 0.7,
+                "az": -0.75,
+                "shot": "full"
+              },
+              {
+                "u": 1,
+                "r": 3.2,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "lavado.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 0.8,
+          "direction": "Close: she sips, and her face turns disgusted, head shaking. Label LAVADO slams in.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "suck"
+              },
+              {
+                "u": 0.45,
+                "type": "lib:vine_boom_1",
+                "gain": 0.8
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "sip",
+                    "look": "center",
+                    "act": "drink"
+                  },
+                  {
+                    "u": 0.4,
+                    "act": null,
+                    "face": "disgusted",
+                    "hshake": 1,
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.45,
+                "text": "LAVADO",
+                "at": "caro.head",
+                "dy": -170,
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "caro.head",
+                "a": 0,
+                "r": 2.5,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.2,
+                "az": 0,
+                "shot": "close"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Agua justo a setenta y cinco grados:",
+      "emo": "neutral",
+      "shots": [
+        {
+          "f": 0.9,
+          "direction": "Insert: she pours from the termo with surgical care, a gauge on the spout stops exactly at 75 °C. Label 75 °C EXACTOS.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [
+              {
+                "kind": "stream",
+                "u0": 0.1,
+                "u1": 1,
+                "at": "caro.spout",
+                "to": "caro.mate",
+                "color": "#cfeeff",
+                "w": 7
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "pour"
+              },
+              {
+                "u": 0.6,
+                "type": "ding"
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "determined",
+                    "look": null,
+                    "pour": 0.6
+                  }
+                ]
+              }
+            ],
+            "gauge": {
+              "u0": 0.1,
+              "to": 75,
+              "max": 100,
+              "unit": " °C"
+            },
+            "labels": [
+              {
+                "u0": 0.5,
+                "text": "75 °C EXACTOS",
+                "at": "caro.spout",
+                "dy": -80
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "caro.mate",
+                "a": -12,
+                "r": 1.9,
+                "h": 0.35,
+                "ax": 0,
+                "ay": 0.2,
+                "az": 0,
+                "shot": "insert"
+              },
+              {
+                "u": 1,
+                "r": 1.7,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "lavado.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 0.9,
+          "direction": "Close-up punchline: she sips, turns red with rage, steam out of her head, then tears. Label LAVADO again, bigger. Push-in.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "suck"
+              },
+              {
+                "u": 0.35,
+                "type": "lib:faah_1",
+                "gain": 0.8
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "sip",
+                    "look": "center",
+                    "act": "drink"
+                  },
+                  {
+                    "u": 0.3,
+                    "act": null,
+                    "face": "rage",
+                    "look": "cam"
+                  },
+                  {
+                    "u": 0.7,
+                    "face": "cry"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.35,
+                "text": "LAVADO",
+                "at": "caro.head",
+                "dy": -170,
+                "big": true
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.3,
+                "u1": 0.5,
+                "a": 3
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "caro.head",
+                "a": 0,
+                "r": 2.5,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.2,
+                "az": 0,
+                "shot": "close"
+              },
+              {
+                "u": 0.3,
+                "r": 2.5
+              },
+              {
+                "u": 0.55,
+                "r": 2,
+                "dur": 0.25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Seguime para más datos de mate.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Wide: Caro slumped at the table crying, yerba spilled on the cloth, calendar MARTES 13 and clock 13:13 on the wall behind her. Label HASTA 2033. Slow pull back.",
+          "anim": {
+            "world": "casita",
+            "light": "sun",
+            "noTruck": true,
+            "seats": [
+              {
+                "x": 0,
+                "z": -0.75
+              }
+            ],
+            "props": [
+              {
+                "id": "cal",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.2,
+                    "py": 1.65,
+                    "pz": -2.25,
+                    "text": "MARTES|13",
+                    "w": 0.7,
+                    "wall": true,
+                    "bg": "#ffffff",
+                    "fg": "#c42020"
+                  }
+                ]
+              },
+              {
+                "id": "reloj",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.2,
+                    "py": 1.75,
+                    "pz": -2.25,
+                    "text": "13:13",
+                    "w": 0.8,
+                    "wall": true,
+                    "bg": "#151515",
+                    "fg": "#ff3a2a"
+                  }
+                ]
+              },
+              {
+                "id": "pueblo",
+                "kind": "sign",
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 2.9,
+                    "py": 0,
+                    "pz": 0.6,
+                    "text": "BARILOCHE|RÍO NEGRO",
+                    "w": 1.3
+                  }
+                ]
+              }
+            ],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.02,
+                "type": "lib:record_scratch_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.6,
+                "type": "lib:bruh_1",
+                "gain": 0.7
+              }
+            ],
+            "people": [
+              {
+                "id": "caro",
+                "look": {
+                  "skin": "#efc9a4",
+                  "hair": "#6b4a2e",
+                  "hairStyle": "ponytail",
+                  "shirt": "#c43a4a",
+                  "pants": "#3b4a6b",
+                  "scarf": "#f2ece0",
+                  "size": "woman"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0,
+                    "pz": -0.75,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "both",
+                    "L": [
+                      -70,
+                      -300
+                    ],
+                    "R": [
+                      60,
+                      -280
+                    ],
+                    "face": "cry",
+                    "look": "cam"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.1,
+                "text": "HASTA 2033",
+                "xy": [
+                  520,
+                  600
+                ],
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 6,
+                "r": 4.4,
+                "h": 2.6,
+                "ax": 0,
+                "ay": 0.8,
+                "az": -0.9,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "r": 3.8000000000000003,
+                "h": 2.3,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

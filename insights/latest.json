@@ -1,12 +1,12 @@
 {
- "read": "2026-12-16T16:17:36.293Z",
+ "read": "2026-12-16T23:16:08.660Z",
  "insights": true,
  "reels": [
   {
-   "id": "17916230379596843",
-   "posted": "2026-12-16T16:15:30+0000",
-   "link": "https://www.instagram.com/reel/DhBAlk3uLg7/",
-   "title": "¿Llenarías la pava con un camión cisterna? 🚛🧉",
+   "id": "17913414699325799",
+   "posted": "2026-12-16T23:14:34+0000",
+   "link": "https://www.instagram.com/reel/DhBwi6EhtnP/",
+   "title": "¿Seguirías cebando mate si cae un meteorito? ☄️🧉",
    "likes": 0,
    "comments": 0,
    "reach": 0,
@@ -18,34 +18,49 @@
    "ig_reels_video_view_total_time": 0
   },
   {
+   "id": "17916230379596843",
+   "posted": "2026-12-16T16:15:30+0000",
+   "link": "https://www.instagram.com/reel/DhBAlk3uLg7/",
+   "title": "¿Llenarías la pava con un camión cisterna? 🚛🧉",
+   "likes": 65,
+   "comments": 0,
+   "reach": 1253,
+   "views": 1607,
+   "saved": 2,
+   "shares": 7,
+   "total_interactions": 77,
+   "ig_reels_avg_watch_time": 10455,
+   "ig_reels_video_view_total_time": 13570722
+  },
+  {
    "id": "17933790930180043",
    "posted": "2026-12-15T23:15:18+0000",
    "link": "https://www.instagram.com/reel/Dg_L1myJ_zz/",
    "title": "¿Se puede seguir tomando mate si cae un meteorito? ☄️🧉 Seguime para más datos de mate.",
-   "likes": 65,
+   "likes": 66,
    "comments": 1,
-   "reach": 1291,
-   "views": 1489,
+   "reach": 1311,
+   "views": 1510,
    "saved": 5,
    "shares": 12,
-   "total_interactions": 84,
-   "ig_reels_avg_watch_time": 13078,
-   "ig_reels_video_view_total_time": 16819275
+   "total_interactions": 85,
+   "ig_reels_avg_watch_time": 13103,
+   "ig_reels_video_view_total_time": 17125837
   },
   {
    "id": "17891482167690781",
    "posted": "2026-12-15T16:14:48+0000",
    "link": "https://www.instagram.com/reel/Dg-btKIhDzL/",
    "title": "¿Sabías que no conviene cebar el mate con lava del Kilauea? 🌋🧉 Seguime para más datos de",
-   "likes": 62,
+   "likes": 63,
    "comments": 0,
-   "reach": 1216,
-   "views": 1445,
+   "reach": 1218,
+   "views": 1454,
    "saved": 1,
    "shares": 20,
-   "total_interactions": 84,
-   "ig_reels_avg_watch_time": 11272,
-   "ig_reels_video_view_total_time": 13820648
+   "total_interactions": 85,
+   "ig_reels_avg_watch_time": 11279,
+   "ig_reels_video_view_total_time": 13896586
   },
   {
    "id": "18488329477119423",
@@ -55,12 +70,12 @@
    "likes": 64,
    "comments": 2,
    "reach": 1150,
-   "views": 1397,
+   "views": 1398,
    "saved": 2,
    "shares": 4,
    "total_interactions": 74,
-   "ig_reels_avg_watch_time": 12256,
-   "ig_reels_video_view_total_time": 14633702
+   "ig_reels_avg_watch_time": 12253,
+   "ig_reels_video_view_total_time": 14643315
   },
   {
    "id": "18174760531467507",
@@ -69,13 +84,13 @@
    "title": "¿Llenás el termo con la canilla o mandás cisterna directa? 🚛🧉 Seguime para más datos de ",
    "likes": 79,
    "comments": 3,
-   "reach": 1225,
-   "views": 1517,
+   "reach": 1227,
+   "views": 1519,
    "saved": 1,
    "shares": 10,
    "total_interactions": 94,
-   "ig_reels_avg_watch_time": 12967,
-   "ig_reels_video_view_total_time": 15820665
+   "ig_reels_avg_watch_time": 12953,
+   "ig_reels_video_view_total_time": 15828834
   },
   {
    "id": "17928225603446363",
@@ -99,13 +114,13 @@
    "title": "¿Cuánto te dura el termo a vos? 🚚🧉 Seguime para más datos de mate.",
    "likes": 91,
    "comments": 0,
-   "reach": 1262,
-   "views": 1529,
+   "reach": 1264,
+   "views": 1530,
    "saved": 2,
    "shares": 10,
    "total_interactions": 106,
-   "ig_reels_avg_watch_time": 15309,
-   "ig_reels_video_view_total_time": 19197839
+   "ig_reels_avg_watch_time": 15299,
+   "ig_reels_video_view_total_time": 19200808
   },
   {
    "id": "18087296363532727",
@@ -114,13 +129,13 @@
    "title": "Si refresca con ráfagas de 400 km/h, entrá el termo. 🌪️🧉 Seguime para más datos de mate.",
    "likes": 43,
    "comments": 0,
-   "reach": 1236,
-   "views": 1464,
+   "reach": 1237,
+   "views": 1465,
    "saved": 1,
    "shares": 2,
    "total_interactions": 46,
-   "ig_reels_avg_watch_time": 10441,
-   "ig_reels_video_view_total_time": 12874874
+   "ig_reels_avg_watch_time": 10437,
+   "ig_reels_video_view_total_time": 12879564
   },
   {
    "id": "18363188050221612",
@@ -144,13 +159,13 @@
    "title": "¿Se puede tomar mate en medio de un F5? 🌪️🧉 Seguime para más datos de mate.",
    "likes": 72,
    "comments": 0,
-   "reach": 1214,
-   "views": 1474,
+   "reach": 1215,
+   "views": 1478,
    "saved": 2,
    "shares": 6,
    "total_interactions": 80,
-   "ig_reels_avg_watch_time": 11881,
-   "ig_reels_video_view_total_time": 14281051
+   "ig_reels_avg_watch_time": 11902,
+   "ig_reels_video_view_total_time": 14318618
   },
   {
    "id": "17993648547082519",
@@ -310,12 +325,12 @@
    "likes": 177,
    "comments": 2,
    "reach": 2843,
-   "views": 3746,
+   "views": 3747,
    "saved": 39,
    "shares": 32,
    "total_interactions": 259,
-   "ig_reels_avg_watch_time": 15740,
-   "ig_reels_video_view_total_time": 45394641
+   "ig_reels_avg_watch_time": 15734,
+   "ig_reels_video_view_total_time": 45395048
   },
   {
    "id": "17916380640487288",
@@ -339,13 +354,13 @@
    "title": "¿Sabías que si en la ronda agarrás el mate como si fuera un micrófono y te cantás «Muchach",
    "likes": 50,
    "comments": 0,
-   "reach": 1194,
-   "views": 1533,
+   "reach": 1196,
+   "views": 1534,
    "saved": 2,
    "shares": 11,
    "total_interactions": 66,
-   "ig_reels_avg_watch_time": 13837,
-   "ig_reels_video_view_total_time": 16604693
+   "ig_reels_avg_watch_time": 13827,
+   "ig_reels_video_view_total_time": 16606522
   },
   {
    "id": "17919669774540097",
@@ -742,15 +757,15 @@
    "posted": "2026-11-27T18:01:55+0000",
    "link": "https://www.instagram.com/reel/DgQRpU2MoNg/",
    "title": "Sabias esto?",
-   "likes": 1848,
+   "likes": 1849,
    "comments": 6,
-   "reach": 36871,
-   "views": 56924,
+   "reach": 36920,
+   "views": 56942,
    "saved": 94,
    "shares": 278,
-   "total_interactions": 2294,
-   "ig_reels_avg_watch_time": 22216,
-   "ig_reels_video_view_total_time": 822849674
+   "total_interactions": 2295,
+   "ig_reels_avg_watch_time": 22218,
+   "ig_reels_video_view_total_time": 823133292
   },
   {
    "id": "17910038781598274",
@@ -862,15 +877,15 @@
    "posted": "2026-11-26T00:22:46+0000",
    "link": "https://www.instagram.com/reel/DgLzl1DPSyL/",
    "title": "Sabias esto?",
-   "likes": 8374,
-   "comments": 27,
-   "reach": 74536,
-   "views": 97516,
-   "saved": 382,
-   "shares": 5042,
-   "total_interactions": 14234,
-   "ig_reels_avg_watch_time": 14131,
-   "ig_reels_video_view_total_time": 1082046351
+   "likes": 8384,
+   "comments": 28,
+   "reach": 74687,
+   "views": 97786,
+   "saved": 383,
+   "shares": 5051,
+   "total_interactions": 14255,
+   "ig_reels_avg_watch_time": 14116,
+   "ig_reels_video_view_total_time": 1084034105
   },
   {
    "id": "18034881284681303",
@@ -886,21 +901,6 @@
    "total_interactions": 53,
    "ig_reels_avg_watch_time": 18587,
    "ig_reels_video_view_total_time": 26096405
-  },
-  {
-   "id": "17972506304964857",
-   "posted": "2026-11-25T20:15:00+0000",
-   "link": "https://www.instagram.com/reel/DgLXSuyt5Fs/",
-   "title": "Si llenás el mate de yerba hasta arriba, cebás mal 🧉",
-   "likes": 39,
-   "comments": 1,
-   "reach": 1288,
-   "views": 1513,
-   "saved": 5,
-   "shares": 3,
-   "total_interactions": 48,
-   "ig_reels_avg_watch_time": 15535,
-   "ig_reels_video_view_total_time": 20383062
   }
  ]
 }

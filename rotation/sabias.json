@@ -264,5 +264,19 @@
   "src": "gemini",
   "label": "¿Sabías que si estás tomando mate y te cae el meteorito de Campo del Cielo al lado, ya no podés seguir tomando mate?",
   "id": "meteorito_campo_del_cielo"
+ },
+ {
+  "day": "2026-12-17",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para enfriar el agua del mate lo recomendable es un chorrito de agua fría, y no un pedazo del glaciar Perito Moreno?",
+  "id": "glaciar_perito_moreno"
+ },
+ {
+  "day": "2026-12-17",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si en Nochebuena, en Resistencia, con cuarenta grados, le cebás un mate a Papá Noel,",
+  "id": "papa_noel_resistencia"
  }
 ]

@@ -278,5 +278,19 @@
   "src": "claude",
   "label": "¿Sabías que si en Nochebuena, en Resistencia, con cuarenta grados, le cebás un mate a Papá Noel,",
   "id": "papa_noel_resistencia"
+ },
+ {
+  "day": "2026-12-18",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para el mate lo recomendable es yerba con palo, y no un tronco de quebracho colorado?",
+  "id": "quebracho_colorado"
+ },
+ {
+  "day": "2026-12-18",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si viajás a mil ochocientos noventa y cinco y le pedís un mate a Carlos Thays,",
+  "id": "thays_1895"
  }
 ]

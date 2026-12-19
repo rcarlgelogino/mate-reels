@@ -292,5 +292,19 @@
   "src": "claude",
   "label": "¿Sabías que si viajás a mil ochocientos noventa y cinco y le pedís un mate a Carlos Thays,",
   "id": "thays_1895"
+ },
+ {
+  "day": "2026-12-19",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si se te cae el termo Lumilagro de tu abuela Chela, ella llora tanto que se inunda el patio?",
+  "id": "lumilagro_abuela"
+ },
+ {
+  "day": "2026-12-19",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para clavar la bombilla en la yerba lo recomendable es tu mano, y no el meteorito El Chaco, de Campo del Cielo?",
+  "id": "meteorito_el_chaco"
  }
 ]

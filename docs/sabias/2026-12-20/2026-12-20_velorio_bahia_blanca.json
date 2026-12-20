@@ -1,0 +1,1306 @@
+{
+  "id": "2026-12-20_velorio_bahia_blanca",
+  "title": "El velorio de Don Osvaldo",
+  "thumb": {
+    "lines": [
+      "NUNCA SALTEES",
+      "AL DIFUNTO"
+    ]
+  },
+  "caption": "¿Sabías que si en un velorio en Bahía Blanca la ronda de mate saltea al difunto, se levanta a reclamar su mate? 🧉⚰️\nSeguime para más datos de mate.",
+  "hashtags": [
+    "#mate",
+    "#ronda",
+    "#argentina",
+    "#humor",
+    "#sabiasque"
+  ],
+  "story": {
+    "logline": "At Don Osvaldo's wake in Bahía Blanca the mate round skips him; he gets up furious to claim his turn, tía Marta faints, he slurps the whole mate, declares it lavado and drops dead again.",
+    "timeline": [
+      "One afternoon in the family patio, one continuous moment."
+    ],
+    "links": [
+      "1 the wake -> 2 the round skips the dead man",
+      "2 -> 3 he gets up to claim his mate",
+      "3 -> 4 tía Marta faints",
+      "4 -> 5 he drinks it all with the slurp",
+      "5 -> 6 it is lavado: he dies again",
+      "6 -> 7 call to action"
+    ],
+    "objects": [
+      "mate: Tomás -> Marta ceba and hands it back to Tomás (2) -> Osvaldo drinks it (5-6a) -> back to Tomás, empty (6b-7)",
+      "termo: Marta's hand until she faints in 4",
+      "Osvaldo: on the floor (1-2), standing (3-6a), on the floor again (6b-7)"
+    ],
+    "facts": [
+      "In a mate round the cebador fills the gourd and passes it to each person in turn.",
+      "The slurping noise at the end of the gourd is the well-known \"ruidito\"."
+    ],
+    "places": {
+      "patio": "family patio with brick floor, round table and a dog, during a wake"
+    }
+  },
+  "cast": {
+    "vos": "Tomás, about 25, short dark hair, black clothes",
+    "mar": "tía Marta, about 55, dark bun, black dress",
+    "osv": "Don Osvaldo, the deceased, about 90, white hair, moustache, glasses, grey suit, white scarf"
+  },
+  "segments": [
+    {
+      "text": "¿Sabías que si en el velorio de Don Osvaldo, en Bahía Blanca,",
+      "emo": "tense",
+      "shots": [
+        {
+          "f": 1.2,
+          "direction": "Wide family patio in the afternoon, a wake: everybody in black. Don Osvaldo (white hair, moustache, glasses, grey suit, white scarf) lies flat on the bricks with crossed eyes. Tomás sits sadly at the round table with a mate, tía Marta (dark bun, black dress) stands crying with the termo. Labels Q.E.P.D. DON OSVALDO and BAHÍA BLANCA.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "lib:undertaker_bell_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.5,
+                "type": "lib:pop_2"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2b2b",
+                  "pants": "#2b2b2b"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "sad",
+                    "look": "cam"
+                  }
+                ]
+              },
+              {
+                "id": "mar",
+                "look": {
+                  "size": "woman",
+                  "skin": "#f1cfae",
+                  "hair": "#5a3a22",
+                  "hairStyle": "bun",
+                  "shirt": "#1f1f2a",
+                  "dress": "#1f1f2a",
+                  "pants": "#1f1f2a",
+                  "termo": "#2f9e44"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "hold": "termo",
+                    "face": "cry",
+                    "look": "vos"
+                  }
+                ]
+              },
+              {
+                "id": "osv",
+                "look": {
+                  "size": "old",
+                  "skin": "#e9c6a6",
+                  "hair": "#e2e2e2",
+                  "hairStyle": "short",
+                  "mustache": true,
+                  "glasses": true,
+                  "shirt": "#4a4f5a",
+                  "pants": "#4a4f5a",
+                  "scarf": "#ffffff"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.302,
+                    "pz": -1.093,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "lean": 1.5,
+                    "face": "derp",
+                    "look": null
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.15,
+                "text": "Q.E.P.D. DON OSVALDO",
+                "at": "osv.head",
+                "dy": -120,
+                "big": true
+              },
+              {
+                "u0": 0.5,
+                "text": "BAHÍA BLANCA",
+                "xy": [
+                  520,
+                  1150
+                ]
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 0,
+                "r": 6.6,
+                "h": 2.8,
+                "ax": -0.1,
+                "ay": 0.6,
+                "az": -0.9,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "r": 5.8999999999999995,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "la ronda de mate se lo saltea,",
+      "emo": "tense",
+      "shots": [
+        {
+          "f": 1.1,
+          "direction": "Two shot: tía Marta pours from the termo into the gourd and hands it to Tomás, walking right past Osvaldo on the floor. Label TOMÁS ✔, then OSVALDO ✖ over the body.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "pour"
+              },
+              {
+                "u": 0.5,
+                "type": "lib:correct_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.7,
+                "type": "buzz"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2b2b",
+                  "pants": "#2b2b2b"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": null,
+                    "R": [
+                      45,
+                      -260
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "sad",
+                    "look": "mar"
+                  },
+                  {
+                    "u": 0.5,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "look": "cam"
+                  }
+                ]
+              },
+              {
+                "id": "mar",
+                "look": {
+                  "size": "woman",
+                  "skin": "#f1cfae",
+                  "hair": "#5a3a22",
+                  "hairStyle": "bun",
+                  "shirt": "#1f1f2a",
+                  "dress": "#1f1f2a",
+                  "pants": "#1f1f2a",
+                  "termo": "#2f9e44"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "hold": "both",
+                    "face": "sad",
+                    "look": "vos",
+                    "pour": 0.6
+                  },
+                  {
+                    "u": 0.3,
+                    "pour": 0,
+                    "dur": 0.1
+                  },
+                  {
+                    "u": 0.35,
+                    "hold": "mate",
+                    "pose": "give"
+                  },
+                  {
+                    "u": 0.5,
+                    "hold": "termo",
+                    "pose": null
+                  }
+                ]
+              },
+              {
+                "id": "osv",
+                "look": {
+                  "size": "old",
+                  "skin": "#e9c6a6",
+                  "hair": "#e2e2e2",
+                  "hairStyle": "short",
+                  "mustache": true,
+                  "glasses": true,
+                  "shirt": "#4a4f5a",
+                  "pants": "#4a4f5a",
+                  "scarf": "#ffffff"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.302,
+                    "pz": -1.093,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "lean": 1.5,
+                    "face": "derp",
+                    "look": null
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.5,
+                "text": "TOMÁS ✔",
+                "at": "vos.head",
+                "dy": -170
+              },
+              {
+                "u0": 0.7,
+                "text": "OSVALDO ✖",
+                "at": "osv.head",
+                "dy": -110,
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "mar.head",
+                "a": 52.599999999999994,
+                "r": 4.4,
+                "h": -0.3,
+                "ax": 0.5,
+                "ay": -0.5,
+                "az": 0.2,
+                "shot": "two"
+              },
+              {
+                "u": 1,
+                "r": 4,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "él se levanta a reclamar su mate?",
+      "emo": "surprised",
+      "shots": [
+        {
+          "f": 1.2,
+          "direction": "Full shot on Osvaldo: he springs up from the floor to standing, red face with an angry vein, points at Tomás' gourd. Big label ¡ME TOCABA A MÍ! Camera low, quick push-in.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.15,
+                "type": "lib:record_scratch_1",
+                "gain": 0.8
+              },
+              {
+                "u": 0.45,
+                "type": "lib:vine_boom_1",
+                "gain": 0.8
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2b2b",
+                  "pants": "#2b2b2b"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "shock",
+                    "look": "osv"
+                  }
+                ]
+              },
+              {
+                "id": "mar",
+                "look": {
+                  "size": "woman",
+                  "skin": "#f1cfae",
+                  "hair": "#5a3a22",
+                  "hairStyle": "bun",
+                  "shirt": "#1f1f2a",
+                  "dress": "#1f1f2a",
+                  "pants": "#1f1f2a",
+                  "termo": "#2f9e44"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "hold": "termo",
+                    "face": "shock",
+                    "look": "osv"
+                  }
+                ]
+              },
+              {
+                "id": "osv",
+                "look": {
+                  "size": "old",
+                  "skin": "#e9c6a6",
+                  "hair": "#e2e2e2",
+                  "hairStyle": "short",
+                  "mustache": true,
+                  "glasses": true,
+                  "shirt": "#4a4f5a",
+                  "pants": "#4a4f5a",
+                  "scarf": "#ffffff"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.302,
+                    "pz": -1.093,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "lean": 1.5,
+                    "face": "derp",
+                    "look": null
+                  },
+                  {
+                    "u": 0.15,
+                    "lean": 0,
+                    "dur": 0.2,
+                    "face": "rage",
+                    "look": "vos.mate"
+                  },
+                  {
+                    "u": 0.4,
+                    "pose": "point",
+                    "talk": true
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.45,
+                "text": "¡ME TOCABA A MÍ!",
+                "at": "osv.head",
+                "dy": -190,
+                "big": true
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.15,
+                "u1": 0.3,
+                "a": 3
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": -90.6,
+                "r": 4.2,
+                "h": 0.6,
+                "ax": 1.302,
+                "ay": 0.7,
+                "az": -1.093,
+                "shot": "low"
+              },
+              {
+                "u": 0.45,
+                "r": 3.4,
+                "dur": 0.25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Tía Marta se desmaya del susto,",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Tía Marta goes stiff and falls sideways flat onto the bricks, the termo rolls; stars circle her head. The dog lifts its head. Label DESMAYADA.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "stars",
+                "u0": 0.35,
+                "u1": 1,
+                "at": "mar.head"
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.32,
+                "type": "lib:body_thud_1"
+              },
+              {
+                "u": 0.45,
+                "type": "lib:huh_cat_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2b2b",
+                  "pants": "#2b2b2b"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "scream",
+                    "look": "mar"
+                  }
+                ]
+              },
+              {
+                "id": "mar",
+                "look": {
+                  "size": "woman",
+                  "skin": "#f1cfae",
+                  "hair": "#5a3a22",
+                  "hairStyle": "bun",
+                  "shirt": "#1f1f2a",
+                  "dress": "#1f1f2a",
+                  "pants": "#1f1f2a",
+                  "termo": "#2f9e44"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "hold": "termo",
+                    "face": "shock",
+                    "look": "cam"
+                  },
+                  {
+                    "u": 0.15,
+                    "lean": 1.5,
+                    "dur": 0.18,
+                    "face": "dizzy",
+                    "hold": null
+                  }
+                ]
+              },
+              {
+                "id": "osv",
+                "look": {
+                  "size": "old",
+                  "skin": "#e9c6a6",
+                  "hair": "#e2e2e2",
+                  "hairStyle": "short",
+                  "mustache": true,
+                  "glasses": true,
+                  "shirt": "#4a4f5a",
+                  "pants": "#4a4f5a",
+                  "scarf": "#ffffff"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.302,
+                    "pz": -1.093,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "lean": 0,
+                    "face": "angry",
+                    "look": "vos.mate",
+                    "pose": "hip"
+                  }
+                ]
+              }
+            ],
+            "dogUp": 0.3,
+            "labels": [
+              {
+                "u0": 0.4,
+                "text": "DESMAYADA",
+                "at": "mar.head",
+                "dy": -110
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.3,
+                "u1": 0.42,
+                "a": 4
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 87.6,
+                "r": 4,
+                "h": 1.4,
+                "ax": -1.004,
+                "ay": 0.5,
+                "az": -1.434,
+                "shot": "full"
+              },
+              {
+                "u": 1,
+                "r": 3.6,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "y él se toma el mate entero, con ruidito y todo.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1.2,
+          "direction": "Medium on Osvaldo: he has snatched the gourd from Tomás and drinks it all at once, head tipped back, eyes closed in bliss; at the end the loud slurp, little music notes fly up. Label SLURRRP. Tomás watches with his empty hands up.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "notes",
+                "u0": 0.45,
+                "u1": 1,
+                "at": "osv.mouth"
+              },
+              {
+                "kind": "stars",
+                "u0": 0,
+                "u1": 1,
+                "at": "mar.head"
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.1,
+                "type": "suck"
+              },
+              {
+                "u": 0.5,
+                "type": "suck"
+              },
+              {
+                "u": 0.55,
+                "type": "lib:bubble_1"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2b2b",
+                  "pants": "#2b2b2b"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": null,
+                    "R": [
+                      60,
+                      -300
+                    ],
+                    "L": [
+                      -60,
+                      -300
+                    ],
+                    "face": "shock",
+                    "look": "osv"
+                  }
+                ]
+              },
+              {
+                "id": "mar",
+                "look": {
+                  "size": "woman",
+                  "skin": "#f1cfae",
+                  "hair": "#5a3a22",
+                  "hairStyle": "bun",
+                  "shirt": "#1f1f2a",
+                  "dress": "#1f1f2a",
+                  "pants": "#1f1f2a",
+                  "termo": "#2f9e44"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "hold": null,
+                    "face": "dizzy",
+                    "look": "vos",
+                    "lean": 1.5
+                  }
+                ]
+              },
+              {
+                "id": "osv",
+                "look": {
+                  "size": "old",
+                  "skin": "#e9c6a6",
+                  "hair": "#e2e2e2",
+                  "hairStyle": "short",
+                  "mustache": true,
+                  "glasses": true,
+                  "shirt": "#4a4f5a",
+                  "pants": "#4a4f5a",
+                  "scarf": "#ffffff"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.302,
+                    "pz": -1.093,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "lean": 0,
+                    "face": "sip",
+                    "look": "cam",
+                    "hold": "mate",
+                    "act": "drink"
+                  },
+                  {
+                    "u": 0.7,
+                    "act": null,
+                    "face": "happy"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.5,
+                "text": "SLURRRP",
+                "at": "osv.mate",
+                "dy": -160,
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "osv.head",
+                "a": -90.6,
+                "r": 3,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.35,
+                "az": 0,
+                "shot": "medium"
+              },
+              {
+                "u": 1,
+                "r": 2.7,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Después dice que está lavado, y se vuelve a morir.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Close on Osvaldo: he frowns at the gourd, disgusted, tongue out. Label LAVADO ✖ over the gourd.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.2,
+                "type": "lib:faah_1",
+                "gain": 0.6
+              },
+              {
+                "u": 0.25,
+                "type": "buzz"
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2b2b",
+                  "pants": "#2b2b2b"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": null,
+                    "R": [
+                      45,
+                      -235
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "confused",
+                    "look": "osv"
+                  }
+                ]
+              },
+              {
+                "id": "osv",
+                "look": {
+                  "size": "old",
+                  "skin": "#e9c6a6",
+                  "hair": "#e2e2e2",
+                  "hairStyle": "short",
+                  "mustache": true,
+                  "glasses": true,
+                  "shirt": "#4a4f5a",
+                  "pants": "#4a4f5a",
+                  "scarf": "#ffffff"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.302,
+                    "pz": -1.093,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "lean": 0,
+                    "face": "disgusted",
+                    "look": "vos.mate",
+                    "hold": "mate",
+                    "talk": true
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.25,
+                "text": "LAVADO ✖",
+                "at": "osv.mate",
+                "dy": -170,
+                "big": true
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "on": "osv.head",
+                "a": -90.6,
+                "r": 2.5,
+                "h": 0,
+                "ax": 0,
+                "ay": -0.15,
+                "az": 0,
+                "shot": "close"
+              },
+              {
+                "u": 1,
+                "r": 2.15,
+                "dur": 1
+              }
+            ]
+          }
+        },
+        {
+          "f": 1,
+          "direction": "Full: Osvaldo hands the gourd back to Tomás, folds his arms on his chest, and falls flat back onto the bricks, crossed eyes again. Label Q.E.P.D. (OTRA VEZ).",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [],
+            "sounds": [
+              {
+                "u": 0.3,
+                "type": "lib:pop_1"
+              },
+              {
+                "u": 0.62,
+                "type": "lib:body_thud_1"
+              },
+              {
+                "u": 0.7,
+                "type": "lib:undertaker_bell_1",
+                "gain": 0.6
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2b2b",
+                  "pants": "#2b2b2b"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": null,
+                    "R": [
+                      45,
+                      -260
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "shock",
+                    "look": "osv"
+                  },
+                  {
+                    "u": 0.3,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "osv",
+                "look": {
+                  "size": "old",
+                  "skin": "#e9c6a6",
+                  "hair": "#e2e2e2",
+                  "hairStyle": "short",
+                  "mustache": true,
+                  "glasses": true,
+                  "shirt": "#4a4f5a",
+                  "pants": "#4a4f5a",
+                  "scarf": "#ffffff"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.302,
+                    "pz": -1.093,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "lean": 0,
+                    "face": "angry",
+                    "look": "cam",
+                    "hold": "mate",
+                    "pose": "give"
+                  },
+                  {
+                    "u": 0.3,
+                    "hold": null,
+                    "pose": "idle"
+                  },
+                  {
+                    "u": 0.45,
+                    "lean": 1.5,
+                    "dur": 0.18,
+                    "face": "derp"
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.65,
+                "text": "Q.E.P.D. (OTRA VEZ)",
+                "at": "osv.head",
+                "dy": -120,
+                "big": true
+              }
+            ],
+            "shake": [
+              {
+                "u0": 0.6,
+                "u1": 0.7,
+                "a": 3
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": -95.6,
+                "r": 3.6,
+                "h": 2.2,
+                "ax": 1.302,
+                "ay": 0.3,
+                "az": -1.093,
+                "shot": "full"
+              },
+              {
+                "u": 1,
+                "r": 3.1,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Seguime para más datos de mate.",
+      "emo": "funny",
+      "shots": [
+        {
+          "f": 1,
+          "direction": "Wide patio: Osvaldo and tía Marta both flat on the bricks, Tomás alone at the table with the empty gourd, looking at the camera, confused. Labels: OSVALDO ✖, MARTA ✖, MATE LAVADO. Slow push-in.",
+          "anim": {
+            "world": "patio",
+            "light": "sun",
+            "seats": [
+              {
+                "x": 0.246,
+                "z": -0.918
+              }
+            ],
+            "props": [],
+            "fx": [
+              {
+                "kind": "stars",
+                "u0": 0,
+                "u1": 1,
+                "at": "mar.head"
+              }
+            ],
+            "sounds": [
+              {
+                "u": 0.05,
+                "type": "lib:awkward_pause_3",
+                "gain": 0.6
+              },
+              {
+                "u": 0.6,
+                "type": "lib:bruh_1",
+                "gain": 0.7
+              }
+            ],
+            "people": [
+              {
+                "id": "vos",
+                "look": {
+                  "skin": "#f6d7bb",
+                  "hair": "#3a2416",
+                  "hairStyle": "short",
+                  "shirt": "#2b2b2b",
+                  "pants": "#2b2b2b"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 0.246,
+                    "pz": -0.918,
+                    "faceTo": "center",
+                    "sit": true,
+                    "s": 520,
+                    "hold": "mate",
+                    "R": [
+                      45,
+                      -300
+                    ],
+                    "L": [
+                      -45,
+                      -235
+                    ],
+                    "face": "confused",
+                    "look": "cam",
+                    "mateEmpty": true
+                  }
+                ]
+              },
+              {
+                "id": "mar",
+                "look": {
+                  "size": "woman",
+                  "skin": "#f1cfae",
+                  "hair": "#5a3a22",
+                  "hairStyle": "bun",
+                  "shirt": "#1f1f2a",
+                  "dress": "#1f1f2a",
+                  "pants": "#1f1f2a",
+                  "termo": "#2f9e44"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": -1.004,
+                    "pz": -1.434,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "hold": null,
+                    "face": "dizzy",
+                    "look": "vos",
+                    "lean": 1.5
+                  }
+                ]
+              },
+              {
+                "id": "osv",
+                "look": {
+                  "size": "old",
+                  "skin": "#e9c6a6",
+                  "hair": "#e2e2e2",
+                  "hairStyle": "short",
+                  "mustache": true,
+                  "glasses": true,
+                  "shirt": "#4a4f5a",
+                  "pants": "#4a4f5a",
+                  "scarf": "#ffffff"
+                },
+                "keys": [
+                  {
+                    "u": 0,
+                    "px": 1.302,
+                    "pz": -1.093,
+                    "faceTo": "vos",
+                    "s": 560,
+                    "lean": 1.5,
+                    "face": "derp",
+                    "look": null
+                  }
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "u0": 0.05,
+                "text": "OSVALDO ✖",
+                "at": "osv.head",
+                "dy": -110
+              },
+              {
+                "u0": 0.12,
+                "text": "MARTA ✖",
+                "at": "mar.head",
+                "dy": -110
+              },
+              {
+                "u0": 0.19,
+                "text": "MATE LAVADO",
+                "at": "vos.head",
+                "dy": -180
+              }
+            ],
+            "cam3": [
+              {
+                "u": 0,
+                "a": 0,
+                "r": 6,
+                "h": 2.8,
+                "ax": -0.1,
+                "ay": 0.6,
+                "az": -0.9,
+                "shot": "wide"
+              },
+              {
+                "u": 1,
+                "r": 5.3,
+                "dur": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

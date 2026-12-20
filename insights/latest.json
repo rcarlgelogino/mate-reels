@@ -1,12 +1,12 @@
 {
- "read": "2026-12-20T16:17:03.493Z",
+ "read": "2026-12-20T23:16:58.484Z",
  "insights": true,
  "reels": [
   {
-   "id": "18133825073479663",
-   "posted": "2026-12-20T16:14:42+0000",
-   "link": "https://www.instagram.com/reel/DhLTq2nBbmL/",
-   "title": "¿Sabías que para curar un mate nuevo lo recomendable es yerba usada y un día de espera, y ",
+   "id": "18140716160509201",
+   "posted": "2026-12-20T23:14:54+0000",
+   "link": "https://www.instagram.com/reel/DhMDwWeBEl7/",
+   "title": "¿Sabías que si en un velorio en Bahía Blanca la ronda de mate saltea al difunto, se levant",
    "likes": 0,
    "comments": 0,
    "reach": 0,
@@ -18,34 +18,49 @@
    "ig_reels_video_view_total_time": 0
   },
   {
+   "id": "18133825073479663",
+   "posted": "2026-12-20T16:14:42+0000",
+   "link": "https://www.instagram.com/reel/DhLTq2nBbmL/",
+   "title": "¿Sabías que para curar un mate nuevo lo recomendable es yerba usada y un día de espera, y ",
+   "likes": 54,
+   "comments": 0,
+   "reach": 1376,
+   "views": 1637,
+   "saved": 1,
+   "shares": 4,
+   "total_interactions": 59,
+   "ig_reels_avg_watch_time": 11889,
+   "ig_reels_video_view_total_time": 16454390
+  },
+  {
    "id": "18131860736313706",
    "posted": "2026-12-19T23:15:20+0000",
    "link": "https://www.instagram.com/reel/DhJfBCrMesD/",
    "title": "¿Sabías que para clavar la bombilla lo recomendable es tu mano y no el meteorito El Chaco,",
    "likes": 59,
    "comments": 0,
-   "reach": 1218,
-   "views": 1434,
+   "reach": 1221,
+   "views": 1442,
    "saved": 0,
    "shares": 4,
    "total_interactions": 64,
-   "ig_reels_avg_watch_time": 10170,
-   "ig_reels_video_view_total_time": 12539730
+   "ig_reels_avg_watch_time": 10156,
+   "ig_reels_video_view_total_time": 12584088
   },
   {
    "id": "18117496733524000",
    "posted": "2026-12-19T16:15:16+0000",
    "link": "https://www.instagram.com/reel/DhIu7xfINr6/",
    "title": "¿Sabías que si se te cae el termo Lumilagro de tu abuela, llora tanto que se inunda el pat",
-   "likes": 50,
+   "likes": 51,
    "comments": 0,
-   "reach": 1337,
-   "views": 1709,
+   "reach": 1347,
+   "views": 1719,
    "saved": 1,
    "shares": 7,
-   "total_interactions": 61,
-   "ig_reels_avg_watch_time": 14383,
-   "ig_reels_video_view_total_time": 19360256
+   "total_interactions": 62,
+   "ig_reels_avg_watch_time": 14336,
+   "ig_reels_video_view_total_time": 19454291
   },
   {
    "id": "18027829433931013",
@@ -85,12 +100,12 @@
    "likes": 48,
    "comments": 0,
    "reach": 1157,
-   "views": 735,
+   "views": 737,
    "saved": 2,
    "shares": 6,
    "total_interactions": 56,
-   "ig_reels_avg_watch_time": 13752,
-   "ig_reels_video_view_total_time": 8389059
+   "ig_reels_avg_watch_time": 13748,
+   "ig_reels_video_view_total_time": 8400499
   },
   {
    "id": "18139817386782183",
@@ -430,12 +445,12 @@
    "likes": 179,
    "comments": 2,
    "reach": 2867,
-   "views": 3776,
+   "views": 3778,
    "saved": 40,
    "shares": 34,
    "total_interactions": 264,
-   "ig_reels_avg_watch_time": 15738,
-   "ig_reels_video_view_total_time": 45737153
+   "ig_reels_avg_watch_time": 15733,
+   "ig_reels_video_view_total_time": 45738704
   },
   {
    "id": "17916380640487288",
@@ -865,12 +880,12 @@
    "likes": 1851,
    "comments": 6,
    "reach": 37001,
-   "views": 56999,
+   "views": 57005,
    "saved": 94,
    "shares": 279,
    "total_interactions": 2298,
    "ig_reels_avg_watch_time": 22215,
-   "ig_reels_video_view_total_time": 823851172
+   "ig_reels_video_view_total_time": 823986103
   },
   {
    "id": "17910038781598274",
@@ -886,21 +901,6 @@
    "total_interactions": 57,
    "ig_reels_avg_watch_time": 19270,
    "ig_reels_video_view_total_time": 23105054
-  },
-  {
-   "id": "18102014978429325",
-   "posted": "2026-11-27T14:16:19+0000",
-   "link": "https://www.instagram.com/reel/DgP3y97BGYu/",
-   "title": "Si tu mate se tapa, no es la bombilla: es cómo lo armaste 🧉",
-   "likes": 118,
-   "comments": 3,
-   "reach": 2009,
-   "views": 2355,
-   "saved": 9,
-   "shares": 9,
-   "total_interactions": 142,
-   "ig_reels_avg_watch_time": 20616,
-   "ig_reels_video_view_total_time": 42119969
   }
  ]
 }

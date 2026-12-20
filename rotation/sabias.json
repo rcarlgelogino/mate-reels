@@ -306,5 +306,19 @@
   "src": "claude",
   "label": "¿Sabías que para clavar la bombilla en la yerba lo recomendable es tu mano, y no el meteorito El Chaco, de Campo del Cielo?",
   "id": "meteorito_el_chaco"
+ },
+ {
+  "day": "2026-12-20",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para curar un mate nuevo lo recomendable es llenarlo con yerba usada y esperar un día, y no llamar al ciento siete, la ambulancia del SAME?",
+  "id": "mate_al_same"
+ },
+ {
+  "day": "2026-12-20",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si en el velorio de Don Osvaldo, en Bahía Blanca, la ronda de mate se lo saltea,",
+  "id": "velorio_bahia_blanca"
  }
 ]

@@ -320,5 +320,19 @@
   "src": "claude",
   "label": "¿Sabías que si en el velorio de Don Osvaldo, en Bahía Blanca, la ronda de mate se lo saltea,",
   "id": "velorio_bahia_blanca"
+ },
+ {
+  "day": "2026-12-21",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para elegir un mate lo recomendable es una calabacita que entre en tu mano, y no la calabaza gigante de Minnesota, récord Guinness de dos mil veintitrés?",
+  "id": "calabaza_record"
+ },
+ {
+  "day": "2026-12-21",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si hoy, veintiuno de diciembre, el día más largo del año, estás en Ushuaia,",
+  "id": "solsticio_ushuaia"
  }
 ]

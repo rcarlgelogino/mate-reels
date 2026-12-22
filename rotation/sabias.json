@@ -334,5 +334,19 @@
   "src": "claude",
   "label": "¿Sabías que si hoy, veintiuno de diciembre, el día más largo del año, estás en Ushuaia,",
   "id": "solsticio_ushuaia"
+ },
+ {
+  "day": "2026-12-22",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que si en un asado en Lomas de Zamora le cebás un mate a tu cuñado Walter mientras da vuelta el vacío,",
+  "id": "asado_lomas"
+ },
+ {
+  "day": "2026-12-22",
+  "kind": "?",
+  "src": "claude",
+  "label": "¿Sabías que para abrir el paquete de yerba lo recomendable es tirar de la esquinita con los dedos y no el sable corvo de San Martín?",
+  "id": "sable_san_martin"
  }
 ]

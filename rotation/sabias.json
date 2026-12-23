@@ -348,5 +348,19 @@
   "src": "claude",
   "label": "¿Sabías que para abrir el paquete de yerba lo recomendable es tirar de la esquinita con los dedos y no el sable corvo de San Martín?",
   "id": "sable_san_martin"
+ },
+ {
+  "day": "2026-12-23",
+  "kind": "recomendable",
+  "src": "gemini",
+  "label": "¿Sabías que para tomar mate lo recomendable es estar en un lugar tranquilo, y no en el medio del tornado de Moore de dos mil trece?",
+  "id": "tornado_moore"
+ },
+ {
+  "day": "2026-12-23",
+  "kind": "si",
+  "src": "gemini",
+  "label": "¿Sabías que si estás tomando mate y te cae al lado el meteorito de Campo del Cielo, ya no podés seguir tomando mate?",
+  "id": "meteorito_campo_del_cielo"
  }
 ]

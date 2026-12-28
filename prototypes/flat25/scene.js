@@ -217,11 +217,8 @@ function face(p) {
   shape(ell(p.yaw * 82, -504 + fy * 1.3, 46), C.skin);
   brow(-1, p.lidL, p.browL); brow(1, p.lidR, p.browR);
 }
-function figure(p) {
-  const breathe = Math.sin(p.t * 2.6) * 5;
+function head(p, breathe = 0) {
   const tilt = fn => { g.save(); g.translate(0, -230); g.rotate(p.tilt); g.transform(1, 0, -p.tilt * .5, 1, 0, 0); g.translate(p.yaw * 24, 230 + breathe * .8 + p.nod); fn(); g.restore(); };
-  g.save(); g.transform(1, 0, -p.tilt * 1.1 - p.yaw * .06, 1, 0, 0);                                // the whole body leans along
-  shape(box(-386, 0, 772, 440, 0), C.pants); shape(BODY, C.knit); if (!MODE && p.sink < 0) shape(band(-22, 60), C.faja); g.restore();
   tilt(() => {
     const sh = p.yaw * 20;
     shape(HEAD, C.skinL);
@@ -235,6 +232,12 @@ function figure(p) {
       g.save(); g.clip(TOP); g.fillStyle = C.hair; g.save(); g.translate(-12, 32); g.scale(.94, 1); g.fill(TOP); g.restore(); g.fillRect(-352, -850, 704, 290); g.restore();
     });
   });
+}
+function figure(p) {
+  const breathe = Math.sin(p.t * 2.6) * 5;
+  g.save(); g.transform(1, 0, -p.tilt * 1.1 - p.yaw * .06, 1, 0, 0);                                // the whole body leans along
+  shape(box(-386, 0, 772, 440, 0), C.pants); shape(BODY, C.knit); if (!MODE && p.sink < 0) shape(band(-22, 60), C.faja); g.restore();
+  head(p, breathe);
   if (p.openA > .02) [-1, 1].forEach(s => {
     const x = s * lerp(210, 540, p.openA), y = lerp(20, -330, p.openA);
     sleeve(s * 330, -120, s * 470, 20, x, y + 80); at(x, y, s * .35 + Math.sin(p.t * 3 + s) * .05, [s * -1.05, 1.05], palm);
@@ -328,4 +331,8 @@ function draw(t) {
   reach(t);
   captions(t);
 }
-window.scene = { draw, DUR, ready: document.fonts.load('700 60px Barlow') };
+window.scene = {
+  draw, DUR, ready: document.fonts.load('700 60px Barlow'), happy: 8.05, tense: 6.3,
+  sheet: [0, 1.5, 2.5, 3.6, 4.6, 5.9, 6.3, 6.55, 7.1, 8.15, 8.4, 9.3, 10.5, 11.5, 13.3],
+  cues: [['boom_2', 0, .5], ['pop_1', .95, .35], ['whoosh_2', 2.7, .5], ['ding_2', 3.35, .3], ['boom_3', 4.12, .4], ['tik_tik_1', 5.5, .35, .9], ['record_scratch_1', 6.4, .5, .5], ['swish_1', 6.62, .5], ['whoosh_5', 7.9, .5], ['pop_2', 8.1, .5], ['bubble_1', 8.45, .4], ['swish_1', 10.25, .45], ['pop_1', 10.85, .5], ['ding_2', 11.3, .45]],
+};

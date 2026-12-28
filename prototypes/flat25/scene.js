@@ -3,9 +3,9 @@
    its far edge z = 0; the figure sits right behind it. draw(t) is a pure function of time. */
 const W = 1080, H = 1920, F = 1600, DUR = 13.6;
 const C = {
-  dark: '#0b5a45', mid: '#138a66', ink: '#2c3a36',
-  skin: '#d68f74', skinL: '#eaae97', skinD: '#bf6c58',
-  hair: '#2e3b38', hairL: '#2f6b59', silver: '#c9d8d2', knit: '#f6a1dc', knitS: '#ec8fd0', white: '#ffffff', mint: '#cffdea', mintD: '#9fecd0', gold: '#ffc94a', goldD: '#d9962a',
+  dark: '#0b5a45', mid: '#138a66', ink: '#2d3c37',
+  skin: '#d18875', skinL: '#e8a698', skinD: '#c26a58',
+  hair: '#2d3c37', hairL: '#2f6b59', knit: '#b9a6f6', faja: '#ffc94a', pants: '#6a58c4', white: '#ffffff', mint: '#cffdea', mintD: '#9fecd0', gold: '#ffc94a', goldD: '#d9962a',
 };
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 
@@ -62,7 +62,7 @@ function setCam(t) {
     x: K(0, [2.75, -70, io, .5], [5.35, 0, io, .5], [7.9, 0, io, .8]),
     h: K(400, [2.75, 250, io, .5], [5.35, 520, io, .5], [7.9, 1080, io, .9]),
     d: K(1660, [.05, 1540, lin, 2.6], [2.75, 1230, io, .5], [3.3, 1180, lin, 1.9], [5.35, 1700, io, .5]),
-    fy: K(1770, [2.75, 1690, io, .5], [5.35, 1560, io, .5], [6.42, 1800, out, .16], [7.9, 1290, io, .9]),
+    fy: K(1770, [2.75, 1690, io, .5], [5.35, 1560, io, .5], [6.42, 1800, out, .16], [7.9, 1318, io, .9]),
   };
   if (t > 6.42) cam.d = key(t, [[0, 1700], [6.42, 1480, out, .16], [7.9, 2640, io, .9], [8.9, 2520, lin, 4.7]]);
   const sh = t > 6.42 && t < 6.9 ? Math.exp(-(t - 6.42) * 9) * 9 : 0;
@@ -116,7 +116,7 @@ function table() {
 }
 
 /* ---------- things on the table (origin = middle of the base, y up is negative) ---------- */
-const DK = { a: '#35594e', l: '#4d786a', o: '#1f4238' }, LT = { a: '#b2f0d5', l: '#e4fff5', o: '#86cdb0' };
+const DK = { a: '#35594e', l: '#4d786a', o: '#29483f' }, LT = { a: '#b2f0d5', l: '#e4fff5', o: '#86cdb0' };
 const PROPS = {
   mate(c) {                                                   // the hero: gourd with the golden bombilla
     shape('M18,-190 L78,-338 L122,-352', null, C.goldD, 27); shape('M18,-190 L78,-338 L122,-352', null, C.gold, 15);
@@ -166,78 +166,82 @@ function prop(name, x, z, c, o = {}) {
 }
 
 /* ---------- hands ---------- */
+const LINE = 17;
 function fist(point) {
-  if (point) shape('M8,-40 L14,-172', null, C.skin, 46);
-  shape(ell(0, 0, 76, 70), C.skin);
-  if (!MODE) { shape('M-40,-26 C-10,-40 30,-34 44,-14 M-46,4 C-10,-10 28,-6 42,14 M-36,32 C-8,22 18,24 30,36', null, C.skinD, 8); }
-  shape('M-62,22 C-52,-20 -8,-8 4,8', null, C.skin, 34); if (!MODE) shape('M-46,38 C-30,8 0,8 14,18', null, C.skinD, 7);
+  if (point) shape('M20,-30 L26,-176', null, C.skin, 58);
+  shape(ell(0, 0, 80), C.skin);
+  if (!MODE) shape('M-46,-14 C-20,-44 44,-34 42,4 C40,38 -14,36 -14,6', null, C.skinD, LINE);
 }
 function palm() {
-  [[-44, -.5], [-14, -.16], [18, .14], [48, .46]].forEach(([x, r]) => at(x, -34, r, 1, () => shape('M0,0 L0,-72', null, C.skin, 36)));
-  shape('M-40,16 L-98,-18', null, C.skin, 38); shape(ell(0, 0, 70, 66), C.skin); if (!MODE) shape('M-30,20 C-6,-2 22,-4 38,8', null, C.skinD, 7);
+  [[-46, -.42], [-15, -.13], [17, .13], [48, .42]].forEach(([x, r]) => at(x, -30, r, 1, () => shape('M0,0 L0,-74', null, C.skin, 42)));
+  shape('M-40,18 L-96,-10', null, C.skin, 44); shape(ell(0, 0, 74), C.skin);
 }
 function clasp() {
-  shape(ell(-62, 22, 66, 62), C.skin); shape(ell(62, 22, 66, 62), C.skin); shape('M-20,-10 L-10,-78 M22,-6 L20,-84', null, C.skin, 46);
-  if (!MODE) shape('M-44,-84 C-42,-112 -4,-112 2,-86 M2,-86 C6,-116 44,-112 42,-80 L42,-30 M-40,-60 L-42,-26 M50,-16 C10,-26 -52,-26 -52,0 C-52,26 48,12 48,40 C48,62 0,66 -34,62', null, C.skinD, 9);
+  shape(ell(-60, 10, 74), C.skin); shape(ell(60, 10, 74), C.skin); shape(box(-60, 0, 120, 84, 0), C.skin);
+  shape('M-26,-20 L-25,-94 M26,-20 L25,-94', null, C.skin, 54);
+  if (!MODE) shape('M-52,-52 L-50,-94 C-48,-126 -1,-126 0,-94 L0,-54 M0,-94 C2,-126 48,-126 50,-94 L52,-52 M40,-24 L-26,-24 C-64,-24 -64,28 -26,28 L28,28 C66,28 66,76 28,76 L-30,76', null, C.skinD, LINE);
 }
-function sleeve(x0, y0, cx, cy, x1, y1) {
-  const d = `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`; shape(d, null, MODE ? C.knit : C.knitS, 134);
-}
+function sleeve(x0, y0, cx, cy, x1, y1) { shape(`M${x0},${y0} Q${cx},${cy} ${x1},${y1}`, null, C.knit, 150); }
 
 /* ---------- Don Anselmo ---------- */
-const HEAD = new Path2D('M-322,-900 L-322,-400 C-300,-270 -150,-180 0,-180 C150,-180 300,-270 322,-400 L322,-900 Z');
-const HAIR = new Path2D('M-335,-600 C-430,-640 -445,-860 -335,-965 C-240,-1070 -100,-1092 0,-1092 C100,-1092 240,-1070 335,-965 C445,-860 430,-640 335,-600 L294,-588 C258,-596 264,-700 250,-800 Q0,-930 -250,-800 C-264,-700 -258,-596 -294,-588 Z');
-// tilted boina, heavier on one side; full beard from the sideburns down, moustache and chin in one dark mass
-const BOINA = new Path2D('M-398,-812 C-440,-960 -270,-1120 0,-1150 C230,-1172 468,-1066 458,-915 C452,-806 362,-790 262,-806 Q0,-905 -250,-790 C-310,-760 -380,-752 -398,-812 Z');
-const BEARD = new Path2D('M-336,-640 L-336,-400 C-318,-235 -170,-128 0,-128 C170,-128 318,-235 336,-400 L336,-640 L256,-640 C258,-520 236,-428 176,-424 C116,-420 74,-482 0,-482 C-74,-482 -116,-420 -176,-424 C-236,-428 -258,-520 -256,-640 Z');
-const BODY = new Path2D('M-322,-430 C-390,-330 -462,-170 -470,-70 Q-472,0 -404,0 L404,0 Q472,0 470,-70 C462,-170 390,-330 322,-430 Z');
+/* Construction rules: few big shapes; same colours melt together without an edge; light is a shape of its own
+   (straight strip on the head, crescent on the dark mass); one line weight; nothing shades the figure. */
+const HEAD = new Path2D('M-322,-960 L-322,-352 C-262,-236 -140,-180 0,-180 C140,-180 262,-236 322,-352 L322,-960 Z');
+// boina, hair and sideburns are one dark mass
+const TOP = new Path2D('M-322,-588 C-286,-572 -262,-596 -252,-660 L-234,-806 Q0,-926 234,-806 L252,-660 C262,-596 286,-572 322,-588 L322,-640 C368,-664 394,-712 392,-772 C391,-800 386,-822 374,-838 C450,-846 474,-932 428,-1012 C366,-1120 170,-1180 -20,-1162 C-220,-1144 -384,-1062 -416,-950 C-436,-880 -420,-838 -376,-834 C-388,-812 -394,-792 -392,-766 C-388,-708 -366,-664 -322,-640 Z');
+// half a moustache: a wedge from the nose into a long hanging lobe
+const TACHE = new Path2D('M10,-520 L-196,-438 C-246,-414 -258,-366 -254,-312 L-248,-262 C-242,-206 -152,-206 -148,-262 L-146,-318 C-142,-350 -112,-352 -84,-352 C-50,-352 -28,-384 10,-386 Z');
+const BODY = new Path2D('M-322,-430 C-352,-330 -388,-180 -394,-60 L-394,10 Q0,140 394,10 L394,-60 C388,-180 352,-330 322,-430 Z');
+const band = (y, h) => `M-394,${y} Q0,${y + 130} 394,${y} L386,${y + h} Q0,${y + h + 130} -386,${y + h} Z`;
 /* no outlines and no lid lines: the skin simply cuts the white eye flat, thick brows do the acting */
 function face(p) {
   const fx = p.yaw * 52, fy = p.pitch * 26;
   const eye = (s, lid) => {
-    const x = s * 88 + fx, y = -560 + fy, cut = y - 74 + lid * 148;
+    const x = s * 84 + fx, y = -560 + fy, cut = y - 70 + lid * 140;
     if (lid > .93) return;
     g.save(); g.beginPath(); g.rect(x - 90, cut, 180, 200); g.clip();
-    shape(ell(x, y, 74), C.white); g.save(); g.clip(ell(x, y, 74));
-    shape(ell(x + p.gx * 34, Math.max(y + p.gy * 32, cut + 16), 34), C.ink); g.restore(); g.restore();
+    shape(ell(x, y, 70), C.white); g.save(); g.clip(ell(x, y, 70));
+    const px = x + p.gx * 30 - s * 4, pq = Math.max(y + p.gy * 32, cut + 14);
+    shape(ell(px, pq, 32), C.ink); if (p.gy > .55) shape(box(px - 32, pq, 64, 80, 0), C.ink); g.restore(); g.restore();
   };
-  const brow = (s, lid, b) => at(s * 116 + fx * 1.15, -560 + fy - lerp(112, 34, lid) - b[0], s * b[1], 1, () => shape(`M-68,${b[2] * .4} Q0,${-b[2] * 1.3} 68,${b[2] * .4}`, null, C.ink, 60));
+  const brow = (s, lid, b) => at(s * 116 + fx * 1.15, -560 + fy - lerp(112, 34, lid) - b[0], s * b[1], 1, () => shape(`M-68,${b[2] * .4} Q0,${-b[2] * 1.3} 68,${b[2] * .4}`, null, C.ink, 66));
   eye(-1, p.lidL); eye(1, p.lidR);
-  // beard: the jaw drops a little when he talks
-  at(p.yaw * 20, -482 + fy * .6, 0, [1, 1 + p.open * .045], () => { g.translate(0, 482); rim(BEARD, C.hairL, C.hair, p.yaw * 14, 0, .94);
-    [-1, 1].forEach(k => shape(`M${k * 196},-372 Q${k * 204},-296 ${k * 158},-236`, null, C.silver, 24)); });                  // grey streaks
-  // mouth: dark red, tongue, a row of teeth above and a glimpse below
-  const mx = fx * 1.05, my = -352 + fy, w = lerp(62, 104, p.smile), o = p.open * lerp(74, 96, p.smile), c = p.smile * 22;
+  // mouth first, it peeks out under the moustache: teeth fill the notch, tongue, a sliver of lower teeth
+  const mx = fx, w = lerp(66, 84, p.smile), top = -410 + fy, o = p.open * lerp(74, 92, p.smile), bot = -348 + fy + o;
   if (o > 6) {
-    const m = new Path2D(`M${mx - w},${my - c} Q${mx},${my + c * .5} ${mx + w},${my - c} C${mx + w},${my + o * .8} ${mx + w * .6},${my + o + 12} ${mx},${my + o + 12} C${mx - w * .6},${my + o + 12} ${mx - w},${my + o * .8} ${mx - w},${my - c} Z`);
-    g.save(); g.clip(m); g.fillStyle = '#980013'; g.fill(m); shape(ell(mx + 8, my + o + 18, w * .72, 42), '#dc2f40'); shape(box(mx - w * 1.1, my - c - 40, w * 2.2, 40 + c + 20, 14), C.white); g.restore();
-  } else shape(`M${mx - w * .75},${my - c + 6} Q${mx},${my + c * 1.7 - 12} ${mx + w * .75},${my - c + 6}`, null, C.skinD, 16);
-  shape(ell(p.yaw * 82, -492 + fy * 1.3, 50, 52), C.skin);
+    const m = new Path2D(`M${mx - w},${top} L${mx + w},${top} L${mx + w},${bot - o * .45} C${mx + w * .92},${bot + 12} ${mx - w * .92},${bot + 12} ${mx - w},${bot - o * .45} Z`);
+    g.save(); g.clip(m); g.fillStyle = '#960516'; g.fill(m); shape(ell(mx + 6, bot + 6, w * .66, Math.min(44, o * .62)), '#dc2f40');
+    g.fillStyle = C.white; g.fillRect(mx - w, top, w * 2, 82); if (o > 56) g.fillRect(mx - w, bot - 12, w * 2, 30); g.restore();
+  } else if (p.smile > .5) shape(`M${mx - 60},${-338 + fy} Q${mx},${-296 + fy} ${mx + 60},${-338 + fy}`, null, C.skinD, LINE);
+  [-1, 1].forEach(k => at(p.yaw * 60, -500 + fy * 1.1, -k * (p.smile * .13 + p.open * .03) + p.sway * .4, [k, 1], () => { g.translate(0, 500); shape(TACHE, C.hair); }));
+  shape(ell(p.yaw * 82, -504 + fy * 1.3, 46), C.skin);
   brow(-1, p.lidL, p.browL); brow(1, p.lidR, p.browR);
 }
 function figure(p) {
   const breathe = Math.sin(p.t * 2.6) * 5;
   const tilt = fn => { g.save(); g.translate(0, -230); g.rotate(p.tilt); g.transform(1, 0, -p.tilt * .5, 1, 0, 0); g.translate(p.yaw * 24, 230 + breathe * .8 + p.nod); fn(); g.restore(); };
   g.save(); g.transform(1, 0, -p.tilt * 1.1 - p.yaw * .06, 1, 0, 0);                                // the whole body leans along
-  shape(BODY, C.knit); g.restore();
+  shape(box(-386, 0, 772, 440, 0), C.pants); shape(BODY, C.knit); if (!MODE && p.sink < 0) shape(band(-22, 60), C.faja); g.restore();
   tilt(() => {
-    [-1, 1].forEach(s => { const x = s * 346 - p.yaw * 34; shape(ell(x, -606, 66, 68), C.skinL); if (!MODE) shape(ell(x - s * 18, -606, 52, 56), C.skin); });
-    rim(HEAD, C.skinL, C.skin, p.yaw * 22, 0, .915);
-    if (MODE) shape(BEARD, C.hair);
+    const sh = p.yaw * 20;
+    shape(HEAD, C.skinL);
+    if (!MODE) { g.save(); g.clip(HEAD); g.fillStyle = C.skin; g.fillRect(-292 + sh, -1000, 584, 1000); g.restore(); }   // straight light strips
+    [-1, 1].forEach(k => {                                                                        // the ear grows out of the face
+      const x = k * 338 - p.yaw * 30; shape(ell(x, -652, 62), C.skinL); if (!MODE) { shape(ell(x - k * 22, -654, 54), C.skin); }
+    });
     if (!MODE) face(p);
-    at(p.yaw * 14, p.pitch * 4, 0, 1, () => rim(HAIR, C.hairL, C.hair, 0, 0, .955));
-    at(p.yaw * 6, p.pitch * 14 - p.nod * .3, p.sway * .5, 1, () => {                                 // the boina follows late
-      shape('M52,-1140 L66,-1184', null, C.hair, 30); rim(BOINA, C.hairL, C.hair, -40, 26);
-      if (!MODE) shape('M-372,-800 C-320,-776 -290,-800 -240,-822 Q0,-936 268,-836 C340,-822 396,-824 428,-850', null, C.hairL, 13);
+    at(p.yaw * 10, p.pitch * 6 - p.nod * .25, p.sway * .3, 1, () => {
+      shape('M34,-1150 L46,-1196', null, C.hair, 40); shape(TOP, C.hairL); if (MODE) return;
+      g.save(); g.clip(TOP); g.fillStyle = C.hair; g.save(); g.translate(-12, 32); g.scale(.94, 1); g.fill(TOP); g.restore(); g.fillRect(-352, -850, 704, 290); g.restore();
     });
   });
   if (p.openA > .02) [-1, 1].forEach(s => {
     const x = s * lerp(210, 540, p.openA), y = lerp(20, -330, p.openA);
-    sleeve(s * 400, -120, s * 500, -20, x, y + 80); at(x, y, s * .35 + Math.sin(p.t * 3 + s) * .05, [s * -1.05, 1.05], palm);
+    sleeve(s * 330, -120, s * 470, 20, x, y + 80); at(x, y, s * .35 + Math.sin(p.t * 3 + s) * .05, [s * -1.05, 1.05], palm);
   });
   else {
-    if (p.wag > .02) { const x = lerp(200, 330, p.wag), y = lerp(20, -215, p.wag); sleeve(400, -40, 440, 0, x + 14, y + 90); at(x, y, p.wagR, 1.12, () => fist(true)); }
-    at(0, -92 + p.claspY + breathe, 0, 1.12, p.wag > .02 ? () => at(-60, 20, 0, 1, () => fist(false)) : clasp);
+    if (p.wag > .02) { const x = lerp(200, 330, p.wag), y = lerp(20, -215, p.wag); sleeve(320, -120, 470, 60, x + 10, y + 90); at(x, y, p.wagR, 1.12, () => fist(true)); }
+    at(0, -92 + p.claspY + breathe, 0, 1.06, p.wag > .02 ? () => at(-60, 20, 0, 1, () => fist(false)) : clasp);
   }
 }
 
@@ -264,8 +268,8 @@ function acting(t) {
     wag: q([0, 0], [6.4, 1, back, .28], [7.75, 0]), wagR: .1 + Math.sin((t - 6.5) * 17) * .3 * clamp((t - 6.6) / .1) * clamp((7.55 - t) / .2),
     openA: q([0, 0], [8.1, 1, back, .45], [10.05, .72], [11.3, 1]),
     sway: Math.sin(t * 2.2) * .03 + Math.exp(-Math.abs(t - 6.5) * 5) * Math.sin(t * 40) * .1,
-    claspY: q([0, 0], [6.42, 60]), sink: q([0, 0], [2.75, 385, io, .45], [5.35, 0, io, .5]),
-    white: q([0, 0], [8.0, 26, back, .4]),
+    claspY: q([0, 0], [6.42, 60]), sink: q([0, 0], [2.75, 385, io, .45], [5.35, 0, io, .5], [8.1, -150, back, .5]),
+    white: q([0, 0], [8.0, 21, back, .4]),
   };
 }
 
@@ -274,10 +278,10 @@ function reach(t) {
   const k = key(t, [[0, 0], [5.45, 1, io, .85], [6.42, 1.03, out, .1], [6.62, 0, io, .32]]); if (k <= 0) return;
   const [bx, by] = proj(MATE.x + 112, 324, MATE.z), x = lerp(W + 420, bx + 78, k), y = lerp(H + 260, by + 26, k), j = t > 6.42 ? Math.sin(t * 110) * 7 : 0;
   at(x + j, y, -.12, 1.25, () => {
-    shape('M120,70 L620,420', null, '#14513f', 190); shape('M150,78 L640,420', null, '#2b9a78', 150); shape('M112,64 L142,86', null, C.white, 168);
-    const s = '#a8674b', d = '#8a4d36';
-    shape(ell(60, 34, 84, 76, .6), s); shape('M10,-4 L-52,-22', null, s, 42); shape('M8,56 L-46,18', null, s, 40);
-    shape('M58,-24 C38,-8 26,4 30,22 M96,-10 C74,2 58,20 60,40 M116,24 C98,28 86,44 88,62', null, d, 9);
+    const s = '#9c5f48', d = '#7d4735';
+    shape('M130,74 L640,430', null, '#2f6b59', 176); shape('M122,88 L640,450', null, '#35594e', 140);
+    shape(ell(56, 36, 88), s); shape('M20,0 L-50,-24', null, s, 50); shape('M20,62 L-44,24', null, s, 48);
+    shape('M22,-14 C48,-38 112,-14 100,30 C92,62 40,56 46,24', null, d, 15);
   });
 }
 
@@ -322,7 +326,6 @@ function draw(t) {
     shape(p2, null, 'rgba(255,255,255,.95)', 13 * sk * a);
   });
   reach(t);
-  const v = 1 - warm; if (v > 0) { const r = g.createRadialGradient(W / 2, 1050, 520, W / 2, 1050, 1250); r.addColorStop(0, 'rgba(3,46,36,0)'); r.addColorStop(1, `rgba(3,46,36,${.3 * v})`); g.fillStyle = r; g.fillRect(0, 0, W, H); }
   captions(t);
 }
 window.scene = { draw, DUR, ready: document.fonts.load('700 60px Barlow') };

@@ -2,7 +2,7 @@
 
 Flat vector figures and props as cards in a real perspective space (canvas 2D, no Three.js). Independent of `engine/`; the daily reels are not touched.
 
-- `node prototypes/flat25/render.js [out.mp4]` renders the reel with sound (default `out/flat25_nona.mp4`, needs Playwright + ffmpeg).
+- `node prototypes/flat25/render.js [out.mp4]` renders the reel with sound (default `out/flat25_anselmo.mp4`, needs Playwright + ffmpeg).
 - `node prototypes/flat25/render.js sheet.jpg --sheet` gives a contact sheet in seconds.
 - Opening `index.html` plays the scene live in the browser (silent).
 

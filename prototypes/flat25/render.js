@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const FPS = 30, ROOT = path.join(__dirname, '../..'), SFX = path.join(ROOT, 'assets/sfx');
-const sheet = process.argv.includes('--sheet'), outFile = path.resolve(process.argv[2] || path.join(ROOT, 'out/flat25_nona.mp4'));
+const sheet = process.argv.includes('--sheet'), outFile = path.resolve(process.argv[2] || path.join(ROOT, 'out/flat25_anselmo.mp4'));
 const CUES = [['boom_2', .0, .5], ['pop_1', .95, .35], ['whoosh_2', 2.7, .5], ['ding_2', 3.35, .3], ['boom_3', 4.12, .4], ['tik_tik_1', 5.5, .35, .9], ['record_scratch_1', 6.4, .5, .5], ['swish_1', 6.62, .5], ['whoosh_5', 7.9, .5], ['pop_2', 8.1, .5], ['bubble_1', 8.45, .4], ['swish_1', 10.25, .45], ['pop_1', 10.85, .5], ['ding_2', 11.3, .45]];
 
 // small music bed: low pulse while she guards the bombilla, plucked major chords once she smiles

@@ -4,8 +4,8 @@
 const W = 1080, H = 1920, F = 1600, DUR = 13.6;
 const C = {
   dark: '#0b5a45', mid: '#138a66', ink: '#2c3a36',
-  skin: '#e2a184', skinL: '#f2c0a8', skinD: '#cc7a63',
-  hair: '#2e3b38', hairL: '#2f6b59', silver: '#c9d8d2', knit: '#f6a1dc', knitD: '#e07fc4', white: '#ffffff', mint: '#cffdea', mintD: '#9fecd0', gold: '#ffc94a', goldD: '#d9962a',
+  skin: '#d68f74', skinL: '#eaae97', skinD: '#bf6c58',
+  hair: '#2e3b38', hairL: '#2f6b59', silver: '#c9d8d2', knit: '#f6a1dc', knitS: '#ec8fd0', white: '#ffffff', mint: '#cffdea', mintD: '#9fecd0', gold: '#ffc94a', goldD: '#d9962a',
 };
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 
@@ -181,12 +181,15 @@ function clasp() {
   if (!MODE) shape('M-44,-84 C-42,-112 -4,-112 2,-86 M2,-86 C6,-116 44,-112 42,-80 L42,-30 M-40,-60 L-42,-26 M50,-16 C10,-26 -52,-26 -52,0 C-52,26 48,12 48,40 C48,62 0,66 -34,62', null, C.skinD, 9);
 }
 function sleeve(x0, y0, cx, cy, x1, y1) {
-  const d = `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`; shape(d, null, C.knitD, 140); shape(d, null, C.knit, 132);
+  const d = `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`; shape(d, null, MODE ? C.knit : C.knitS, 134);
 }
 
-/* ---------- the Nona ---------- */
+/* ---------- Don Anselmo ---------- */
 const HEAD = new Path2D('M-322,-900 L-322,-400 C-300,-270 -150,-180 0,-180 C150,-180 300,-270 322,-400 L322,-900 Z');
 const HAIR = new Path2D('M-335,-600 C-430,-640 -445,-860 -335,-965 C-240,-1070 -100,-1092 0,-1092 C100,-1092 240,-1070 335,-965 C445,-860 430,-640 335,-600 L294,-588 C258,-596 264,-700 250,-800 Q0,-930 -250,-800 C-264,-700 -258,-596 -294,-588 Z');
+// tilted boina, heavier on one side; full beard from the sideburns down, moustache and chin in one dark mass
+const BOINA = new Path2D('M-398,-812 C-440,-960 -270,-1120 0,-1150 C230,-1172 468,-1066 458,-915 C452,-806 362,-790 262,-806 Q0,-905 -250,-790 C-310,-760 -380,-752 -398,-812 Z');
+const BEARD = new Path2D('M-336,-640 L-336,-400 C-318,-235 -170,-128 0,-128 C170,-128 318,-235 336,-400 L336,-640 L256,-640 C258,-520 236,-428 176,-424 C116,-420 74,-482 0,-482 C-74,-482 -116,-420 -176,-424 C-236,-428 -258,-520 -256,-640 Z');
 const BODY = new Path2D('M-322,-430 C-390,-330 -462,-170 -470,-70 Q-472,0 -404,0 L404,0 Q472,0 470,-70 C462,-170 390,-330 322,-430 Z');
 /* no outlines and no lid lines: the skin simply cuts the white eye flat, thick brows do the acting */
 function face(p) {
@@ -200,34 +203,32 @@ function face(p) {
   };
   const brow = (s, lid, b) => at(s * 116 + fx * 1.15, -560 + fy - lerp(112, 34, lid) - b[0], s * b[1], 1, () => shape(`M-68,${b[2] * .4} Q0,${-b[2] * 1.3} 68,${b[2] * .4}`, null, C.ink, 60));
   eye(-1, p.lidL); eye(1, p.lidR);
+  // beard: the jaw drops a little when he talks
+  at(p.yaw * 20, -482 + fy * .6, 0, [1, 1 + p.open * .045], () => { g.translate(0, 482); rim(BEARD, C.hairL, C.hair, p.yaw * 14, 0, .94);
+    [-1, 1].forEach(k => shape(`M${k * 196},-372 Q${k * 204},-296 ${k * 158},-236`, null, C.silver, 24)); });                  // grey streaks
   // mouth: dark red, tongue, a row of teeth above and a glimpse below
-  const mx = fx * 1.05, my = -352 + fy * 1.1, w = lerp(66, 112, p.smile), o = p.open * lerp(78, 108, p.smile), c = p.smile * 22;
+  const mx = fx * 1.05, my = -352 + fy, w = lerp(62, 104, p.smile), o = p.open * lerp(74, 96, p.smile), c = p.smile * 22;
   if (o > 6) {
     const m = new Path2D(`M${mx - w},${my - c} Q${mx},${my + c * .5} ${mx + w},${my - c} C${mx + w},${my + o * .8} ${mx + w * .6},${my + o + 12} ${mx},${my + o + 12} C${mx - w * .6},${my + o + 12} ${mx - w},${my + o * .8} ${mx - w},${my - c} Z`);
     g.save(); g.clip(m); g.fillStyle = '#980013'; g.fill(m); shape(ell(mx + 8, my + o + 18, w * .72, 42), '#dc2f40'); shape(box(mx - w * 1.1, my - c - 40, w * 2.2, 40 + c + 20, 14), C.white); g.restore();
-  } else shape(`M${mx - w * .8},${my - c} Q${mx},${my + c * 1.7} ${mx + w * .8},${my - c}`, null, C.skinD, 17);
-  [-1, 1].forEach(s => shape(`M${mx + s * (w + 40)},${my - 46 - c} Q${mx + s * (w + 66)},${my - 14 - c} ${mx + s * (w + 44)},${my + 22 - c}`, null, C.skinD, 11));  // laugh lines
-  shape(ell(p.yaw * 82, -488 + fy * 1.3, 52, 50), C.skinL); shape(ell(p.yaw * 82, -484 + fy * 1.3, 46, 46), C.skin);
+  } else shape(`M${mx - w * .75},${my - c + 6} Q${mx},${my + c * 1.7 - 12} ${mx + w * .75},${my - c + 6}`, null, C.skinD, 16);
+  shape(ell(p.yaw * 82, -492 + fy * 1.3, 50, 52), C.skin);
   brow(-1, p.lidL, p.browL); brow(1, p.lidR, p.browR);
 }
-function nona(p) {
+function figure(p) {
   const breathe = Math.sin(p.t * 2.6) * 5;
-  const tilt = fn => { g.save(); g.translate(0, -230); g.rotate(p.tilt); g.transform(1, 0, p.tilt * .5, 1, 0, 0); g.translate(p.yaw * 20, 230 + breathe * .8 + p.nod); fn(); g.restore(); };
-  tilt(() => at(-p.yaw * 40, -1142, p.sway - p.tilt * .5, 1, () => {
-    rim(ell(0, -10, 146, 128), C.hairL, C.hair, -26, 16);
-    if (!MODE) shape('M-92,-32 C-70,-92 -10,-108 40,-92', null, C.silver, 20);
-  }));
-  shape(BODY, C.knit);
+  const tilt = fn => { g.save(); g.translate(0, -230); g.rotate(p.tilt); g.transform(1, 0, -p.tilt * .5, 1, 0, 0); g.translate(p.yaw * 24, 230 + breathe * .8 + p.nod); fn(); g.restore(); };
+  g.save(); g.transform(1, 0, -p.tilt * 1.1 - p.yaw * .06, 1, 0, 0);                                // the whole body leans along
+  shape(BODY, C.knit); g.restore();
   tilt(() => {
-    [-1, 1].forEach(s => {
-      const x = s * 346 - p.yaw * 34; shape(ell(x, -598, 66, 68), C.skinL); if (!MODE) shape(ell(x - s * 18, -598, 52, 56), C.skin);
-      shape(ell(x + s * 8, -506 + Math.abs(p.sway) * 20, 27), C.gold);
-    });
+    [-1, 1].forEach(s => { const x = s * 346 - p.yaw * 34; shape(ell(x, -606, 66, 68), C.skinL); if (!MODE) shape(ell(x - s * 18, -606, 52, 56), C.skin); });
     rim(HEAD, C.skinL, C.skin, p.yaw * 22, 0, .915);
+    if (MODE) shape(BEARD, C.hair);
     if (!MODE) face(p);
-    at(p.yaw * 10, p.pitch * 8, 0, 1, () => {
-      rim(HAIR, C.hairL, C.hair, -38, 26);
-      if (!MODE) { g.save(); g.clip(HAIR); shape('M-250,-790 C-230,-930 -130,-1030 40,-1110 L130,-1110 C-60,-1010 -150,-930 -176,-824 Z', C.silver); g.restore(); }  // her silver streak
+    at(p.yaw * 14, p.pitch * 4, 0, 1, () => rim(HAIR, C.hairL, C.hair, 0, 0, .955));
+    at(p.yaw * 6, p.pitch * 14 - p.nod * .3, p.sway * .5, 1, () => {                                 // the boina follows late
+      shape('M52,-1140 L66,-1184', null, C.hair, 30); rim(BOINA, C.hairL, C.hair, -40, 26);
+      if (!MODE) shape('M-372,-800 C-320,-776 -290,-800 -240,-822 Q0,-936 268,-836 C340,-822 396,-824 428,-850', null, C.hairL, 13);
     });
   });
   if (p.openA > .02) [-1, 1].forEach(s => {
@@ -254,7 +255,7 @@ function acting(t) {
     lidL: Math.max(lidL, blink), lidR: Math.max(lidR, blink),
     yaw: q([0, -.15], [.95, .2, io, .5], [2.8, .15], [5.35, 0], [5.95, .55, out, .2], [6.42, .1, out, .12], [8, 0], [9.2, -.4, io, .5], [10.3, .1, io, .4]),
     pitch: q([0, .15], [.95, 0], [2.8, .5], [5.35, .1], [6.42, -.2, out, .1], [8, 0], [10.25, .5, io, .3], [11.2, 0]),
-    tilt: q([0, -.03], [1.1, .035, io, .6], [2.8, 0], [5.95, .05, out, .2], [6.42, -.02, out, .1], [8, -.05, back, .4], [9.2, .06, io, .5], [10.3, -.03, io, .5]) + Math.sin(t * 1.7) * .006,
+    tilt: 1.5 * (q([0, -.03], [1.1, .035, io, .6], [2.8, 0], [5.95, .05, out, .2], [6.42, -.02, out, .1], [8, -.05, back, .4], [9.2, .06, io, .5], [10.3, -.03, io, .5])) + Math.sin(t * 1.7) * .006,
     nod: q([0, 0], [1.75, 26, out, .1], [1.9, 0], [6.42, -26, back, .2], [7.2, 0], [8, -26, back, .3], [8.5, 0]) + (talk ? Math.sin(t * 12) * 4 : 0),
     gx: q([0, 0], [2.95, -.55], [4.15, 0, out, .12], [5.7, .75, out, .1], [6.42, 0, out, .08], [9.2, -.4], [10.25, 0]),
     gy: q([0, .3], [.95, .3], [2.95, .75, out, .2], [4.15, .1, out, .12], [5.7, .65, out, .1], [6.42, .1, out, .08], [8, .15], [10.25, .85, out, .15], [11.3, .1]),
@@ -263,7 +264,7 @@ function acting(t) {
     wag: q([0, 0], [6.4, 1, back, .28], [7.75, 0]), wagR: .1 + Math.sin((t - 6.5) * 17) * .3 * clamp((t - 6.6) / .1) * clamp((7.55 - t) / .2),
     openA: q([0, 0], [8.1, 1, back, .45], [10.05, .72], [11.3, 1]),
     sway: Math.sin(t * 2.2) * .03 + Math.exp(-Math.abs(t - 6.5) * 5) * Math.sin(t * 40) * .1,
-    claspY: q([0, 0], [6.42, 60]), sink: q([0, 0], [2.75, 330, io, .45], [5.35, 0, io, .5]),
+    claspY: q([0, 0], [6.42, 60]), sink: q([0, 0], [2.75, 385, io, .45], [5.35, 0, io, .5]),
     white: q([0, 0], [8.0, 26, back, .4]),
   };
 }
@@ -302,7 +303,7 @@ function draw(t) {
     const s = back(clamp((t - 8) / .5)), w = Math.sin(t * 2) * 14; g.scale(s, s);
     shape(`M-560,40 C${-610 + w},-160 -520,-260 -500,-400 C${-480 - w},-560 -400,-640 0,-640 C400,-640 ${480 + w},-560 500,-400 C520,-260 ${610 - w},-160 560,40 Z`, C.white);
   });
-  at(cx, cy + p.sink * k, 0, k, () => { if (p.white > 0) { MODE = { col: C.white, grow: p.white }; nona(p); MODE = null; } nona(p); });
+  at(cx, cy + p.sink * k, 0, k, () => { if (p.white > 0) { MODE = { col: C.white, grow: p.white }; figure(p); MODE = null; } figure(p); });
   table();
   const hop = i => { const a = t - 8.02 - i * .05; return a > 0 && a < .45 ? Math.sin(a / .45 * Math.PI) * 60 : 0; };
   const slide = clamp((t - 10.25) / .6), tw = Math.sin(slide * Math.PI);

@@ -9,4 +9,4 @@ Flat vector figures and props as cards in a real perspective space (canvas 2D, n
 Style rules: monochrome green world with one warm accent, two-tone shapes with a light rim, mirrored mint shadows on the cloth, heavy eyelids,
 dark stage while tense, then pastel waves and a white sticker outline when the mood turns. Characters are our own, never those of the reference.
 
-In `scene.js`: `setCam` (camera keys), `acting` (face, hands, body), `CAP` (captions), `PROPS` (things on the table). Font: Nunito (OFL, `nunito-LICENSE.txt`).
+In `scene.js`: `setCam` (camera keys), `acting` (face, hands, body), `CAP` (captions), `PROPS` (things on the table). Font: Barlow (OFL, `barlow-LICENSE.txt`).

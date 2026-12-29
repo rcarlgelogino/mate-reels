@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Flat 2.5D: Don Anselmo, full body</title>
+<style>@font-face{font-family:Barlow;font-weight:700;src:url(barlow-700.woff2)}body{margin:0;background:#ffc814;display:grid;place-items:center;height:100vh}canvas{height:100vh}</style>
+<canvas id="c" width="1080" height="1920"></canvas><script src="scene.js"></script><script src="moves.js"></script>
+<script>if(!location.hash)scene.ready.then(()=>{const s=performance.now();(function f(){scene.draw(((performance.now()-s)/1000)%scene.DUR);requestAnimationFrame(f)})()})</script></html>

@@ -16,9 +16,20 @@ function bent([a, b, c], k = .32) { const m = (p, q, t) => [lerp(p[0], q[0], t),
 function hull(P) { const p = [...P].sort((a, b) => a[0] - b[0] || a[1] - b[1]), k = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), H = []; for (const l of [p, [...p].reverse()]) { const n = H.length; for (const q of l) { while (H.length >= n + 2 && k(H.at(-2), H.at(-1), q) <= 0) H.pop(); H.push(q); } H.pop(); } const d = new Path2D(); H.forEach((q, i) => i ? d.lineTo(...q) : d.moveTo(...q)); d.closePath(); return d; }
 /* round form in three flat tones: light edge towards the sun (dl wide), dark strip away from it (dd wide) */
 let L = 1;
+/* SOFT = 1: the edge between light and shade is blurred, as on a really round form, and metal and cloth get a soft highlight. 0 = the flat sheets. */
+let SOFT = 0;
+/* fill whose edge is soft: only the blurred shadow of the shape lands in the picture, the shape itself stays far outside */
+function softFill(p, col, blur) { const m = g.getTransform(), k = hypot(m.a, m.b); g.save(); g.setTransform(m.a, m.b, m.c, m.d, m.e - 9000, m.f); g.shadowOffsetX = 9000; g.shadowBlur = blur * k; g.shadowColor = g.fillStyle = col; g.fill(p); g.restore(); }
+function gloss(p, x, y, rx, ry, a = .6, col = '255,255,255') { if (MODE || !SOFT) return; g.save(); g.clip(p); g.translate(x, y); g.scale(rx, ry); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, `rgba(${col},${a})`); q.addColorStop(.45, `rgba(${col},${a * .4})`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); }
 function vol(p, base, dark, light, dd, dl = 5) {
   shape(p, base); if (MODE) return;
-  g.save(); g.clip(p); if (light) { g.fillStyle = light; g.fill(p); g.translate(-L * dl, dl * .4); g.clip(p); g.translate(L * dl, -dl * .4); }
+  g.save(); g.clip(p);
+  if (SOFT) {
+    if (light) { g.fillStyle = light; g.fill(p); g.translate(-L * dl * 1.3, dl * .6); g.clip(p); g.translate(L * dl * 1.3, -dl * .6); }
+    g.fillStyle = dark; g.fillRect(-4000, -4000, 8000, 6000); g.translate(L * dd * .75, -dd * .12); softFill(p, base, max(6, dd * 1.25));
+    g.restore(); return;
+  }
+  if (light) { g.fillStyle = light; g.fill(p); g.translate(-L * dl, dl * .4); g.clip(p); g.translate(L * dl, -dl * .4); }
   g.fillStyle = dark; g.fillRect(-4000, -4000, 8000, 6000); g.translate(L * dd, -dd * .15); g.fillStyle = base; g.fill(p); g.restore();
 }
 /* a round form with half width rx seen from the front and rz seen from the side */
@@ -177,7 +188,7 @@ function head(turn, x0, tilt, f, look, flow, sway) {
     ears.filter(e => e.c >= .22).forEach(e => ear(e, true));
     if (hat === 'open') return openHelm(on, look, turn, flow, sway);
     /* cap */
-    at(-8 * sin(turn), -24 - f.hat, f.hat * -.004 * sin(turn), 1, () => { shape(box(-9, -350, 18, 40, 9), look.hair); shape(CAP, look.hairL); inside(CAP, () => { g.scale(L, 1); g.fillStyle = look.hair; g.translate(-18, 14); g.fill(CAP); g.fillRect(-160, -214, 296, 40); }); });
+    at(-8 * sin(turn), -24 - f.hat, f.hat * -.004 * sin(turn), 1, () => { shape(box(-9, -350, 18, 40, 9), look.hair); shape(CAP, look.hairL); inside(CAP, () => { g.scale(L, 1); g.fillStyle = look.hair; g.translate(-18, 14); if (SOFT) softFill(CAP, look.hair, 26); else g.fill(CAP); g.fillRect(-160, -214, 296, 40); }); gloss(CAP, L * 62, -282, 74, 34, .3, '150,130,255'); });
   });
 }
 /* a feather on the helmet: it leans back and lags behind */
@@ -188,14 +199,14 @@ function plume(turn, y, col, flow, sway) {
 /* open helmet: round bowl, rim, nose guard */
 function openHelm(on, look, turn, flow, sway) {
   plume(turn, -318, look.plume, flow, sway);
-  const bowl = new Path2D('M-122,-196 C-126,-292 -62,-334 0,-334 C62,-334 126,-292 122,-196 Z'); vol(bowl, STEEL.b, STEEL.d, STEEL.l, 40, 8);
+  const bowl = new Path2D('M-122,-196 C-126,-292 -62,-334 0,-334 C62,-334 126,-292 122,-196 Z'); vol(bowl, STEEL.b, STEEL.d, STEEL.l, 40, 8); gloss(bowl, L * 52, -286, 44, 34, .95); gloss(bowl, -L * 96, -230, 26, 50, .4, '255,190,150');
   const n = on(0, 1.12), q = clamp(n.c, 0, 1); if (n.c > -.1) { const w = max(7, 13 * q); vol(poly([[n.x - w, -322 + 22 * (1 - q), 6], [n.x + w, -322 + 22 * (1 - q), 6], [n.x + w, -134, 8], [n.x - w, -134, 8]]), '#ffc814', '#e09a00', '#fff0a0', 7, 3); }
   vol(poly([[-130, -212, 12], [130, -212, 12], [130, -180, 12], [-130, -180, 12]]), '#ffc814', '#e09a00', '#fff0a0', 26, 4); if (!MODE) [-80, -40, 0, 40, 80].forEach(d => { const p = on(108 * sin(d * D)); if (p.c > .1) shape(ell(p.x * 1.14, -196, 6 * max(.4, p.c), 6), '#e09a00'); });
 }
 /* closed helmet: a bucket with a slit; only the eyes look out */
 function greatHelm(on, at2, f, look, turn, flow, sway) {
   plume(turn, -284, look.plume, flow, sway);
-  const q = poly([[-106, -296, 44], [106, -296, 44], [120, -96, 30], [84, 6, 30], [-84, 6, 30], [-120, -96, 30]]); vol(q, STEEL.b, STEEL.d, STEEL.l, 34, 8);
+  const q = poly([[-106, -296, 44], [106, -296, 44], [120, -96, 30], [84, 6, 30], [-84, 6, 30], [-120, -96, 30]]); vol(q, STEEL.b, STEEL.d, STEEL.l, 34, 8); gloss(q, L * 62, -236, 26, 70, .95); gloss(q, L * 66, -60, 20, 60, .6); gloss(q, -L * 98, -90, 24, 110, .4, '255,190,150');
   inside(q, () => {
     const P = []; for (let d = -58; d <= 58; d += 4) { const p = at2(d * D, 1.08); if (p.c > .02) P.push(p.x); }
     if (P.length > 1) { const a = min(...P), b = max(...P), sl = box(a, -172, b - a, 60, 14); shape(sl, C.ink); g.save(); g.clip(sl); [-1, 1].forEach(k => { const e = on(k * 35, 1.05); if (e.c > .1) { shape(ell(e.x, -140, 25 * e.c, 25), C.white); shape(ell(e.x + f.gx * 9 * e.c, -140 + f.gy * 8, 12 * e.c, 12), C.ink); g.fillStyle = C.ink; at(e.x, -166 - f.brow * .5, k * (f.rot - .22), 1, () => g.fillRect(-34, -14, 68, 18)); } }); g.restore(); }
@@ -205,7 +216,7 @@ function greatHelm(on, at2, f, look, turn, flow, sway) {
 }
 /* how the head follows the body: a neck lets him look towards us a bit longer, from behind we see the back of his head */
 const headFor = t => sign(t) * (abs(t) - 34 * D * sin(abs(t)));
-window.anselmo = { draw, headFor, knightLook, knee, vol, tube, ANS, STEEL, MAIL, POSE: { rest: STANCE, mate: MATE }, H: 935,
+window.anselmo = { draw, headFor, knightLook, knee, vol, tube, ANS, STEEL, MAIL, softFill, gloss, set soft(v) { SOFT = v; }, set light(v) { L = v; }, POSE: { rest: STANCE, mate: MATE }, H: 935,
   /* with the white outline of the flat sheets */
   paint(o, grow = 9) { MODE = { col: C.white, grow }; draw(o); MODE = null; draw(o); } };
 }

@@ -33,4 +33,9 @@ Don Anselmo as a flat drawing inside a real 3D world. `turn.js` draws him for an
 
 An 18 second film: knights chase Don Anselmo because he forgot his thermos. `node prototypes/flat25/render.js out/x.mp4 --page=chase` (add `--sheet` for a contact sheet).
 Everybody is drawn by `turn.js`: a knight is the same figure with another look (`anselmo.knightLook`), so measures, hands, light and white outline are the same. The world is flat cards and ground polygons in real perspective (canvas 2D, no three.js); `along()` places the cards next to the way, `shotA` to `shotE` are the five shots.
+
+Light in the film (`picture()` in `chase.js`): one sun, behind the figures on the right (`setCam({ sun, len })` = its x on the screen and the shadow length per unit of height).
+- `cast()` lays the outline of a thing on the ground away from the sun, in slices with true perspective: sharp at the feet, softer further away, loose from the feet in a jump.
+- `lit()` draws a figure as its own layer and lets light fall on it: cool side, warm seam towards the sun, colour thrown back by the ground. `shaded()` finds the part that stands in the shade of a tree (`crown`) or the castle (`wall`).
+- `anselmo.soft = 1` gives round, soft shading and highlights on metal (`gloss`); 0 (the default) keeps the flat drawing of the sheets.
 Rules: seen from the front, arms hang beside the body and legs grow out of the trousers without an edge; only from the side the near arm passes in front. A loose hand has closed fingers. Running is a cycle of points in space (`foot()`, `run()`), driven by the distance covered, so feet do not slide.

@@ -66,12 +66,13 @@ const P = {
     palm() { palm(52); FX.forEach((x, i) => part(chain([[x, 40], [x, 53 - OFF[i]]]))); folded(); thumbOver(); },
     edge() { part(BLOCK); ln('M-8,42 L7,42 Q14,42 14,35 L14,24'); thumbSide([[2, 12], [24, 18], [31, 41]], -.2); },
     ulna() { part(chain([[18, 20], [30, 40]], TR)); top(BLOCK, [0, 0, 24]); ln('M-9,40 L13,40 M25,25 L4,25 A7.5,7.5 0 0 0 4,40'); },
-    /* from the front: the knuckles are one connected ridge; the fingers only part below it, the thumb lies underneath */
+    /* from the front: one closed oval. The knuckles are a connected ridge, the fingers only part below it; ring and little finger
+       lean in at the bottom, the thumb lies underneath and ends below the middle finger */
     front() {
-      part(chain([[30, 0], [39, 21], [18, 22], [0, 21]], [8, 9, TR, TR]));
-      const up = i => -17 + OFF[i], lo = [10, 12, 10, 6];
-      top(FX.map((x, i) => chain([[x, up(i)], [x, lo[i]]]))); part(box(-30.7, -16, 61.4, 12, 3)); FX.forEach((x, i) => part(ell(x, up(i), 8.6, 8)));
-      gaps(-5, [13, 13, 9]); ln(FX.map((x, i) => `M${x - 3.5},${up(i) + 1} q3.5,-3.5 7,0`).join(' '));
+      const o = new Path2D('M-30.5,-5 C-31,-14 -26,-19.5 -18.5,-19.5 Q-16.5,-19.5 -15.5,-20.5 Q-12,-24 -7.5,-24 Q-3,-24 -.5,-22.5 Q3,-25.5 8,-25.5 Q13,-25.5 16,-22.5 Q18.5,-23.5 22,-23.5 C29,-23.5 32,-17 33,-9 C34.5,-1 38,6 38,13 C38,21 33,25.5 26,25.5 L12,25.5 C7,25.5 3.5,23 2.5,18.8 C-1,21.8 -7.5,21.5 -10.5,17.2 C-15,18.2 -21,14 -25,8.5 C-28.5,3.5 -30.3,0 -30.5,-5 Z');
+      part(o); if (MODE) return; g.save(); g.clip(o);
+      ln('M31.8,-7 L31.8,7 A7.9,7.9 0 0 1 16,7 M16,-6 L16,9 A8,8 0 0 1 0,9 M0,-6 L0,10 Q0,14 1.6,16.6 M-16,-4 Q-16,7 -11.2,14.8');
+      ln([[24, -15], [8, -17], [-8, -15.5], [-23, -11]].map(([x, y]) => `M${x - 3.5},${y} q3.5,-3.5 7,0`).join(' ')); g.restore();
     },
   },
   point: {

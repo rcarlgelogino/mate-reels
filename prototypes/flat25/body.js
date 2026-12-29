@@ -1,91 +1,106 @@
-/* Don Anselmo, model sheet: the complete body, drawn upright. Loads after scene.js and moves.js.
-   Skeleton: pelvis P, shoulder line S (each with its own tilt), neck, head; arms and legs by joint position.
-   The outlines are drawn around that skeleton: neck, shoulders, chest, soft belly, hips, trousers, shoes.
-   Units: ground y = 0, y down. Standing height about 1160, a bit more than three heads. */
+/* Don Anselmo, model sheet: small, compact, built from plain geometry (circle, half circle, rounded box, straight bar).
+   Loads after scene.js and moves.js (helpers, props, palette). About 2.7 heads tall; ground y = 0, y down.
+   Skeleton per pose: S = middle of the shoulder line, P = pelvis (each with a tilt), w = wrists, a = ankles. */
 {
-const { headSide, shoe, F0 } = window.parts, { PI, hypot, sin, cos, sqrt, min } = Math;
-const loop = pts => { const n = pts.length, p = new Path2D(), q = i => pts[(i + n) % n]; p.moveTo(...pts[0]); for (let i = 0; i < n; i++) { const [a, b, c, d] = [q(i - 1), q(i), q(i + 1), q(i + 2)]; p.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]); } return p; };
-const frame = (o, r) => (x, y) => [o[0] + x * cos(r) - y * sin(r), o[1] + x * sin(r) + y * cos(r)];
-const mirror = pts => [...pts, ...pts.slice().reverse().map(([f, x, y]) => [f, -x, y])];
-/* joint between a and b; s = side the joint points to */
-function joint(a, b, l1, l2, s) { const dx = b[0] - a[0], dy = b[1] - a[1], d = min(hypot(dx, dy), l1 + l2 - .5), u = [dx / hypot(dx, dy), dy / hypot(dx, dy)], m = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = sqrt(Math.max(0, l1 * l1 - m * m)); return [[a[0] + u[0] * m - u[1] * h * s, a[1] + u[1] * m + u[0] * h * s], [a[0] + u[0] * d, a[1] + u[1] * d]]; }
-const tube = (a, b, c, k) => { const mix = (p, q, u) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u)], p = mix(b, a, k), q = mix(b, c, k), s = (1 - k) / 2; return t => t < s ? mix(a, p, t / s) : t > 1 - s ? mix(q, c, (t - 1 + s) / s) : (u => mix(mix(p, b, u), mix(b, q, u), u))((t - s) / (1 - 2 * s)); };
-const line = (d, col, w = 7) => { if (!MODE) shape(d, null, col, w); };
-const clipTo = (p, fn) => { if (MODE) return; g.save(); g.clip(p); fn(); g.restore(); };
+const { PI, hypot, sin, cos, sqrt, min, max, atan2, tan } = Math, FAJ = '#c9166a', PD = '#3d1aa8', KD = '#07857f';
+const frame = (o, r = 0) => (x, y) => [o[0] + x * cos(r) - y * sin(r), o[1] + x * sin(r) + y * cos(r)];
 const M = p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+const line = (d, col, w = 7) => { if (!MODE) shape(d, null, col, w); };
+const inside = (p, fn) => { if (MODE) return; g.save(); g.clip(p); fn(); g.restore(); };
+/* polygon with rounded corners: [[x, y, radius], ...] */
+function poly(pts) { const p = new Path2D(), n = pts.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; p.moveTo(...m(pts[n - 1], pts[0])); pts.forEach((a, i) => { const b = pts[(i + 1) % n]; p.arcTo(a[0], a[1], ...m(a, b), a[2] ?? 0); p.lineTo(...m(a, b)); }); p.closePath(); return p; }
+const P3 = (f, x, y, r) => [...f(x, y), r];
+function joint(a, b, l, s) { if (!s) return [[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], b]; const dx = b[0] - a[0], dy = b[1] - a[1], D = hypot(dx, dy), d = min(D, 2 * l - .5), u = [dx / D, dy / D], h = sqrt(max(0, l * l - d * d / 4)); return [[a[0] + u[0] * d / 2 - u[1] * h * s, a[1] + u[1] * d / 2 + u[0] * h * s], [a[0] + u[0] * d, a[1] + u[1] * d]]; }
+/* straight bar from a to b; limb = two bars and round joints */
+const bar = (a, b, w, col) => at(a[0], a[1], atan2(b[1] - a[1], b[0] - a[0]), 1, () => shape(box(0, -w / 2, hypot(b[0] - a[0], b[1] - a[1]), w, 0), col));
+function limb2(a, b, c, w, col, edge, on) {                                     // edge: thin dark line where the arm lies on the shirt
+  if (edge && !MODE) inside(on, () => { const s = [lerp(a[0], b[0], .55), lerp(a[1], b[1], .55)]; bar(s, b, w + 12, edge); bar(b, c, w + 12, edge); shape(ell(...b, w / 2 + 6), edge); });
+  shape(ell(...a, w / 2), col); bar(a, b, w, col); shape(ell(...b, w / 2), col); bar(b, c, w, col);
+}
+const band2 = (b, c, w, h, col) => at(c[0], c[1], atan2(c[1] - b[1], c[0] - b[0]), 1, () => shape(box(-h, -w / 2, h, w, 5), col));
 
-const LEGR = taper([0, 70], [.28, 67], [.5, 55], [.72, 53], [1, 46]), ARMR = taper([0, 47], [.22, 47], [.5, 38], [.68, 40], [1, 31]);
+/* ---------- shoes and hands ---------- */
+function shoe2(dark, w = 1) { g.scale(w, 1); shape('M-42,40 L-42,-14 L6,-14 A62,54 0 0 1 68,40 Z', dark ? C.shoeS : C.shoe); shape(box(-48, 32, 122, 20, 10), dark ? '#e8dcc0' : C.sole); line('M10,-4 L-2,12 M28,2 L16,18', C.white, 7); }
+const HANDS = {                                                                // wrist at 0,0, fingers +y, thumb +x
+  relax() { shape(box(-17, -12, 34, 30, 0), C.skin); shape('M26,20 L35,44', null, C.skin, 20); shape(box(-32, 4, 62, 66, 28), C.skin); line('M-10,69 L-10,52 M8,69 L8,52 M22,28 L26,44', C.skinD, 6); },
+  fist() { shape(box(-17, -12, 34, 30, 0), C.skin); shape(ell(0, 36, 35), C.skin); line('M-13,69 L-13,56 M2,70 L2,56 M17,67 L17,54 M27,38 L-4,42', C.skinD, 6); },
+  open() { shape(box(-17, -12, 34, 30, 0), C.skin); shape(ell(0, 32, 31), C.skin); [-.44, -.15, .15, .44].forEach(a => at(0, 28, a, 1, () => shape('M0,10 L0,66', null, C.skin, 19))); shape('M14,34 L50,30', null, C.skin, 21); line('M12,30 Q22,38 18,50', C.skinD, 6); },
+};
 function leg(hip, l, dark) {
-  const [k, a] = joint(hip, l.a, 196, 192, l.k ?? -1), path = tube(hip, k, a, .24), col = dark ? C.pantsS : C.pants;
-  at(a[0], a[1], 0, [.8 * (l.w ?? 1), .8], () => { shape(box(-30, -52, 60, 60, 10), dark ? '#e8dcc0' : C.sole); shoe(0, 0, l.r ?? 0, l.toe ?? 0, dark); if (!MODE) shape('M8,-20 L30,-4 M26,-28 L44,-12', null, C.white, 8); });
-  if (!dark) { if (!MODE) limb(path, LEGR, C.pantsS, .2, .94, 6, .16); }
-  limb(path, LEGR, col, 0, .94, 0, .16); cuff(path, .935, 104, 24, dark ? '#4019b0' : C.pantsS);
+  const [k, a] = joint(hip, l.a, 116, l.k ?? -1), col = dark ? C.pantsS : C.pants;
+  at(a[0], a[1], l.r ?? 0, 1, () => shoe2(dark, l.w ?? 1)); limb2(hip, k, a, 82, col); band2(k, a, 92, 20, dark ? PD : C.pantsS);
 }
-function hand(kind, x, y, r, f, s = .82) { at(x, y, r, [s * f, s], { open: handOpen, fist: handFist, relax: handRelax }[kind]); }
-function arm(sh, a, dark) {
-  const [e, w] = joint(sh, a.w, 152, 140, a.k ?? 1), path = tube(sh, e, w, .26), col = dark ? C.knitS : C.knit, dir = Math.atan2(w[1] - e[1], w[0] - e[0]) - PI / 2, hp = [w[0] - sin(dir) * 8, w[1] + cos(dir) * 8];
-  if (a.mate) at(hp[0] + 40 * (a.f ?? 1), hp[1] + 34, a.mate.r, .62, () => PROPS.mate({ a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' }));
-  if (a.mate) at(hp[0], hp[1], 0, [.72 * (a.f ?? 1), .72], () => { shape(ell(12, 4, 46, 50), C.skin); cap('M10,-22 Q46,-38 78,-28', 31, true); cap('M12,8 Q50,0 84,8', 31, true); cap('M12,36 Q46,34 74,42', 30, true); shape(ell(6, 6, 34, 46), C.skin); });
-  else hand(a.hand ?? 'relax', ...hp, dir + (a.r ?? 0), a.f ?? 1);
-  if (!dark && !MODE) limb(path, ARMR, C.knitS, a.from ?? .16, .96, 6, .15);
-  limb(path, ARMR, col, 0, .96, 0, .15); cuff(path, .96, 72, 24, dark ? '#078a84' : C.knitS);
+function arm(sh, a, dark, on) {
+  const [e, w] = joint(sh, a.w, 95, a.k ?? 1), dir = atan2(w[1] - e[1], w[0] - e[0]) - PI / 2, f = a.f ?? 1, h = [w[0] - sin(dir) * 8, w[1] + cos(dir) * 8];
+  if (a.mate) { at(h[0] + 40 * f, h[1] + 34, a.mate, .54, () => PROPS.mate({ a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' })); shape(ell(h[0] + 12 * f, h[1], 32), C.skin); [-19, 0, 19].forEach(y => { shape(`M${h[0] + 14 * f},${h[1] + y} l${34 * f},0`, null, C.skinD, 26); shape(`M${h[0] + 10 * f},${h[1] + y} l${38 * f},0`, null, C.skin, 17); }); shape(ell(h[0] + 8 * f, h[1], 27), C.skin); }
+  else if (a.pocket) at(h[0], h[1], dir, 1, () => shape(box(-17, -12, 34, 34, 0), C.skin));
+  else at(h[0], h[1], dir + (a.r ?? 0), [f, 1], HANDS[a.hand ?? 'relax']);
+  limb2(sh, e, w, 62, dark ? C.knitS : C.knit, dark ? null : C.knitS, on); band2(e, w, 68, 20, dark ? KD : C.knitS);
 }
-/* the three torsos; f: 'c' = shoulder frame, 'p' = pelvis frame */
-const T = {
-  front: { shirt: mirror([['c', -42, -20], ['c', -98, 1], ['c', -140, 32], ['c', -152, 88], ['c', -146, 150], ['c', -146, 212], ['p', -130, -70], ['p', -112, -28]]), hip: mirror([['p', -112, -44], ['p', -132, 0], ['p', -134, 40], ['p', -90, 84], ['p', -24, 84]]), sh: [-110, 53, 110, 53], hips: [-65, 26, 65, 26], neck: [0, 44], band: [-136, 136, 12] },
-  q: { shirt: [['c', 36, -20], ['c', 78, 6], ['c', 112, 62], ['c', 126, 130], ['c', 136, 206], ['p', 120, -72], ['p', 100, -28], ['p', -90, -28], ['p', -100, -76], ['c', -106, 190], ['c', -120, 120], ['c', -120, 58], ['c', -92, 8], ['c', -40, -20]], hip: [['p', -98, -48], ['p', -112, 6], ['p', -108, 56], ['p', -40, 84], ['p', 50, 80], ['p', 104, 40], ['p', 112, -10], ['p', 100, -44]], sh: [-66, 54, 60, 56], hips: [-36, 26, 40, 24], neck: [-2, 40], band: [-108, 122, 8] },
-};
-T.back = T.front;
-function backHead() {
-  const N = new Path2D('M-322,-900 L-322,-470 C-316,-380 -262,-300 -180,-282 C-110,-268 -60,-300 0,-300 C60,-300 110,-268 180,-282 C262,-300 316,-380 322,-470 L322,-900 Z'), B = new Path2D('M-330,-600 C-394,-650 -404,-720 -392,-800 C-420,-838 -436,-880 -416,-950 C-384,-1062 -220,-1150 0,-1166 C220,-1150 384,-1062 416,-950 C436,-880 420,-838 392,-800 C404,-720 394,-650 330,-600 Q0,-520 -330,-600 Z');
-  shape(HEAD, C.skin); [-1, 1].forEach(k => shape(ell(k * 338, -640, 62), C.skinL)); shape(N, C.hair); line('M-150,-420 L-150,-330 M0,-440 L0,-350 M150,-420 L150,-330', C.hairL, 13);
-  shape('M10,-1150 L18,-1198', null, C.hair, 40); shape(B, C.hairL); clipTo(B, () => { g.fillStyle = C.hair; g.save(); g.translate(-12, 34); g.scale(.95, 1); g.fill(B); g.restore(); g.fillRect(-400, -760, 800, 300); }); line('M-300,-628 Q0,-556 300,-628', C.hairL, 13);
+
+/* ---------- head: origin = middle of the chin. x = where the features sit (0 front, 34 three-quarter) ---------- */
+const UPC = -24, FACE = new Path2D('M-108,-262 L-108,-92 A108,92 0 0 0 108,-92 L108,-262 Z'), CAP = new Path2D('M-150,-214 A150,112 0 0 1 150,-214 A24,24 0 0 1 126,-190 L-126,-190 A24,24 0 0 1 -150,-214 Z');
+function cap2() {
+  g.save(); g.translate(0, UPC);
+  shape(box(-9, -350, 18, 40, 9), C.hair); shape(CAP, C.hairL); inside(CAP, () => { g.fillStyle = C.hair; g.translate(-18, 14); g.fill(CAP); g.fillRect(-160, -214, 296, 40); }); g.restore();
 }
+function head2(q, view) {
+  const f = { lid: .14, gx: 0, gy: 0, open: 0, brow: 0, rot: 0, ...q }, q3 = view === 'q', X = q3 ? 34 : 0, n = q3 ? .82 : 1;
+  if (view === 'back') { [-1, 1].forEach(s => shape(ell(s * 110, -128, 25), C.skinL)); shape(FACE, C.skin); shape(new Path2D('M-108,-262 L-108,-90 A40,40 0 0 0 -68,-50 L68,-50 A40,40 0 0 0 108,-90 L108,-262 Z'), C.hair); line('M-46,-84 L-46,-106 M0,-84 L0,-106 M46,-84 L46,-106', C.hairL, 7); return cap2(); }
+  if (!q3) [-1, 1].forEach(s => { shape(ell(s * 110, -128, 25), C.skinL); });
+  shape(FACE, C.skinL); inside(FACE, () => { g.fillStyle = C.skin; g.fillRect(q3 ? -120 : -96, -264, q3 ? 216 : 192, 280); });
+  if (q3) { shape('M-108,-226 L-108,-88 A20,20 0 0 0 -88,-68 L-66,-68 A20,20 0 0 0 -46,-88 L-46,-226 Z', C.hair); shape(ell(-46, -128, 26), C.skin); line('M-52,-138 A11,11 0 1 1 -46,-117', C.skinD, 6); }
+  else [-1, 1].forEach(s => shape(box(s > 0 ? 80 : -108, -226, 28, 114, [0, 0, 14, 14]), C.hair));
+  if (!MODE) {
+    [[-1, X - 35 * (q3 ? .9 : 1), 1], [1, X + 35 * n, n]].forEach(([s, x, sx]) => {                      // eyes: circles, lid = straight cut; brows: straight bars
+      const y = -138, cut = y - 28 + f.lid * 56; g.save(); g.beginPath(); g.rect(x - 40, cut, 80, 90); g.clip(); shape(ell(x, y, 28 * sx, 28), C.white); g.clip(ell(x, y, 28 * sx, 28)); shape(ell(x + f.gx * 11 * sx, max(y + f.gy * 11, cut + 8), 13 * sx, 13), C.ink); g.restore();
+      at(x + s * 5, -188 - f.brow, s * (.1 + f.rot), [sx, 1], () => shape('M-24,0 L24,0', null, C.ink, 22));
+    });
+    if (f.open > .08) { const o = 22 + f.open * 26, m = new Path2D(`M${X - 30 * n},-60 L${X + 30 * n},-60 A${30 * n},${o} 0 0 1 ${X - 30 * n},-60 Z`); shape(m, '#960516'); inside(m, () => { g.fillStyle = C.white; g.fillRect(X - 40, -62, 80, 13); shape(ell(X, -60 + o, 20 * n, 14), '#dc2f40'); }); }
+    else line(`M${X - 15 * n},-56 A${16 * n},12 0 0 0 ${X + 15 * n},-56`, C.skinD, 7);
+  }
+  const l = X - 58, r = X + 58 * n, R = 34;                                                             // moustache: one bar bent twice, a horseshoe
+  shape(`M${l},-34 L${l},${-84 + R - 10} A${R},${R} 0 0 1 ${l + R},-94 L${r - R},-94 A${R},${R} 0 0 1 ${r},${-84 + R - 10} L${r},-34`, null, C.hair, 36);
+  if (!MODE) shape(ell(X + 2, -112, 19), C.skin); cap2();
+}
+
+/* ---------- the figure ---------- */
+const V = { front: { t: [-104, 104], b: [-98, 98], sh: [-73, 73], hip: [-51, 51], w: 97 }, q: { t: [-84, 80], b: [-80, 92], sh: [-53, 49], hip: [-26, 28], w: 82 } }; V.back = V.front;
 function body(q) {
-  const V = T[q.view], c = frame(q.S, q.sr ?? 0), p = frame(q.P, q.pr ?? 0), fr = { c, p }, map = pts => loop(pts.map(([f, x, y]) => fr[f](x, y))), side = q.view === 'q';
-  const near = c(V.sh[0], V.sh[1]), far = c(V.sh[2], V.sh[3]), hn = p(V.hips[0], V.hips[1]), hf = p(V.hips[2], V.hips[3]);
-  const nk = c(...[V.neck[0], -4]), hd = q.head ?? {}, hx = nk[0] + (hd.x ?? (side ? 10 : 0)), hy = nk[1] + (hd.y ?? -16);
-  if (q.arms[1].back || side) arm(far, q.arms[1], side); if (q.arms[0].back) arm(near, q.arms[0], false);
-  leg(hf, q.legs[1], side); leg(hn, q.legs[0], false);
-  const hip = map(V.hip); shape(hip, C.pants);
-  if (!side) { const m = p(0, 62), e = p(0, 100); line(`M${M(p(0, 14))} L${M(m)} M${M(p(-6, 70))} Q${M(p(-34, 74))} ${M(p(-52, 62))} M${M(p(6, 70))} Q${M(p(34, 74))} ${M(p(52, 62))}`, C.pantsS); line(`M${M(p(-108, 8))} Q${M(p(-98, 40))} ${M(p(-122, 54))} M${M(p(108, 8))} Q${M(p(98, 40))} ${M(p(122, 54))}`, C.pantsS); }
-  else line(`M${M(p(66, 6))} Q${M(p(74, 34))} ${M(p(104, 40))}`, C.pantsS);
-  // neck behind the collar
-  const n0 = c(V.neck[0], 26), n1 = [lerp(n0[0], hx, .9), hy - 62]; shape(`M${M(n0)} L${M(n1)}`, null, C.skin, 84); if (!MODE) shape(`M${M([hx + (side ? 6 : 0), hy - 34])} l0,10`, null, C.skinD, 80);
-  const shirt = map(V.shirt); shape(shirt, C.knit);
-  clipTo(shirt, () => { g.fillStyle = C.knitS; const s = side ? loop([c(-150, 20), c(-104, 80), c(-92, 180), p(-70, -60), p(-60, 0), p(-160, 0)]) : loop([c(170, 60), c(122, 110), c(118, 200), p(98, -60), p(84, 0), p(180, 0)]); if (q.view !== 'back') g.fill(s); });
-  const col = side ? [c(-44, -10), c(0, 18), c(42, -10)] : [c(-46, -12), c(0, q.view === 'back' ? 6 : 34), c(46, -12)]; shape(`M${M(col[0])} Q${M([col[1][0], col[1][1] + 12])} ${M(col[2])}`, null, C.knitS, 26);      // ribbed collar
-  // sash: wraps the waist, knot at the side, two loose ends
-  const [b0, b1, sag] = V.band, a0 = p(b0, -54), a1 = p(b1, -54), a2 = p(b1 - 1, -2), a3 = p(b0 + 1, -2), m0 = p((b0 + b1) / 2, -54 + sag * 2), m1 = p((b0 + b1) / 2, -2 + sag * 2);
-  const hook = q.arms.find(a => a.pocket); const sash = () => {
-    shape(`M${M(a0)} Q${M(m0)} ${M(a1)} L${M(a2)} Q${M(m1)} ${M(a3)} Z`, C.faja, C.faja, 5); line(`M${M(p(b0 + 8, -36))} Q${M(p((b0 + b1) / 2, -36 + sag * 2))} ${M(p(b1 - 10, -38))} M${M(p(b0 + 40, -16))} Q${M(p((b0 + b1) / 2, -18 + sag * 2))} ${M(p(b1 - 50, -20))}`, '#c9166a', 6);
-    if (q.view !== 'back') { const kx = side ? -52 : hook ? -70 : 74, f = q.flow ?? 0; shape(`M${M(p(kx - 6, -22))} Q${M(p(kx - 26 - f * 60, 36))} ${M(p(kx - 34 - f * 110, 92 - f * 60))} L${M(p(kx - 2 - f * 90, 100 - f * 40))} Q${M(p(kx + 6 - f * 30, 40))} ${M(p(kx + 12, -20))} Z`, '#c9166a'); shape(`M${M(p(kx - 4, -22))} Q${M(p(kx + 4 - f * 40, 40))} ${M(p(kx + 4 - f * 80, 122 - f * 60))} L${M(p(kx + 38 - f * 70, 116 - f * 40))} Q${M(p(kx + 34 - f * 20, 40))} ${M(p(kx + 16, -22))} Z`, C.faja); const k = p(kx + 4, -26); shape(ell(k[0], k[1], 25, 23), C.faja); line(`M${M(p(kx - 10, -30))} Q${M(p(kx + 4, -20))} ${M(p(kx + 16, -32))}`, '#c9166a', 6); }
-  };
-  sash();
-  const HS = .345; at(hx, hy - 22, hd.r ?? 0, HS, () => { g.translate(side ? -10 : 0, 196); if (q.view === 'back') backHead(); else if (side) headSide({ ...F0, lid: .16, brow: 6, ...q.face }); else head({ ...acting(11.3), tilt: 0, yaw: 0, nod: 0, sway: 0, pitch: 0, open: 0, lidL: .16, lidR: .16, gx: .1, gy: 0, ...q.face }); });
-  if (!side && !q.arms[1].back) arm(far, q.arms[1], false); if (!q.arms[0].back) arm(near, q.arms[0], false); if (hook) { const f = hook === q.arms[0] ? -1 : 1; shape(loop([p(56 * f, 16), p(100 * f, 22), p(142 * f, 24), p(152 * f, 66), p(136 * f, 130), p(56 * f, 134), p(34 * f, 80)]), C.pants); line(`M${M(p(62 * f, 14))} Q${M(p(98 * f, 28))} ${M(p(140 * f, 24))}`, C.pantsS, 9); }
+  const v = V[q.view], c = frame(q.S, q.sr), p = frame(q.P, q.pr), side = q.view === 'q', back = q.view === 'back', near = c(v.sh[0], 31), far = c(v.sh[1], 31), hd = q.head ?? {}, neck = c(side ? 6 : 0, -36);
+  if (side) arm(far, q.arms[1], true); leg(p(v.hip[1], 14), q.legs[1], side); leg(p(v.hip[0], 14), q.legs[0], false);
+  const x0 = v.b[0], x1 = v.b[1]; shape(poly([P3(p, x0 + 3, -20, 0), P3(p, x1 - (side ? 10 : 3), -20, 0), P3(p, x1 - (side ? 12 : 3), 50, side ? 40 : 20), P3(p, x0 + 3, 50, side ? 40 : 20)]), C.pants);
+  if (!side) { line(`M${M(p(0, 6))} L${M(p(0, 46))}`, C.pantsS); [-1, 1].forEach(s => line(back ? `M${M(p(s * 30, 14))} L${M(p(s * 66, 14))} L${M(p(s * 66, 44))} L${M(p(s * 30, 44))} Z` : `M${M(p(s * 60, 4))} L${M(p(s * 90, 30))}`, C.pantsS)); } else line(`M${M(p(38, 4))} L${M(p(66, 30))}`, C.pantsS);
+  bar(neck, c(side ? 2 : 0, 10), 70, C.skinD);
+  const shirt = poly([P3(c, v.t[0], 0, 31), P3(c, v.t[1], 0, 31), P3(p, x1, -20, 8), P3(p, x0, -20, 8)]); shape(shirt, C.knit);
+  if (!back) inside(shirt, () => { g.fillStyle = C.knitS; g.fill(poly(side ? [P3(c, -120, 0), P3(c, -62, 0), P3(p, -58, 0), P3(p, -120, 0)] : [P3(c, 80, 50), P3(c, 130, 50), P3(p, 130, 0), P3(p, 74, 0)])); });
+  bar(c((side ? 2 : 0) - 43, 3), c((side ? 2 : 0) + 43, 3), 22, C.knitS);                                // collar: a straight bar
+  const b = [P3(p, x0 - 4, -46, 6), P3(p, x1 + 4, -46, 6), P3(p, x1 + 4, 0, 6), P3(p, x0 - 4, 0, 6)]; shape(poly(b), C.faja); line(`M${M(p(x0 + 14, -23))} L${M(p(x1 - 14, -23))}`, FAJ, 6);
+  if (!back) { const kx = side ? -42 : q.arms.some(a => a.pocket) ? -52 : 52, k = p(kx, -20), fl = q.flow ?? 0; [[.3, 74, FAJ], [-.12, 88, C.faja]].forEach(([r, l, col]) => at(k[0], k[1], (q.pr ?? 0) + r + fl, 1, () => shape(poly([[-9, 0, 0], [9, 0, 0], [17, l, 0], [-17, l, 0]]), col))); shape(ell(...k, 21), C.faja); line(`M${k[0] - 8},${k[1]} l16,0`, FAJ, 6); }
+  at(c(side ? 14 : 0, 0)[0] + (hd.x ?? 0), c(0, -15)[1], hd.r ?? 0, 1, () => head2(q.face, q.view));
+  if (!side) arm(far, q.arms[1], false, shirt); arm(near, q.arms[0], false, shirt);
+  if (q.arms[1].pocket) { shape(poly([P3(p, 44, 12, 0), P3(p, 101, 12, 4), P3(p, 98, 86, 16), P3(p, 44, 92, 0)]), C.pants); line(`M${M(p(50, 12))} L${M(p(97, 12))}`, C.pantsS, 9); }
 }
-/* ---------- poses. S = middle of the shoulder line, P = pelvis; w = wrist, a = ankle ---------- */
-const G = -44, UP = { lidL: .1, lidR: .1 }, POSES = {
-  front: { view: 'front', S: [0, -790], P: [0, -455], arms: [{ w: [-164, -458], k: 1 }, { w: [164, -458], k: -1, f: -1 }], legs: [{ a: [-72, G], k: 1, w: -.78 }, { a: [72, G], k: -1, w: .78 }], face: UP },
-  three: { view: 'q', S: [2, -790], P: [0, -455], arms: [{ w: [-74, -456], k: 1 }, { w: [104, -462], k: 1 }], legs: [{ a: [-40, G], k: -1 }, { a: [54, G - 6], k: -1 }], head: { x: 12 } },
-  back: { view: 'back', S: [0, -790], P: [0, -455], arms: [{ w: [-164, -458], k: 1 }, { w: [164, -458], k: -1, f: -1 }], legs: [{ a: [-70, G - 4], k: 1, w: -.6 }, { a: [70, G - 4], k: -1, w: .6 }] },
-  mate: { view: 'front', S: [-8, -784], sr: .05, P: [14, -452], pr: -.055, arms: [{ w: [-72, -612], k: 1, mate: { r: -.06 }, f: 1, from: .12 }, { w: [122, -452], k: -1, pocket: true }], legs: [{ a: [-112, G], k: 1, w: -.86 }, { a: [60, G], k: -1, w: .7 }], head: { r: -.05, x: 2 }, face: { ...UP, yaw: -.12 } },
-  wave: { view: 'front', S: [6, -786], sr: -.05, P: [-10, -453], pr: .045, arms: [{ w: [-150, -452], k: 1 }, { w: [286, -826], k: 1, hand: 'open', r: .1, from: .2 }], legs: [{ a: [-58, G], k: 1, w: -.7 }, { a: [100, G], k: -1, w: .86 }], head: { r: .07 }, face: { open: .75, lidL: 0, lidR: 0, yaw: .1 } },
-  walk: { view: 'q', S: [12, -776], sr: .02, P: [0, -440], arms: [{ w: [-172, -484], k: 1 }, { w: [206, -522], k: 1 }], legs: [{ a: [138, G - 14], r: -.32, k: -1 }, { a: [-140, G - 34], r: .55, toe: .55, k: -1 }], head: { x: 12 }, face: { lid: .2 }, flow: .15 },
-  hop: { view: 'q', S: [18, -930], sr: .04, P: [0, -596], pr: -.03, arms: [{ w: [-228, -1034], k: -1, hand: 'open', f: -1 }, { w: [250, -1066], k: 1, hand: 'open' }], legs: [{ a: [-110, -286], r: .75, k: -1 }, { a: [112, -254], r: .12, k: -1 }], head: { x: 14, r: -.05 }, face: { lid: 0, open: .9, brow: 34, arch: 36, gy: -.2 }, flow: .5 },
-  run: { view: 'q', S: [56, -800], sr: .14, P: [0, -474], pr: .07, arms: [{ w: [-22, -574], k: 1, hand: 'fist' }, { w: [292, -716], k: 1, hand: 'fist' }], legs: [{ a: [146, -140], r: -.2, k: -1 }, { a: [-226, -176], r: 1.0, toe: .1, k: -1 }], head: { x: 18, r: .03 }, face: { lid: 0, open: .55, brow: 26, flap: .16 }, flow: .9 },
+const G = -50, POSES = {
+  front: { view: 'front', S: [0, -520], P: [0, -292], arms: [{ w: [-116, -306], k: 0 }, { w: [116, -306], k: 0, f: -1 }], legs: [{ a: [-56, G], k: 0, w: -.8 }, { a: [56, G], k: 0, w: .8 }] },
+  three: { view: 'q', S: [0, -520], P: [0, -292], arms: [{ w: [-58, -304], k: 0 }, { w: [84, -308], k: 0 }], legs: [{ a: [-28, G], k: 0 }, { a: [36, G - 6], k: 0 }], face: { gx: .4 } },
+  back: { view: 'back', S: [0, -520], P: [0, -292], arms: [{ w: [-116, -306], k: 0 }, { w: [116, -306], k: 0, f: -1 }], legs: [{ a: [-56, G - 4], k: 0, w: -.62 }, { a: [56, G - 4], k: 0, w: .62 }] },
+  mate: { view: 'front', S: [-4, -518], sr: .04, P: [8, -291], pr: -.045, arms: [{ w: [-46, -388], k: 1, mate: -.04 }, { w: [84, -304], k: -1, pocket: true }], legs: [{ a: [-78, G], k: 0, w: -.86 }, { a: [54, G], k: 0, w: .76 }], head: { r: -.05 }, face: { gx: -.1 } },
+  wave: { view: 'front', S: [4, -519], sr: -.04, P: [-6, -291], pr: .035, arms: [{ w: [-116, -306], k: 0 }, { w: [204, -556], k: 1, hand: 'open' }], legs: [{ a: [-54, G], k: 0, w: -.76 }, { a: [76, G], k: 0, w: .86 }], head: { r: .07 }, face: { open: .7, lid: 0, brow: 9 } },
+  walk: { view: 'q', S: [8, -510], sr: .02, P: [0, -282], arms: [{ w: [-122, -330], k: 1 }, { w: [146, -350], k: 1 }], legs: [{ a: [78, G - 10], r: -.28, k: -1 }, { a: [-86, G - 26], r: .5, k: -1 }], face: { gx: .4 }, flow: .15 },
+  hop: { view: 'q', S: [12, -650], sr: .04, P: [0, -422], pr: -.03, arms: [{ w: [-168, -690], k: -1, hand: 'open', f: -1 }, { w: [186, -706], k: 1, hand: 'open' }], legs: [{ a: [-74, -222], r: .7, k: -1 }, { a: [82, -204], r: .1, k: -1 }], head: { r: -.05 }, face: { lid: 0, open: .95, brow: 14, gx: .3, gy: -.3 }, flow: .5 },
+  run: { view: 'q', S: [40, -540], sr: .15, P: [0, -320], pr: .07, arms: [{ w: [-26, -400], k: 1, hand: 'fist' }, { w: [206, -496], k: 1, hand: 'fist' }], legs: [{ a: [102, -132], r: -.2, k: -1 }, { a: [-150, -150], r: .95, k: -1 }], head: { r: .05, x: 4 }, face: { lid: 0, open: .5, brow: 10, gx: .5 }, flow: .95 },
 };
-function figure2(name, x, y, s, sh = 1) {
-  const q = POSES[name], up = name === 'hop' ? .72 : name === 'run' ? .9 : 1; shape(ell(x + 6 * s, y + 2, 190 * s * up * sh, 26 * s * up), 'rgba(40,20,90,.24)');
-  at(x, y, 0, s, () => { MODE = { col: C.white, grow: 13 }; body(q); MODE = null; body(q); });
+function figure2(name, x, y, s) {
+  const q = POSES[name], up = name === 'hop' ? .72 : name === 'run' ? .88 : 1; shape(ell(x + 6 * s, y + 2, 160 * s * up, 22 * s * up), 'rgba(40,20,90,.24)');
+  at(x, y, 0, s, () => { MODE = { col: C.white, grow: 11 }; body(q); MODE = null; body(q); });
 }
 function rays(cx, cy, r, a, b) { g.fillStyle = a; g.fillRect(0, 0, cv.width, cv.height); g.save(); g.translate(cx, cy); g.fillStyle = b; for (let i = 0; i < 14; i++) { g.rotate(PI / 7); g.beginPath(); g.moveTo(0, 0); g.lineTo(-r * .11, -r); g.lineTo(r * .11, -r); g.fill(); } g.restore(); }
 function label(t, x, y, px, col = C.white) { g.font = `700 ${px}px Barlow`; g.textAlign = 'center'; g.fillStyle = col; g.fillText(t, x, y); }
 window.sheets = {
-  hero() { cv.width = 1080; cv.height = 1920; rays(540, 900, 1700, '#ffc21a', '#ffd042'); g.fillStyle = '#23cc90'; g.fillRect(0, 1560, 1080, 360); g.fillStyle = '#3fe0a5'; g.fillRect(0, 1560, 1080, 16); figure2('mate', 540, 1730, 1.32); },
-  turn() { cv.width = 2400; cv.height = 1500; rays(1200, 700, 2300, '#ff4d8d', '#ff6399'); g.fillStyle = '#ffc21a'; g.fillRect(0, 1240, 2400, 260); [['front', 'Vorne'], ['three', 'Halb seitlich'], ['back', 'Hinten']].forEach(([n, l], i) => { figure2(n, 430 + i * 770, 1320, 1); label(l, 430 + i * 770, 1440, 54, C.ink); }); },
-  poses() { cv.width = 2400; cv.height = 2900; rays(1200, 1300, 3200, '#1f6bff', '#3a7dff'); [['mate', 'Stehen'], ['wave', 'Winken'], ['walk', 'Gehen'], ['hop', 'Hüpfen'], ['run', 'Rennen']].forEach(([n, l], i) => { const x = i < 2 ? 660 + i * 1080 : 420 + (i - 2) * 780, y = i < 2 ? 1310 : 2700; label(l, x, y + 110, 60); figure2(n, x, y, 1); }); },
+  hero() { cv.width = 1080; cv.height = 1920; rays(540, 980, 1800, '#ffc21a', '#ffd042'); g.fillStyle = '#23cc90'; g.fillRect(0, 1480, 1080, 440); g.fillStyle = '#3fe0a5'; g.fillRect(0, 1480, 1080, 16); figure2('mate', 540, 1640, 1.5); },
+  turn() { cv.width = 2400; cv.height = 1500; rays(1200, 700, 2300, '#ff4d8d', '#ff6399'); g.fillStyle = '#ffc21a'; g.fillRect(0, 1210, 2400, 290); [['front', 'Vorne'], ['three', 'Halb seitlich'], ['back', 'Hinten']].forEach(([n, l], i) => { figure2(n, 430 + i * 770, 1300, 1.25); label(l, 430 + i * 770, 1430, 54, C.ink); }); },
+  poses() { cv.width = 2400; cv.height = 2700; rays(1200, 1250, 3200, '#1f6bff', '#3a7dff'); [['mate', 'Stehen'], ['wave', 'Winken'], ['walk', 'Gehen'], ['hop', 'Hüpfen'], ['run', 'Rennen']].forEach(([n, l], i) => { const x = i < 2 ? 680 + i * 1040 : 420 + (i - 2) * 780, y = i < 2 ? 1210 : 2500; label(l, x, y + 110, 60); figure2(n, x, y, 1.2); }); },
 };
 window.bodyReady = document.fonts.load('700 60px Barlow');
 }

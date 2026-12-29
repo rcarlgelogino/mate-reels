@@ -12,27 +12,36 @@ const SETS = {
 const { sin, cos, PI, floor, abs, min, max, hypot } = Math, TAU = PI * 2;
 
 /* ---------- rig: origin of the upper body is the waist, HIP below it, ankles 55 above the ground ---------- */
-const HIP = 90, ANK = 450, ROOT = 505, L1 = 205, L2 = 205;
+const HIP = 90, ANK = 560, ROOT = 615, L1 = 249, L2 = 249;
 function ik(hx, hy, ax, ay, side) {
   let dx = ax - hx, dy = ay - hy, d = hypot(dx, dy); const m = min(d, L1 + L2 - 2); dx *= m / d; dy *= m / d;
   const q = (L1 * L1 - L2 * L2 + m * m) / (2 * m), h = Math.sqrt(max(0, L1 * L1 - q * q)) * side;
   return [hx + dx * q / m + dy / m * h, hy + dy * q / m - dx / m * h, hx + dx, hy + dy];
 }
+const bend = (a, b, c, k = .3) => {                                           // hip-knee-ankle (or shoulder-elbow-wrist) as one smooth line
+  const mix = (p, q, u) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u)], p = mix(b, a, k), q = mix(b, c, k), s = (1 - k) / 2;
+  return t => { if (t < s) return mix(a, p, t / s); if (t > 1 - s) return mix(q, c, (t - 1 + s) / s); const u = (t - s) / (1 - 2 * s); return mix(mix(p, b, u), mix(b, q, u), u); };
+};
+const THIGH = taper([0, 96], [.5, 74], [.8, 66], [.87, 52], [1, 48]);          // wide trousers, gathered at the cuff
 function leg(l, far, front) {
-  const col = far ? C.pantsS : C.pants, [kx, ky, ax, ay] = ik(l.hx, HIP, l.x, l.y, l.side ?? 1);
-  shape(`M${kx},${ky} L${ax},${ay}`, null, far ? C.skinD : C.skin, 62);
+  const col = far ? C.pantsS : C.pants, [kx, ky, ax, ay] = ik(l.hx, HIP, l.x, l.y, l.side ?? 1), path = bend([l.hx, HIP], [kx, ky], [ax, ay], front ? .5 : .34);
+  limb(path, () => 27, far ? C.skinD : C.skin, .8, 1);
   at(ax, ay, l.r || 0, 1, () => {
-    if (front) { shape('M-66,38 C-78,-48 78,-48 66,38 Z', C.shoe); shape(box(-72, 32, 144, 23, 11), C.sole); }
-    else { shape('M-52,-34 L34,-32 C92,-22 134,4 136,36 L-58,36 C-66,8 -64,-20 -52,-34 Z', C.shoe); shape(box(-62, 32, 204, 23, 11), C.sole); }
+    if (front) { shape('M-62,36 C-76,-46 76,-46 62,36 Z', C.shoe); shape(box(-68, 30, 136, 25, 12), C.sole); }
+    else { shape('M-46,-30 C-20,-18 8,-18 30,-32 C86,-24 128,2 130,34 L-52,34 C-60,10 -58,-16 -46,-30 Z', C.shoe); shape(box(-56, 30, 192, 25, 12), C.sole); }
   });
-  const cx = lerp(kx, ax, .42), cy = lerp(ky, ay, .42);                      // wide gaucho trousers, gathered below the knee
-  shape(`M${l.hx},${HIP} Q${kx},${ky} ${cx},${cy}`, null, col, 158); shape(`M${lerp(kx, ax, .3)},${lerp(ky, ay, .3)} L${cx},${cy}`, null, col, 172);
+  if (!far && !front && !MODE) limb(path, THIGH, C.pantsS, .3, .865, 8, .15);          // fold line where the near leg crosses the far one
+  limb(path, THIGH, col, 0, .865, 0, .15); cuff(path, .868, 118, 30, far ? C.hair : C.faja);
 }
+const SLEEVE = taper([0, 68], [.5, 54], [.86, 47], [1, 46]);
 function arm(a, far) {                                                        // angles: 0 = hanging, + = forwards / outwards
-  const ex = a.sx + sin(a.a) * 150, ey = a.sy + cos(a.a) * 150, w = a.a + a.b, hx = ex + sin(w) * 150, hy = ey + cos(w) * 150;
-  if (a.mate) at(hx + 6, hy + 34, a.level || 0, .74, () => PROPS.mate({ a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' }));
-  shape(`M${a.sx},${a.sy} Q${ex + (ex - (a.sx + hx) / 2) * .55},${ey + (ey - (a.sy + hy) / 2) * .55} ${hx},${hy}`, null, C.knitS, 112);
-  if (a.open) at(hx, hy, PI - w + (a.open > 0 ? 0 : 0), [a.open * .78, .78], palm); else at(hx + sin(w) * 26, hy + cos(w) * 26, -w * .5, .76, () => fist(false));
+  const A = 172, ex = a.sx + sin(a.a) * A, ey = a.sy + cos(a.a) * A, w = a.a + a.b, hx = ex + sin(w) * A, hy = ey + cos(w) * A, path = bend([a.sx, a.sy], [ex, ey], [hx, hy], .4);
+  const hand = fn => at(hx + sin(w) * 16, hy + cos(w) * 16, -w - (a.wrist || 0), [(a.flip ? -1 : 1) * 1.14, 1.14], fn);
+  if (a.mate) { at(hx + 50, hy + 96, a.level || 0, .86, () => PROPS.mate({ a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' })); }
+  if (!MODE && !far) limb(path, SLEEVE, C.knitS, .24, .955, 8, .15);
+  if (a.mate) { shape('M-14,0 L0,0', null, C.skin, 1); at(hx, hy, 0, 1, () => { shape(ell(14, 4, 46, 50), C.skin); cap('M10,-22 Q46,-38 78,-28', 31, true); cap('M12,8 Q50,0 84,8', 31, true); cap('M12,36 Q46,34 74,42', 30, true); shape(ell(8, 6, 34, 46), C.skin); }); }
+  else hand(a.hand || handRelax);
+  limb(path, SLEEVE, far ? C.knitS : C.knit, 0, .955, 0, .15); cuff(path, .955, 104, 28, far ? C.pantsS : C.faja);
 }
 const FACE = { t: 0, smile: .8, open: 0, lidL: .16, lidR: .16, yaw: 0, pitch: 0, tilt: 0, nod: 0, gx: 0, gy: 0, browL: [26, .12, 28], browR: [26, .12, 28], sway: 0 };
 function man(q) {
@@ -41,32 +50,33 @@ function man(q) {
   g.save(); if (!front) { g.translate(0, HIP); g.rotate(q.lean); g.translate(0, -HIP); arm(q.arms[1], true); } g.restore();
   leg(q.legs[1], !front, front); if (front) leg(q.legs[0], false, true);
   g.translate(0, HIP); g.rotate(q.lean); g.translate(0, -HIP);
-  shape('M-268,-20 L268,-20 L250,110 C236,176 60,184 0,150 C-60,184 -236,176 -250,110 Z', C.pants);
+  at(0, 0, 0, [front ? 1 : .8, 1], () => shape('M-262,-20 L262,-20 L240,96 C226,168 60,176 0,150 C-60,176 -226,168 -240,96 Z', C.pants));
   if (!front) { g.save(); g.translate(0, HIP); g.rotate(-q.lean); g.translate(0, -HIP); leg(q.legs[0], false, false); g.restore(); }
-  at(0, 0, 0, [.7, 1], () => { shape(BODY, C.knit); if (!MODE) shape(band(-18, 64), C.faja); });
-  if (!front && !MODE) shape('M-210,60 L-250,150 L-214,146 L-196,176 L-168,66 Z', C.faja);                       // loose end of the sash
+  at(0, 0, 0, [front ? .7 : .6, 1], () => { shape(BODY, C.knit); if (!MODE) shape(band(-18, 64), C.faja); });
+  if (!front && !MODE) shape('M-196,56 L-244,150 L-208,146 L-190,178 L-154,70 Z', C.faja);                       // loose end of the sash
+  if (front) q.arms.forEach((a, i) => at(0, 0, 0, [i ? 1 : -1, 1], () => arm(a)));                   // arms grow out of the shoulders, behind the chin
   at((front ? 0 : 26) + (q.hx || 0), -175 + (q.hy || 0), 0, .84, () => { g.translate(0, 175); head({ ...FACE, ...q.face }, 0); });
-  if (front) q.arms.forEach((a, i) => at(0, 0, 0, [i ? 1 : -1, 1], () => arm(a))); else arm(q.arms[0]);
+  if (!front) arm(q.arms[0]);
   g.restore();
 }
 
 /* ---------- gaits ---------- */
-const GAIT = { walk: { T: .92, S: .6, A: 165, L: 95, off: .65 }, run: { T: .52, S: .32, A: 238, L: 235, off: 1.15 } };
+const GAIT = { walk: { T: .92, S: .6, A: 172, L: 105, off: .65 }, run: { T: .52, S: .32, A: 215, L: 285, off: 1.15 } };
 const speed = n => 2 * GAIT[n].A / (GAIT[n].S * GAIT[n].T);
 function foot(n, u) {
   const { S, A, L, off } = GAIT[n]; u = (u % 1 + 1) % 1; let x, r, lift = 0, w = 1, px;
   if (u < S) { const k = u / S; x = A - 2 * A * k; r = k < .22 ? lerp(-.42, 0, k / .22) : k > .6 ? off * Math.pow((k - .6) / .4, 1.4) : 0; }
   else { const k = (u - S) / (1 - S), e = k * k * (3 - 2 * k); x = lerp(-A, A, e); r = k < .3 ? lerp(off, off * 1.25, k / .3) : lerp(off * 1.25, -.42, io((k - .3) / .7)); lift = sin(PI * Math.pow(k, .85)) * L; }
-  px = r > 0 ? 134 : -56;                                                     // roll over toe or heel
+  px = r > 0 ? 130 : -52;                                                     // roll over toe or heel
   return { x: x + px - (px * cos(r) - 55 * sin(r)), y: 55 - (px * sin(r) + 55 * cos(r)) - lift, r };
 }
 function gait(n, t) {
-  const G = GAIT[n], u = t / G.T, run = n === 'run', bob = run ? -30 + 48 * cos(TAU * 2 * (u - .17)) : 20 + 17 * cos(TAU * 2 * (u - .1)), lag = cos(TAU * 2 * (u - .32));
-  const legs = [0, .5].map((o, i) => { const f = foot(n, u + o); return { hx: i ? 52 : -46, x: f.x + (i ? 44 : -44), y: ANK + f.y - bob, r: f.r }; });
+  const G = GAIT[n], u = t / G.T, run = n === 'run', bob = run ? 36 + 38 * cos(TAU * 2 * (u - .16)) : 12 + 17 * cos(TAU * 2 * (u - .1)), lag = cos(TAU * 2 * (u - .32));
+  const legs = [0, .5].map((o, i) => { const f = foot(n, u + o); return { hx: i ? 40 : -34, x: f.x + (i ? 36 : -30), y: ANK + f.y - bob, r: f.r }; });
   const sw = sin(TAU * (u + .25)), blink = abs((t + .4) % 1.7 - .1) < .07 ? 1 : 0;
   const arms = run
-    ? [{ sx: -96, sy: -120, a: -sw * 1.05 - .15, b: 1.65 }, { sx: 176, sy: -110, a: .95 + lag * .05, b: .75 - lag * .05, mate: 1, level: -.22 + lag * .06 }]
-    : [{ sx: -110, sy: -110, a: -sw * .62, b: .28 + max(0, -sw) * .4 }, { sx: 176, sy: -100, a: sw * .62, b: .28 + max(0, sw) * .4 }];
+    ? [{ sx: -70, sy: -128, a: -sw * 1.0 - .2, b: 1.55, hand: handFist }, { sx: 120, sy: -120, a: .75 + lag * .05, b: .8 - lag * .05, mate: 1, level: -.2 + lag * .06 }]
+    : [{ sx: -70, sy: -128, a: -sw * .58, b: .22 + max(0, -sw) * .45 }, { sx: 110, sy: -120, a: sw * .58, b: .22 + max(0, sw) * .45 }];
   const face = run
     ? { yaw: 1.35, tilt: -.1 + lag * .02, nod: lag * 14, open: .55 + .25 * lag, smile: .9, lidL: .02, lidR: .02, gx: .55, browL: [40, .2, 34], browR: [40, .2, 34], sway: lag * .22, pitch: -.1 }
     : { yaw: 1.25, tilt: .02 + sin(TAU * u) * .035, nod: lag * 11, smile: 1, lidL: max(.24, blink), lidR: max(.24, blink), gx: .4, sway: lag * .1 };
@@ -78,24 +88,24 @@ const HOPS = [[330, 0], [380, 0], [470, 1]];
 function jump(t) {
   const n = min(2, floor(t / JT)), u = t - n * JT, [h, star] = HOPS[n], air = u > CR && u < CR + AIR, k = clamp((u - CR) / AIR), up = air ? h * 4 * k * (1 - k) : 0, top = air ? sin(PI * k) : 0;
   const cr = u < CR ? sin(clamp(u / CR) * PI * .5) * (1 - clamp((u - CR + .07) / .07)) : u > CR + AIR ? Math.exp(-(u - CR - AIR) * 11) * cos((u - CR - AIR) * 17) : 0;
-  const bob = 150 * max(cr, -.12), sq = cr * .07 - (air ? .1 * max(0, 1 - k * 3.2) + .05 * max(0, k * 3 - 2) : 0);
-  const spread = star * top * 170, tuck = (1 - star) * top * 150, wide = 118;
-  const legs = [-1, 1].map(s => ({ hx: s * 104, x: s * (wide + spread + cr * 16), y: ANK - bob - tuck - spread * .35 + (air ? (k < .25 || k > .85 ? 0 : 0) : 0), r: s * (spread * .0028), side: s * (star && air ? .35 : 1) }));
-  const raise = air ? lerp(1.2, 2.55 - star * .35, out(clamp(k * 3))) - (k > .75 ? (k - .75) * 2.4 : 0) : lerp(.38, -.05, clamp(cr)) + max(0, -cr) * .8;
-  const arms = [0, 1].map(() => ({ sx: 196, sy: -120, a: raise, b: air ? .12 : .25 + cr * .5, open: air ? 1 : 0 }));
+  const bob = 8 + 165 * max(cr, -.06), sq = cr * .07 - (air ? .1 * max(0, 1 - k * 3.2) + .05 * max(0, k * 3 - 2) : 0);
+  const spread = star * top * 170, tuck = (1 - star) * top * 150, wide = 122;
+  const legs = [-1, 1].map(s => ({ hx: s * 128, x: s * (wide + spread + cr * 16), y: ANK - bob - tuck - spread * .35 + (air ? (k < .25 || k > .85 ? 0 : 0) : 0), r: s * (spread * .0028), side: s * (air ? (star ? .25 : .75) : .45 + clamp(cr) * .35) }));
+  const raise = air ? lerp(1.2, 2.55 - star * .35, out(clamp(k * 3))) - (k > .75 ? (k - .75) * 2.4 : 0) : lerp(.24, .62, clamp(cr)) + max(0, -cr) * .8;
+  const arms = [0, 1].map(() => ({ sx: 208, sy: -140, a: raise, b: air ? .16 : -.12 + max(0, cr) * -.3, hand: air ? handOpen : handRelax, flip: 1 }));
   const vy = air ? 1 - 2 * k : 0;
   const face = { smile: 1, open: air ? .9 : .12, lidL: air ? 0 : .2 + max(0, cr) * .55, lidR: air ? 0 : .2 + max(0, cr) * .55, nod: vy * 16 + cr * 26, sway: -vy * .12, pitch: air ? -.3 * vy : .35 * cr, gy: cr > .3 ? -.3 : 0, browL: air ? [58, .16, 40] : [14 - cr * 20, .05, 22], browR: air ? [58, .16, 40] : [14 - cr * 20, .05, 22] };
   return { view: 'front', bob, up, sq, lean: 0, legs, arms, face, hy: cr * 26 };
 }
 function idle(t) {
   const pop = clamp(t / .5), sq = pop < 1 ? 0 : 0, b = sin(t * 5) * 6, wv = clamp((t - .55) / .3), a = lerp(.3, 2.35, io(wv));
-  return { view: 'front', bob: 6 + b, sq: sq - .012 * sin(t * 5) + (t < .9 ? Math.exp(-t * 6) * cos(t * 20) * .3 : 0), lean: 0, legs: [-1, 1].map(s => ({ hx: s * 104, x: s * 118, y: ANK - 6 - b, r: 0, side: s })),
-    arms: [{ sx: 196, sy: -120, a: .42, b: -.5 }, { sx: 196, sy: -120, a, b: wv > .5 ? .25 + sin(t * 13) * .34 : .1, open: wv > .5 ? 1 : 0 }],
+  return { view: 'front', bob: 6 + b, sq: sq - .012 * sin(t * 5) + (t < .9 ? Math.exp(-t * 6) * cos(t * 20) * .3 : 0), lean: 0, legs: [-1, 1].map(s => ({ hx: s * 128, x: s * 122, y: ANK - 6 - b, r: 0, side: s * .4 })),
+    arms: [{ sx: 208, sy: -140, a: .26, b: -.18, flip: 1 }, { sx: 208, sy: -140, a: a * .84, b: wv > .3 ? .75 + sin(t * 13) * .32 : .1, hand: wv > .4 ? handOpen : handRelax, flip: 1 }],
     face: { smile: 1, open: t > .7 && t < 1.7 ? .5 + .4 * sin(t * 17) : 0, tilt: .05 * io(wv), yaw: .15 * wv, sway: sin(t * 5) * .06, lidL: t > 1.95 && t < 2.1 ? 1 : .12, lidR: t > 1.95 && t < 2.1 ? 1 : .12 } };
 }
 
 /* ---------- world ---------- */
-const TILE = 300, SC = .86;
+const TILE = 300, SC = .8;
 function world(set, t, vx, big) {
   const X = vx * t; cam = { x: X, h: 700, d: 2000, fy: 1500 }; cam.H0 = cam.fy - F * cam.h / cam.d;
   g.fillStyle = grad(0, 1200, ...set.bg); g.fillRect(0, 0, W, H);

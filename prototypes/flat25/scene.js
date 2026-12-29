@@ -5,7 +5,7 @@ const W = 1080, H = 1920, F = 1600, DUR = 13.6;
 const C = {
   dark: '#0b5a45', mid: '#138a66', ink: '#2d3c37',
   skin: '#d18875', skinL: '#e8a698', skinD: '#c26a58',
-  hair: '#2d3c37', hairL: '#2f6b59', knit: '#b9a6f6', faja: '#ffc94a', pants: '#6a58c4', white: '#ffffff', mint: '#cffdea', mintD: '#9fecd0', gold: '#ffc94a', goldD: '#d9962a',
+  hair: '#2d3c37', hairL: '#2f6b59', knit: '#b9a6f6', knitS: '#9a84e6', faja: '#ffc94a', pants: '#6a58c4', white: '#ffffff', mint: '#cffdea', mintD: '#9fecd0', gold: '#ffc94a', goldD: '#d9962a',
 };
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 
@@ -167,21 +167,57 @@ function prop(name, x, z, c, o = {}) {
 
 /* ---------- hands ---------- */
 const LINE = 17;
-function fist(point) {
-  if (point) shape('M20,-30 L26,-176', null, C.skin, 58);
-  shape(ell(0, 0, 80), C.skin);
-  if (!MODE) shape('M-46,-14 C-20,-44 44,-34 42,4 C40,38 -14,36 -14,6', null, C.skinD, LINE);
+/* a limb: a smooth centre line with a radius that changes along it, so arms and legs taper instead of being tubes */
+function limb(path, rad, col, t0 = 0, t1 = 1, grow = 0, cut = 0) {      // cut: the last stretch ends straight, for a cuff
+  const p = new Path2D(), end = new Path2D(), n = 90, e = [];
+  if (cut) {
+    for (let i = 0; i <= 12; i++) { const t = t1 - cut + cut * i / 12, [x, y] = path(t), [x0, y0] = path(t - .01), l = Math.hypot(x - x0, y - y0) || 1, q = rad(t) + grow; e.push([x - (y - y0) / l * q, y + (x - x0) / l * q, x + (y - y0) / l * q, y - (x - x0) / l * q]); }
+    e.forEach((v, i) => i ? end.lineTo(v[0], v[1]) : end.moveTo(v[0], v[1])); e.reverse().forEach(v => end.lineTo(v[2], v[3])); end.closePath(); shape(end, col); t1 -= cut * .8;
+  }
+  for (let i = 0; i <= n; i++) { const t = t0 + (t1 - t0) * i / n, [x, y] = path(t), q = rad(t) + grow; p.moveTo(x + q, y); p.arc(x, y, q, 0, 7); }
+  shape(p, col);
 }
-function palm() {
-  [[-46, -.42], [-15, -.13], [17, .13], [48, .42]].forEach(([x, r]) => at(x, -30, r, 1, () => shape('M0,0 L0,-74', null, C.skin, 42)));
-  shape('M-40,18 L-96,-10', null, C.skin, 44); shape(ell(0, 0, 74), C.skin);
+function cuff(path, t, w, h, col) {                           // a band straight across the limb
+  const [x, y] = path(t), [x0, y0] = path(t - .02), a = Math.atan2(y - y0, x - x0);
+  at(x, y, a, 1, () => shape(box(-h / 2, -w / 2, h, w, h * .42), col));
 }
+const taper = (...ks) => t => { let i = 1; while (i < ks.length - 1 && t > ks[i][0]) i++; const [a, x] = ks[i - 1], [b, y] = ks[i], k = clamp((t - a) / (b - a)); return lerp(x, y, k * k * (3 - 2 * k)); };
+/* hands: wrist at 0,0, fingers towards +y, thumb on the +x side; about 100 wide */
+const cap = (d, w, line) => { if (line && !MODE) shape(d, null, C.skinD, w + 18); shape(d, null, C.skin, w); };
+function handOpen() {                                       // spread hand: four full fingers and a thumb
+  shape(box(-44, -8, 88, 112, 36), C.skin); shape('M0,-20 L0,30', null, C.skin, 58);
+  [[-31, .26, 60], [-11, .08, 74], [11, -.08, 72], [32, -.27, 56]].forEach(([x, a, l]) => at(x, 82, a, 1, () => shape(`M0,0 L0,${l}`, null, C.skin, 29)));
+  shape('M26,28 Q62,34 82,66', null, C.skin, 32);
+  if (!MODE) shape('M20,40 Q34,50 32,70', null, C.skinD, 9);
+}
+function handFist() {                                       // closed hand: knuckles, thumb across
+  shape('M0,-20 L0,30', null, C.skin, 58); shape(box(-52, 4, 104, 96, 40), C.skin);
+  if (!MODE) shape('M-24,98 L-24,78 M1,101 L1,80 M26,98 L26,78', null, C.skinD, 9);
+  cap('M38,28 Q30,56 -12,54', 31, true); shape('M40,14 L38,32', null, C.skin, 40);
+}
+function handRelax() {                                      // hanging hand: loosely curled fingers, thumb in front
+  shape('M0,-20 L0,30', null, C.skin, 58); shape('M-42,40 C-46,-4 44,-4 44,40 L40,92 C36,128 -30,130 -38,94 Z', C.skin);
+  if (!MODE) shape('M-14,118 L-12,92 M10,119 L10,94', null, C.skinD, 9);
+  cap('M34,34 Q48,58 36,84', 29, true); shape('M28,20 L36,38', null, C.skin, 34);
+}
+function fist(point) {                                      // hand held up, centre at 0,0
+  if (!point) return at(0, 66, Math.PI, 1.35, handFist);
+  shape('M0,96 L0,30', null, C.skin, 84); shape(box(-66, -46, 132, 124, 52), C.skin);
+  shape('M-36,-30 L-34,-168', null, C.skin, 46);
+  [[8, -36], [42, -26]].forEach(([x, y]) => shape(ell(x, y, 25, 30), C.skin));
+  if (!MODE) shape('M-10,-56 L-10,-12 M26,-52 L26,-10', null, C.skinD, 12);
+  cap('M-46,34 Q-10,40 26,14', 42, true); shape('M-52,46 L-44,34', null, C.skin, 46);
+}
+function palm() { at(0, 84, Math.PI, 1.5, handOpen); }
 function clasp() {
   shape(ell(-60, 10, 74), C.skin); shape(ell(60, 10, 74), C.skin); shape(box(-60, 0, 120, 84, 0), C.skin);
   shape('M-26,-20 L-25,-94 M26,-20 L25,-94', null, C.skin, 54);
   if (!MODE) shape('M-52,-52 L-50,-94 C-48,-126 -1,-126 0,-94 L0,-54 M0,-94 C2,-126 48,-126 50,-94 L52,-52 M40,-24 L-26,-24 C-64,-24 -64,28 -26,28 L28,28 C66,28 66,76 28,76 L-30,76', null, C.skinD, LINE);
 }
-function sleeve(x0, y0, cx, cy, x1, y1) { shape(`M${x0},${y0} Q${cx},${cy} ${x1},${y1}`, null, C.knit, 150); }
+function sleeve(x0, y0, cx, cy, x1, y1) {
+  const path = t => [(1 - t) ** 2 * x0 + 2 * t * (1 - t) * cx + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1], rad = taper([0, 92], [.6, 74], [1, 58]);
+  if (!MODE) limb(path, rad, C.knitS, .3, 1, 9, .3); limb(path, rad, C.knit, 0, 1, 0, .3); cuff(path, .99, 136, 34, C.knitS);
+}
 
 /* ---------- Don Anselmo ---------- */
 /* Construction rules: few big shapes; same colours melt together without an edge; light is a shape of its own
@@ -240,10 +276,10 @@ function figure(p) {
   head(p, breathe);
   if (p.openA > .02) [-1, 1].forEach(s => {
     const x = s * lerp(210, 540, p.openA), y = lerp(20, -330, p.openA);
-    sleeve(s * 330, -120, s * 470, 20, x, y + 80); at(x, y, s * .35 + Math.sin(p.t * 3 + s) * .05, [s * -1.05, 1.05], palm);
+    at(x, y, s * .35 + Math.sin(p.t * 3 + s) * .05, [s * -1.05, 1.05], palm); sleeve(s * 330, -120, s * 510, 40, x - s * 30, y + 66);
   });
   else {
-    if (p.wag > .02) { const x = lerp(200, 330, p.wag), y = lerp(20, -215, p.wag); sleeve(320, -120, 470, 60, x + 10, y + 90); at(x, y, p.wagR, 1.12, () => fist(true)); }
+    if (p.wag > .02) { const x = lerp(230, 380, p.wag), y = lerp(20, -215, p.wag); at(x + 6, y + 92, p.wagR, 1.12, () => { g.translate(0, -88); fist(true); }); sleeve(320, -60, x + 50, 150, x + 6, y + 84); }
     at(0, -92 + p.claspY + breathe, 0, 1.06, p.wag > .02 ? () => at(-60, 20, 0, 1, () => fist(false)) : clasp);
   }
 }
@@ -283,8 +319,9 @@ function reach(t) {
   at(x + j, y, -.12, 1.25, () => {
     const s = '#9c5f48', d = '#7d4735';
     shape('M130,74 L640,430', null, '#2f6b59', 176); shape('M122,88 L640,450', null, '#35594e', 140);
-    shape(ell(56, 36, 88), s); shape('M20,0 L-50,-24', null, s, 50); shape('M20,62 L-44,24', null, s, 48);
-    shape('M22,-14 C48,-38 112,-14 100,30 C92,62 40,56 46,24', null, d, 15);
+    shape(ell(66, 36, 84, 70, .5), s);
+    shape('M50,-8 Q-6,-52 -56,-22', null, s, 46); shape('M56,76 Q-4,66 -50,16', null, s, 46);          // index finger and thumb pinch
+    shape('M44,16 Q20,14 2,-6 M96,-6 Q58,0 62,34 M126,18 Q92,24 92,54', null, d, 12);
   });
 }
 

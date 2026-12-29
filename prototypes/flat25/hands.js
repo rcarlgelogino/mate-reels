@@ -11,6 +11,13 @@ const side = (who, face) => (who === 'R' ? 1 : -1) * (face === 'palm' || face ==
 /* One measure for every view and pose: all fingers are FW wide, every line is LW wide, and lines only run INSIDE the hand
    (where one finger lies on another), never along its outer edge. Fingers lie GAP apart, the gap is the line. */
 const LW = 3, FW = 13.4, R = FW / 2, TR = 7.8, FX = [24, 8, -8, -24], FL = [43, 50, 45, 36], OFF = [1, 0, 1, 4];   // index, middle, ring, little finger
+/* The hand has ONE size. EL = finger lengths seen from the side, FL (above) seen flat, both from the root to the tip; a pose may only bend them.
+   finger() builds a finger from its three bones and the direction of each (degrees, 0 = away from the wrist, + = towards the palm). */
+const EL = [39, 46, 42, 35];
+const finger = (i, x, y, ...dirs) => dirs.reduce((q, d, k) => { const [a, b] = q[k], l = EL[i] * [.42, .32, .26][k], t = d * Math.PI / 180; return [...q, [a + l * Math.sin(t), b + l * Math.cos(t)]]; }, [[x, y]]);
+/* seen from the palm a finger goes behind the object, comes round its far edge and what is left of its length lies in front */
+const wrapped = (i, x, far) => chain([[x, far], [x, Math.min(far - 2, 2 * far - 42 - (FL[i] - R))]]);
+let lw = LW;                                                                                              // thinner as soon as the hand holds something
 let SKIN;                                                                                                // everything drawn so far of this hand
 /* pts = joints, rad = radius or one per joint; all pieces run clockwise so that they add up when clipping */
 function chain(pts, rad = R, bend = true) {
@@ -25,14 +32,14 @@ function chain(pts, rad = R, bend = true) {
 }
 const part = p => { p = p instanceof Path2D ? p : new Path2D(p); shape(p, C.skin); SKIN.addPath(p); };
 const top = (ps, ...roots) => {                                                                           // lies on top: line where it covers skin; roots = circles where it grows out of the hand (no line there)
-  ps = [ps].flat(); if (!MODE) { g.save(); g.clip(SKIN); roots.forEach(([x, y, r]) => { const o = new Path2D(); o.rect(-300, -300, 600, 600); o.arc(x, y, r, 0, 7); g.clip(o, 'evenodd'); }); ps.forEach(p => shape(p, null, C.skinD, LW * 2)); g.restore(); }
+  ps = [ps].flat(); if (!MODE) { g.save(); g.clip(SKIN); roots.forEach(([x, y, r]) => { const o = new Path2D(); o.rect(-300, -300, 600, 600); o.arc(x, y, r, 0, 7); g.clip(o, 'evenodd'); }); ps.forEach(p => shape(p, null, C.skinD, lw * 2)); g.restore(); }
   ps.forEach(part);
 };
-const ln = d => { if (!MODE) shape(d, null, C.skinD, LW); };
+const ln = d => { if (!MODE) shape(d, null, C.skinD, lw); };
 const nail = (x, y, a = 0, w = 7) => { if (!MODE) at(x, y, a, 1, () => shape(box(-w / 2, -4.5, w, 9, 3.5), C.skinL)); };
 const palm = (h = 50) => part(`M-17,-2 L17,-2 C18,8 30.7,10 30.7,24 L30.7,${h - 8} Q30.7,${h} 24,${h} L-24,${h} Q-30.7,${h} -30.7,${h - 8} L-30.7,24 C-30.7,10 -18,8 -17,-2 Z`);
 const slab = () => part('M-15,-2 L15,-2 L15,22 L12,50 Q0,56 -14,50 C-19,34 -19,14 -15,-2 Z');                   // the hand seen from its edge
-const gaps = (a, b) => ln([0, 1, 2].map(i => `M${FX[i] - 8},${a} L${FX[i] - 8},${b[i]}`).join(' '));
+const gaps = (a, b) => { if (lw < LW) [0, 1, 2].forEach(i => part(box(FX[i] - 10, a - 6, 4, b[i] - a + 7, 0))); ln([0, 1, 2].map(i => `M${FX[i] - 8},${a} L${FX[i] - 8},${b[i]}`).join(' ')); };
 const knuckles = y => ln(FX.map((x, i) => `M${x - 3.5},${y - OFF[i]} q3.5,3.5 7,0`).join(' '));
 const straight = len => { gaps(50, [0, 1, 2].map(i => 42 + Math.min(len[i], len[i + 1]) - 1)); FX.forEach((x, i) => part(chain([[x, 40], [x, 42 + len[i] - R]]))); };
 const folded = (skip = 0) => top(FX.slice(skip).map((x, i) => { const o = OFF[i + skip]; return chain([[x, 53 - o], [x, 31 + o]]); }));
@@ -41,7 +48,7 @@ const thumbFlat = tip => part(chain([[14, 12], [29, 26], tip], [11, 10, TR]));
 const thumbOver = () => { top(chain([[15, 13], [36, 30], [20, 43], [0, 43]], [10, 9, TR, TR]), [16, 14, 17]); nail(1, 43, Math.PI / 2); };
 /* joints of the hand from the side (palm towards +x): the same bones for the thumb side and for the little finger side */
 /* contact shadow: the object gets darker right where the hand closes round it (o.body = outline of the object) */
-const dim = (o, ...ps) => { if (MODE || !o.body) return; const u = new Path2D(); ps.forEach(p => u.addPath(p)); g.save(); g.clip(o.body); g.globalCompositeOperation = 'multiply'; shape(u, null, '#cfa39a', 7); g.restore(); };
+const dim = (o, ...ps) => { if (MODE || !o.body) return; const u = new Path2D(); ps.forEach(p => u.addPath(p)); g.save(); g.clip(o.body); g.globalCompositeOperation = 'multiply'; shape(u, null, '#dcb9b0', 7); g.restore(); };
 const turned = (p, x, y, a) => { const q = new Path2D(); q.addPath(p, new DOMMatrix().translate(x, y).rotate(a * 180 / Math.PI)); return q; };
 /* the hand hanging loose, seen exactly from the thumb side or the little finger side: the fingers cover each other */
 const HANG = { f: [[[-7, 46], [-7, 68], [1, 83]], [[-7, 47], [-7, 75], [12, 85]], [[-7, 46], [-5, 72], [18, 74]], [[-7, 42], [-5, 62], [15, 63]]], t: [[2, 12], [13, 28], [14, 56]] };
@@ -91,35 +98,45 @@ back() { looseHand(); knuckles(44); LOOSE.forEach(f => nail(f[2][0], f[2][1] - .
     palm() { palm(52); FX.forEach((x, i) => part(chain([[x, 40], [x, 53 - OFF[i]]]))); folded(); part(chain([[12, 14], [34, 20], [66, 23]], [12, 10, TR])); },
   },
   /* precision: fingertips and thumb hold, the palm stays free */
-  pinch: { edge(o) { [[[-8, 42], [-20, 62], [-20, 80]], [[-7, 46], [-12, 74], [-6, 93]], [[-6, 47], [-3, 78], [11, 95]]].forEach(f => top(chain(f), FAN)); slab(); top(chain([[-7, 46], [2, 76], [30, 77]]), [-9, 40, 13]); part('M4,8 L16,14 L27,33 Q17,42 6,63 L-4,56 Z'); o.object?.(); dim(o, chain([[24, 28], [33, 60]], TR)); thumbSide([[2, 12], [24, 28], [33, 60]], -.2); } },
-  pen: { edge(o) { part('M0,30 L28,36 L36,66 L10,80 Z'); [[[-4, 42], [12, 54], [31, 49]], [[-5, 46], [12, 64], [37, 60]], [[-6, 47], [6, 72], [42, 75]]].forEach(f => top(chain(f), FAN)); slab(); web(); top(chain([[-7, 46], [-1, 80], [33, 89]]), [-9, 40, 13]); o.object?.(); dim(o, chain([[2, 12], [23, 28], [33, 64]], TR)); thumbSide([[2, 12], [23, 28], [33, 64]], -.2); } },
+  pinch: { edge(o) { [[3, -8, 42, -28, -12, 5], [2, -7, 46, -14, 5, 22], [1, -6, 47, -4, 14, 34]].forEach(f => top(chain(finger(...f)), FAN)); slab(); top(chain(finger(0, -7, 46, 8, 52, 92)), [-9, 40, 13]); part('M4,8 L14,14 L20,32 Q6,38 1.5,62 L-8,54 Z'); o.object?.(); dim(o, chain([[17, 40], [21, 57]], TR)); thumbSide([[2, 12], [19, 30], [21, 57]], -.1); } },
+  pen: { edge(o) { part('M0,30 L20,34 L22,58 L4,64 Z'); [[2, -5, 46, 14, 72, 112], [1, -6, 47, 8, 66, 104]].forEach(f => top(chain(finger(...f)), FAN)); slab(); web(); top(chain(finger(0, -7, 46, 2, 48, 74)), [-9, 40, 13]); o.object?.(); dim(o, chain([[2, 12], [21, 26], [26, 53]], TR)); thumbSide([[2, 12], [21, 26], [26, 53]], -.2); } },
   key: { edge(o) { part(BLOCK); ln('M-8,42 L7,42 Q14,42 14,35 L14,24'); o.object?.(); dim(o, chain([[12, 26], [13, 52]], TR)); thumbSide([[2, 11], [12, 26], [13, 52]], 0); } },
   /* a fist round a bar: from the palm side and along the bar */
   bar: {
     palm(o) { palm(52); FX.forEach((x, i) => part(chain([[x, 40], [x, 53 - OFF[i]]]))); o.object?.(); dim(o, box(-31, 0, 62, 60, 8)); ln('M16,34 L16,51 M0,34 L0,51 M-16,34 L-16,48'); folded(); thumbOver(); },
-    edge(o) { slab(); part('M10,-2 L15,-2 L30,20 L30,52 L10,60 L-10,52 Z'); o.object?.(); dim(o, chain([175, 145, 115, 85, 55, 25, -5, -35].map(t => [9 + 19 * Math.cos(t * Math.PI / 180), 40 + 19 * Math.sin(t * Math.PI / 180)]))); top(chain([175, 145, 115, 85, 55, 25, -5, -35, -60].map(t => [9 + 19 * Math.cos(t * Math.PI / 180), 40 + 19 * Math.sin(t * Math.PI / 180)])), [-12, 38, 11]); thumbSide([[2, 9], [26, 8], [38, 32]], -.35); },
+edge(o) { const f = chain([175, 145, 115, 85, 55, 27].map(t => [9 + 17 * Math.cos(t * Math.PI / 180), 40 + 17 * Math.sin(t * Math.PI / 180)])); slab(); part('M10,-2 L15,-2 L28,18 L27,48 L10,56 L-10,52 Z'); o.object?.(); dim(o, f); top(f, [-12, 38, 11]); thumbSide([[2, 9], [27, 10], [33, 36]], -.25); },
   },
   /* the handle lies in the crease where the fingers begin, comes out at the root of the index finger and passes over the thumb */
   hook: { back(o) { thumbFlat([41, 55]); nail(43, 57, -.1, 4.5); o.object?.(); palm(); straight([26, 30, 27, 20]); knuckles(42); } },
-  ball: { back(o) { const l = [38, 43, 39, 31], f = FX.map((x, i) => turned(chain([[0, -2], [0, l[i] - R]]), x, 42, (i - 1.5) * .17)), t = chain([[14, 12], [38, 28], [50, 60]], [11, 10, TR]);
-    o.object?.(); dim(o, t, ...f); part(t); palm(); f.forEach((p, i) => { part(p); at(FX[i], 42, (i - 1.5) * .17, 1, () => nail(0, l[i] - 8)); }); knuckles(45); nail(50.5, 59, -.35, 6); } },
+  /* a ball lies in the hollow of the hand: the fingers go round it in one curve, the thumb holds against them from the other side */
+  ball: {
+    edge(o) {
+      const c = [25, 47], arc = (l, r = 29) => { const n = 6; return chain([...Array(n + 1)].map((_, k) => { const t = Math.PI - l / r * k / n; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]; })); }, t = chain([[2, 12], [28, 8], [43, 26]], [10, 9.5, TR]);
+      top(arc(EL[1]), FAN); part('M-15,-2 L15,-2 L15,22 L8,52 L-10.7,47 C-13,32 -18,14 -15,-2 Z'); o.object?.(); dim(o, t, arc(EL[0])); top(arc(EL[0]), [-9, 40, 13]); thumbSide([[2, 12], [28, 8], [43, 26]], -.7);
+    },
+    palm(o) {
+      const f = [chain([[24, 42], [29, 60], [18, 71]]), wrapped(1, 8, 77), wrapped(2, -8, 75), chain([[-24, 40], [-28, 53], [-19, 62]])], t = chain([[13, 6], [36, 16], [17, 38]], [11, 10, TR]);
+      palm(48); FX.forEach((x, i) => part(chain([[x, 40], [x, [50, 74, 72, 48][i]]]))); o.object?.(); dim(o, t, ...f); f.forEach(part);
+      nail(19.5, 69.5, .85); nail(8, 71.5); nail(-8, 72); nail(-20.5, 60.5, -.85); part(t); nail(18.5, 37, .85);
+    },
+  },
   /* power grip: the gap between thumb and index finger sits at the near edge of the object; fingers go round one side, the thumb round the other */
   grip: {
     back(o) {
       const l = [33, 37, 34, 27], f = FX.map((x, i) => chain([[x, 40], [x, 42 + l[i]]]));
-      part(chain([[13, 8], [34, 20], [40, 48]], [11, 9, TR])); o.object?.(); dim(o, box(-31, 0, 62, 50, 8), ...f);
+      part(chain([[13, 8], [32, 19], [32, 46]], [11, 9, TR])); o.object?.(); dim(o, box(-31, 0, 62, 50, 8), ...f);
       palm(48); gaps(48, [73, 73, 67]); f.forEach((p, i) => { part(p); nail(FX[i], 41 + l[i]); }); knuckles(41); ln('M31.5,27 Q33,33 32.5,40');
     },
     palm(o) {
-      const e = o.reach ?? 104, y = i => e - [2, 0, 1, 5][i], f = FX.map((x, i) => chain([[x * .96, y(i)], [x * .96, y(i) - 13]])), t = chain([[13, 2], [37, 20], [29, 45]], [11, 10, TR]);
-      palm(48); o.object?.(); dim(o, t, ...f); f.forEach((p, i) => { part(p); nail(FX[i] * .96, y(i) - 13); });
-      ln([0, 1, 2].map(i => `M${(FX[i] - 8) * .96},${y(i) - 11} l0,14`).join(' ')); part(t); nail(28.5, 44.5, .3);
+      const far = o.far ?? [69, 77, 78, 69], X = FX.map(x => x * .9), f = X.map((x, i) => wrapped(i, x, far[i])), t = chain([[13, 2], [37, 18], [27, 41]], [11, 10, TR]);
+      palm(48); o.object?.(); dim(o, t, ...f); f.forEach((p, i) => { part(p); nail(X[i], Math.min(far[i] - 2, 2 * far[i] - 42 - (FL[i] - R)) + 1); });
+      ln([0, 1, 2].map(i => `M${(FX[i] - 8) * .9},${Math.min(far[i], far[i + 1]) - 6} l0,8`).join(' ')); part(t); nail(26.5, 40.5, .35);
     },
   },
 };
 function hand(o) {
   const { who = 'R', face = 'back', pose = 'relax', wrist: w = 0 } = o, [lo, hi] = LIM[face], a = clamp(w, lo, hi) * Math.PI / 180;
-  g.save(); SKIN = new Path2D(); g.scale(side(who, face), 1); if (face !== 'front') { const e = face === 'edge' || face === 'ulna' ? 15 : 17; part(box(-e, -14, e * 2, 14, 0)); part(ell(0, 0, e)); } g.rotate(-a); P[pose][face](o); g.restore();
+  g.save(); SKIN = new Path2D(); lw = o.object ? 1.7 : LW; g.scale(side(who, face), 1); if (face !== 'front') { const e = face === 'edge' || face === 'ulna' ? 15 : 17; part(box(-e, -14, e * 2, 14, 0)); part(ell(0, 0, e)); } g.rotate(-a); P[pose][face](o); g.restore();
 }
 /* forearm in the sleeve plus hand, standing alone; dir: where the fingers point (0 down, 180 up, 90 left, -90 right) */
 function armHand(x, y, s, dir, o) {

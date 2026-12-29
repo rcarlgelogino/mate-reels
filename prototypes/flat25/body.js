@@ -107,7 +107,7 @@ Object.assign(window.sheets, {
     T('Locker hängend: Finger rollen sich zum kleinen Finger hin stärker ein', 970);
     [['back', 'Außenseite'], ['palm', 'Innenseite'], ['edge', 'Daumenseite'], ['ulna', 'Kleinfingerseite']].forEach(([face, l], i) => { const x = 330 + i * 580; A(x, 1210, 3, 0, { who: 'R', face, pose: 'relax' }); label(l, x, 1580, 50); });
     T('Faust: Finger zuerst einrollen, Daumen liegt außen quer darüber', 1750);
-    [['back', 'Außenseite'], ['palm', 'Innenseite'], ['edge', 'Daumenseite'], ['front', 'Von vorn']].forEach(([face, l], i) => { const x = 330 + i * 580; if (face === 'front') at(x, 2060, 0, 3.2, () => { MODE = { col: C.white, grow: 9 }; hands.hand({ face, pose: 'fist' }); MODE = null; hands.hand({ face, pose: 'fist' }); }); else A(x, 1990, 3, 0, { who: 'R', face, pose: 'fist' }); label(l, x, 2280, 50); });
+    [['back', 'Außenseite'], ['palm', 'Innenseite'], ['edge', 'Daumenseite'], ['ulna', 'Kleinfingerseite'], ['front', 'Von vorn']].forEach(([face, l], i) => { const x = 270 + i * 465, f = () => hands.hand({ face, pose: 'fist' }); if (face === 'front') at(x, 2080, 0, 3, () => { MODE = { col: C.white, grow: 9 }; f(); MODE = null; f(); }); else A(x, 1990, 3, 0, { who: 'R', face, pose: 'fist' }); label(l, x, 2280, 50); });
   },
   hands2() {
     cv.width = 2400; cv.height = 2400; rays(1200, 1200, 3200, '#6d3dff', '#7a4dff'); const A = hands.armHand, T = (t, y) => { g.textAlign = 'left'; g.font = '700 72px Barlow'; g.fillStyle = C.white; g.fillText(t, 90, y); };

@@ -8,52 +8,90 @@
 {
 const LIM = { back: [-38, 25], palm: [-38, 25], front: [0, 0], edge: [-67, 74], ulna: [-67, 74] };      // ulnar/radial deviation, extension/flexion
 const side = (who, face) => (who === 'R' ? 1 : -1) * (face === 'palm' || face === 'ulna' ? -1 : 1);
-const cap = (pts, w, col = C.skin) => shape('M' + pts.map(p => p.join(',')).join(' L'), null, col, w);
-const ln = (d, w = 5) => { if (!MODE) shape(d, null, C.skinD, w); };
-const lined = (pts, w) => { if (!MODE) cap(pts, w + 9, C.skinD); cap(pts, w); };                         // a finger lying on top of something
-const over = (d, w) => { if (!MODE) shape(d, null, C.skinD, w + 9); shape(d, null, C.skin, w); };              // the same for a curved finger
-const nail = (x, y, a = 0, w = 9, h = 10) => { if (!MODE) at(x, y, a, 1, () => shape(box(-w / 2, -h / 2, w, h, 4), C.skinL)); };
-const FX = [22.5, 7.5, -7.5, -22.5], FL = [44, 51, 46, 34];                                              // index, middle, ring, little finger
-const wrist = () => shape(box(-17, -5, 34, 25, 0), C.skin);
-const palm = (h = 50) => shape(`M-17,-2 C-18,8 -30,10 -30,24 L-30,${h - 12} Q-30,${h} -18,${h} L18,${h} Q30,${h} 30,${h - 12} L30,24 C30,10 18,8 17,-2 Z`, C.skin);
-function fingers(len, fan, nails, y0 = 42) { FX.forEach((x, i) => { const a = -(1.5 - i) * fan; at(x, y0, a, 1, () => { shape(box(-7.6, -6, 15.2, len[i] + 6, 7.6), C.skin); if (nails) nail(0, len[i] - 8); }); }); if (fan < .05) ln(FX.slice(0, 3).map((x, i) => `M${x - 7.5},${y0 + 8} L${x - 7.5},${y0 + Math.min(len[i], len[i + 1]) - 5}`).join(' '), 4); }
-const knuckles = y => ln(FX.map((x, i) => `M${x - 4},${y - [1, 0, 1, 4][i]} q4,4 8,0`).join(' '), 4);
-const creases = () => ln('M27,37 C8,36 2,22 5,4 M-26,39 Q-8,31 10,40', 4);
+/* One measure for every view and pose: all fingers are FW wide, every line is LW wide, and lines only run INSIDE the hand
+   (where one finger lies on another), never along its outer edge. Fingers lie GAP apart, the gap is the line. */
+const LW = 3, FW = 13.4, R = FW / 2, TR = 7.8, FX = [24, 8, -8, -24], FL = [43, 50, 45, 36], OFF = [1, 0, 1, 4];   // index, middle, ring, little finger
+let SKIN;                                                                                                // everything drawn so far of this hand
+/* pts = joints, rad = radius or one per joint; all pieces run clockwise so that they add up when clipping */
+function chain(pts, rad = R, bend = true) {
+  const p = new Path2D(), r = i => Array.isArray(rad) ? rad[i] : rad, q = [];
+  pts.forEach((b, i) => {
+    if (!bend || !i || i === pts.length - 1) return q.push([...b, r(i)]);
+    const a = pts[i - 1], c = pts[i + 1], m = (u, v) => [lerp(u[0], v[0], .5), lerp(u[1], v[1], .5)], s = i === 1 ? a : m(a, b), e = i === pts.length - 2 ? c : m(b, c);
+    for (let t = 0; t <= 1.001; t += .1) q.push([0, 1].map(k => (1 - t) ** 2 * s[k] + 2 * t * (1 - t) * b[k] + t * t * e[k]).concat(lerp(lerp(r(i - 1), r(i), t), lerp(r(i), r(i + 1), t), t)));
+  });
+  for (let i = 1; i < q.length; i++) { const [ax, ay, ar] = q[i - 1], [bx, by, br] = q[i], t = Math.atan2(by - ay, bx - ax), o = new Path2D(); o.arc(bx, by, br, t - Math.PI / 2, t + Math.PI / 2); o.arc(ax, ay, ar, t + Math.PI / 2, t + Math.PI * 1.5); o.closePath(); p.addPath(o); }
+  return p;
+}
+const part = p => { p = p instanceof Path2D ? p : new Path2D(p); shape(p, C.skin); SKIN.addPath(p); };
+const top = (ps, ...roots) => {                                                                           // lies on top: line where it covers skin; roots = circles where it grows out of the hand (no line there)
+  ps = [ps].flat(); if (!MODE) { g.save(); g.clip(SKIN); roots.forEach(([x, y, r]) => { const o = new Path2D(); o.rect(-300, -300, 600, 600); o.arc(x, y, r, 0, 7); g.clip(o, 'evenodd'); }); ps.forEach(p => shape(p, null, C.skinD, LW * 2)); g.restore(); }
+  ps.forEach(part);
+};
+const ln = d => { if (!MODE) shape(d, null, C.skinD, LW); };
+const nail = (x, y, a = 0, w = 7) => { if (!MODE) at(x, y, a, 1, () => shape(box(-w / 2, -4.5, w, 9, 3.5), C.skinL)); };
+const palm = (h = 50) => part(`M-17,-2 L17,-2 C18,8 30.7,10 30.7,24 L30.7,${h - 8} Q30.7,${h} 24,${h} L-24,${h} Q-30.7,${h} -30.7,${h - 8} L-30.7,24 C-30.7,10 -18,8 -17,-2 Z`);
+const slab = () => part('M-15,-2 L15,-2 L15,22 L13,54 L-14,50 C-19,34 -19,14 -15,-2 Z');                   // the hand seen from its edge
+const gaps = (a, b) => ln([0, 1, 2].map(i => `M${FX[i] - 8},${a} L${FX[i] - 8},${b[i]}`).join(' '));
+const knuckles = y => ln(FX.map((x, i) => `M${x - 3.5},${y - OFF[i]} q3.5,3.5 7,0`).join(' '));
+const straight = len => { gaps(50, [0, 1, 2].map(i => 42 + Math.min(len[i], len[i + 1]) - 1)); FX.forEach((x, i) => part(chain([[x, 40], [x, 42 + len[i] - R]]))); };
+const folded = (skip = 0) => top(FX.slice(skip).map((x, i) => { const o = OFF[i + skip]; return chain([[x, 53 - o], [x, 31 + o]]); }));
+/* the thumb of a hand seen flat: it grows out of the side of the palm and lies BESIDE the index finger, never on it */
+const thumbFlat = tip => part(chain([[14, 12], [29, 26], tip], [11, 10, TR]));
+const thumbOver = () => { top(chain([[15, 13], [36, 30], [20, 43], [0, 43]], [10, 9, TR, TR]), [16, 14, 17]); nail(1, 43, Math.PI / 2); };
+const RELAX = [38, 43, 39, 31];
+/* joints of the hand from the side (palm towards +x): the same bones for the thumb side and for the little finger side */
+const HANG = { f: [[[-7, 46], [-7, 68], [1, 83]], [[-7, 47], [-7, 75], [12, 85]], [[-7, 46], [-5, 72], [18, 74]], [[-7, 42], [-5, 62], [15, 63]]], t: [[2, 12], [13, 28], [14, 56]] };
+const FLAT = { f: [[[-6, 46], [-6, 84]], [[-6, 46], [-6, 94]], [[-6, 46], [-6, 88]], [[-6, 42], [-6, 79]]], t: [[2, 12], [16, 28], [21, 58]] };
+const thumbSide = (t, a = 0) => { top(chain(t, [10, 9.5, TR]), [2, 10, 17]); const [x, y] = t[t.length - 1]; nail(x + 1, y - 1, a); };
+const web = () => part(chain([[0, 46], [6, 62]], 8));
+const fromThumb = (b, a) => { web(); part(chain(b.f[2])); top(chain(b.f[1]), [-6, 46, 27]); slab(); top(chain(b.f[0]), [-9, 40, 13]); thumbSide(b.t, a); };
+const fromLittle = b => { web(); part(chain(b.t, [10, 9.5, TR])); part(chain(b.f[1])); top(chain(b.f[2]), [-6, 46, 27]); slab(); top(chain(b.f[3]), [-9, 36, 13]); };
+const BLOCK = new Path2D('M-15,-2 L15,-2 C16,12 27,14 27,28 L27,48 Q26,57 16,57 L-8,56 Q-16,54 -17,44 C-19,30 -18,12 -15,-2 Z');      // a closed fist from the side
 const P = {
   open: {
-    back() { wrist(); cap([[12, 14], [32, 30]], 26); cap([[32, 30], [50, 48]], 19); palm(); fingers(FL, .15, true); knuckles(46); nail(50, 47, -.78, 7, 10); },
-    palm() { wrist(); palm(); fingers(FL, .15, false); cap([[12, 14], [32, 30]], 26); cap([[32, 30], [51, 48]], 19); creases(); },
-    edge() { wrist(); shape('M-17,0 C-21,14 -21,34 -16,52 L15,52 L17,24 L17,0 Z', C.skin); over('M-7,48 L-7,92', 16); cap([[-7, 38], [-7, 50]], 17); over('M8,26 Q19,40 21,64', 17); cap([[2, 12], [8, 25]], 23); nail(21, 61, 0, 8, 10); },
-    ulna() { wrist(); shape('M-17,0 C-21,14 -21,34 -16,52 L15,52 L17,24 L17,0 Z', C.skin); cap([[-7, 48], [-7, 96]], 16); over('M-7,44 L-7,78', 14); cap([[-7, 36], [-7, 46]], 16); },
+    back() { thumbFlat([50, 48]); palm(); FX.forEach((x, i) => at(x, 42, (i - 1.5) * .15, 1, () => shape(chain([[0, -2], [0, FL[i] - R]]), C.skin))); FX.forEach((x, i) => at(x, 42, (i - 1.5) * .15, 1, () => nail(0, FL[i] - 8))); knuckles(45); nail(49, 47, -.78, 6); },
+    palm() { thumbFlat([50, 48]); palm(); FX.forEach((x, i) => at(x, 42, (i - 1.5) * .15, 1, () => shape(chain([[0, -2], [0, FL[i] - R]]), C.skin))); ln('M29,37 C10,36 3,22 6,5 M-27,39 Q-8,31 11,40'); },
+    edge() { fromThumb(FLAT, -.15); },
+    ulna() { fromLittle(FLAT); },
   },
-  relax: {                                                                                                // cascade: from index to little finger the curl increases
-    back() { wrist(); palm(); fingers([38, 40, 33, 23], 0, false); knuckles(46); over('M29,30 Q35,40 33,57', 17); cap([[14, 14], [28, 29]], 24); nail(34, 55, 0, 7, 10); },
-    palm() { wrist(); palm(); fingers([33, 34, 28, 19], 0, false); over('M28,30 Q33,40 30,55', 17); cap([[13, 14], [27, 29]], 24); ln('M9,10 Q6,26 16,36', 4); },
-    edge() { over('M4,46 Q14,66 30,60', 13); over('M-1,48 Q3,76 23,80', 14); wrist(); shape('M-17,0 C-21,14 -21,34 -16,52 L15,52 L17,24 L17,0 Z', C.skin); over('M-8,48 Q-6,75 12,85', 16); cap([[-8, 38], [-8, 49]], 17); over('M8,26 Q19,38 19,59', 17); cap([[2, 12], [8, 25]], 23); nail(19, 57, 0, 8, 10); },
-    ulna() { cap([[4, 40], [6, 62]], 18); shape('M-6,48 Q-4,78 16,87', null, C.skin, 16); wrist(); shape('M-17,0 C-21,14 -21,34 -16,52 L15,52 L17,24 L17,0 Z', C.skin); over('M-8,46 Q-4,66 14,68', 14); cap([[-8, 36], [-8, 47]], 16); },
+  relax: {
+    back() { thumbFlat([40, 55]); palm(); straight(RELAX); knuckles(44); ln('M32,38 L32,55'); nail(42.5, 54, -.1, 4.5); },
+    palm() { thumbFlat([40, 55]); palm(); straight(RELAX); ln('M32,38 L32,55 M29,37 C12,34 5,22 8,6'); },
+    edge() { fromThumb(HANG, -.1); },
+    ulna() { fromLittle(HANG); },
   },
   fist: {
-    back() { wrist(); cap([[20, 20], [33, 34], [30, 48]], 18); palm(52); FX.forEach((x, i) => shape(ell(x, 50 - [1, 0, 1, 4][i], 8.6, 9), C.skin)); ln(FX.slice(0, 3).map((x, i) => `M${x - 7.5},${57 - [0, 0, 3][i]} l0,-15`).join(' '), 4); },
-    palm() { wrist(); palm(56); FX.forEach((x, i) => { const y = [0, 0, 1, 4][i]; if (!MODE) shape(box(x - 9.5, 22 + y, 19, 40 - y * 2, 9), C.skinD); }); FX.forEach((x, i) => { const y = [0, 0, 1, 4][i]; shape(box(x - 7, 25 + y, 14, 36 - y * 2, 7), C.skin); }); over('M29,24 Q32,41 2,41', 17); cap([[14, 10], [28, 23]], 23); nail(4, 41, Math.PI / 2, 8, 10); },
-    edge() { wrist(); shape('M-17,-2 C-22,14 -22,34 -18,48 Q-17,58 -8,58 L20,58 Q32,56 32,44 L32,28 Q30,16 18,12 L17,-2 Z', C.skin); over('M-9,49 L14,49 Q23,49 23,40', 16); cap([[-9, 36], [-9, 48]], 17); over('M13,18 Q30,21 34,43', 17); cap([[3, 9], [13, 18]], 23); nail(34, 41, -.15, 8, 10); },
-    ulna() { wrist(); shape('M-17,-2 C-22,14 -22,32 -18,46 Q-17,55 -8,55 L18,55 Q29,53 29,42 L29,28 Q28,16 18,12 L17,-2 Z', C.skin); over('M-9,46 L12,46 Q20,46 20,38', 14); ln('M-6,34 L6,34 Q12,33 12,27'); cap([[-9, 34], [-9, 45]], 15); },
-    front() { FX.forEach((x, i) => { const y = [1, 0, 1, 4][i]; if (!MODE) shape(box(x - 9.5, -26 + y, 19, 47 - y, 9), C.skinD); }); FX.forEach((x, i) => { const y = [1, 0, 1, 4][i]; shape(box(x - 7, -24 + y, 14, 42 - y, 6), C.skin); }); over('M31,4 Q32,24 2,25', 17); nail(5, 25, Math.PI / 2, 8, 10); },
+    back() { part(chain([[14, 12], [30, 24], [33, 40]], [11, 10, TR])); palm(50); FX.forEach((x, i) => part(ell(x, 50 - OFF[i], 7.6))); gaps(46, [56, 56, 53]); knuckles(40); },
+    palm() { palm(52); FX.forEach((x, i) => part(chain([[x, 40], [x, 53 - OFF[i]]]))); folded(); thumbOver(); },
+    edge() { part(BLOCK); ln('M-8,42 L7,42 Q14,42 14,35 L14,24'); thumbSide([[2, 12], [24, 18], [31, 41]], -.2); },
+    ulna() { part(chain([[18, 20], [30, 40]], TR)); top(BLOCK, [0, 0, 24]); ln('M-9,40 L13,40 M25,25 L4,25 A7.5,7.5 0 0 0 4,40'); },
+    /* from the front: the knuckles are one connected ridge; the fingers only part below it, the thumb lies underneath */
+    front() {
+      part(chain([[30, 0], [39, 21], [18, 22], [0, 21]], [8, 9, TR, TR]));
+      const up = i => -17 + OFF[i], lo = [10, 12, 10, 6];
+      top(FX.map((x, i) => chain([[x, up(i)], [x, lo[i]]]))); part(box(-30.7, -16, 61.4, 12, 3)); FX.forEach((x, i) => part(ell(x, up(i), 8.6, 8)));
+      gaps(-5, [13, 13, 9]); ln(FX.map((x, i) => `M${x - 3.5},${up(i) + 1} q3.5,-3.5 7,0`).join(' '));
+    },
   },
   point: {
-    back() { wrist(); palm(52); FX.slice(1).forEach((x, i) => shape(ell(x, 50 - [0, 1, 4][i], 8.6, 9), C.skin)); shape(box(22.5 - 7.8, 38, 15.6, 54, 7.8), C.skin); nail(22.5, 84); ln('M15,58 l0,-16 M0,57 l0,-15 M-15,54 l0,-13', 4); cap([[18, 12], [31, 28]], 20); },
-    palm() { wrist(); palm(56); shape(box(22.5 - 7.8, 38, 15.6, 54, 7.8), C.skin); FX.slice(1).forEach((x, i) => { const y = [0, 1, 4][i]; if (!MODE) shape(box(x - 9.5, 22 + y, 19, 40 - y * 2, 9), C.skinD); }); FX.slice(1).forEach((x, i) => { const y = [0, 1, 4][i]; shape(box(x - 7, 25 + y, 14, 36 - y * 2, 7), C.skin); }); cap([[16, 10], [30, 24]], 22); over('M29,24 Q32,41 2,41', 17); cap([[14, 10], [28, 23]], 23); nail(4, 40.5, Math.PI / 2, 8, 10); },
+    back() { part(chain([[14, 12], [30, 24], [33, 40]], [11, 10, TR])); palm(50); FX.slice(1).forEach((x, i) => part(ell(x, 50 - OFF[i + 1], 7.6))); part(chain([[24, 40], [24, 42 + FL[0] - R]])); nail(24, 34 + FL[0]); gaps(46, [56, 56, 53]); knuckles(40); },
+    palm() { palm(52); FX.slice(1).forEach((x, i) => part(chain([[x, 40], [x, 53 - OFF[i + 1]]]))); part(chain([[24, 40], [24, 42 + FL[0] - R]])); folded(1); thumbOver(); },
   },
-  thumb: { back() { P.fist.back(); cap([[18, 18], [34, 24]], 24); cap([[34, 24], [66, 26]], 18); nail(64, 26, Math.PI / 2, 8, 10); }, palm() { wrist(); palm(56); FX.forEach((x, i) => { const y = [0, 0, 1, 4][i]; if (!MODE) shape(box(x - 9.5, 22 + y, 19, 40 - y * 2, 9), C.skinD); }); FX.forEach((x, i) => { const y = [0, 0, 1, 4][i]; shape(box(x - 7, 25 + y, 14, 36 - y * 2, 7), C.skin); }); cap([[14, 10], [34, 20]], 24); cap([[34, 20], [66, 22]], 18); } },
-  pinch: { edge(o) { over('M2,46 Q12,68 28,54', 13); wrist(); shape('M-17,0 C-21,14 -21,34 -16,52 L15,52 L17,24 L17,0 Z', C.skin); over('M-8,48 Q-4,80 30,77', 15); cap([[-8, 38], [-8, 49]], 17); o.object?.(); over('M9,26 Q29,36 34,64', 17); cap([[2, 12], [9, 25]], 23); nail(34, 61, -.2, 8, 10); } },
-  /* power grip: hold(fn) draws the object between thumb (behind) and fingers (in front) */
+  thumb: {
+    back() { part(chain([[12, 14], [34, 22], [66, 25]], [12, 10, TR])); palm(50); FX.forEach((x, i) => part(ell(x, 50 - OFF[i], 7.6))); gaps(46, [56, 56, 53]); knuckles(40); nail(66, 25, Math.PI / 2); },
+    palm() { palm(52); FX.forEach((x, i) => part(chain([[x, 40], [x, 53 - OFF[i]]]))); folded(); part(chain([[12, 14], [34, 20], [66, 23]], [12, 10, TR])); },
+  },
+  pinch: { edge(o) { part(chain([[2, 40], [18, 52]], 10)); part(chain([[-6, 44], [0, 68], [22, 58]])); slab(); top(chain([[-7, 46], [-4, 78], [28, 78]]), [-9, 40, 13]); o.object?.(); thumbSide([[2, 12], [26, 30], [33, 61]], -.2); } },
+  /* power grip: the object sits between the thumb (behind it, seen from the back) and the four fingers in front */
   grip: {
-    back(o) { cap([[12, 12], [32, 30]], 25); cap([[32, 30], [38, 58]], 18); o.object?.(); wrist(); palm(48); FX.forEach((x, i) => { const l = [36, 40, 37, 28][i]; if (!MODE) shape(box(x - 9.6, 30, 19.2, l + 13, 9.6), C.skinD); }); FX.forEach((x, i) => { const l = [36, 40, 37, 28][i]; shape(box(x - 7, 26, 14, l + 14.5, 7), C.skin); nail(x, 26 + l + 6, 0, 8, 9); }); shape(box(-29, 14, 58, 26, 8), C.skin); knuckles(41); },
-    palm(o) { FX.forEach((x, i) => cap([[x, 40], [x, 40 + [32, 36, 32, 24][i]]], 14)); wrist(); palm(48); creases(); o.object?.(); cap([[14, 12], [30, 24]], 24); over('M29,26 Q32,38 27,52', 18); cap([[14, 12], [28, 25]], 24); nail(26, 51, .15, 8, 10); },
+    back(o) { part(chain([[14, 12], [30, 28], [37, 56]], [11, 10, TR])); o.object?.(); part(box(-17, -10, 34, 20, 0)); palm(46); const l = [31, 35, 32, 25]; gaps(44, [72, 72, 65]); FX.forEach((x, i) => { part(chain([[x, 40], [x, 42 + l[i]]])); nail(x, 42 + l[i] - 1); }); knuckles(41); },
+    palm(o) { straight([32, 36, 32, 25]); palm(48); ln('M-27,39 Q-8,31 11,40'); o.object?.(); top(chain([[15, 13], [32, 27], [26, 51]], [10, 9.5, TR]), [16, 14, 17]); nail(26, 50, .15); },
   },
 };
 function hand(o) {
   const { who = 'R', face = 'back', pose = 'relax', wrist: w = 0 } = o, [lo, hi] = LIM[face], a = clamp(w, lo, hi) * Math.PI / 180;
-  g.save(); g.scale(side(who, face), 1); if (face !== 'front') { shape(box(-17, -14, 34, 14, 0), C.skin); shape(ell(0, 0, 17), C.skin); } g.rotate(-a); P[pose][face](o); g.restore();
+  g.save(); SKIN = new Path2D(); g.scale(side(who, face), 1); if (face !== 'front') { const e = face === 'edge' || face === 'ulna' ? 15 : 17; part(box(-e, -14, e * 2, 14, 0)); part(ell(0, 0, e)); } g.rotate(-a); P[pose][face](o); g.restore();
 }
 /* forearm in the sleeve plus hand, standing alone; dir: where the fingers point (0 down, 180 up, 90 left, -90 right) */
 function armHand(x, y, s, dir, o) {

@@ -19,3 +19,7 @@ In `scene.js`: `setCam` (camera keys), `acting` (face, hands, body), `CAP` (capt
 ## Model sheet: `body.html` / `body.js`
 
 The complete body as still drawings: small, compact, about 2.7 heads tall, built only from circles, half circles, rounded boxes and straight bars: `body.html#hero` (one large figure), `#turn` (front, three-quarter, back), `#poses` (stand, wave, walk, hop, run). `POSES` holds the skeleton of each pose, `V` the torso sizes per view. The videos do not use this body yet.
+
+### Hands: `hands.js`
+
+`hands.hand({ who, face, pose, wrist })` draws a hand from what it is, not from left/right flips: `who` is the figure's right or left hand, `face` what the viewer sees (`back`, `palm`, `edge` = thumb side, `ulna` = little finger side, `front`). The thumb side is computed from both, so it cannot end up wrong. Nails only show on the back, creases only on the palm. `wrist` is clamped to measured averages (flexion 74, extension 67, ulnar 38, radial 25 degrees). `body.html#hands1` and `#hands2` show all of it.

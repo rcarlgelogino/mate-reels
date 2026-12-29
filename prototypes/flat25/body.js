@@ -19,22 +19,16 @@ function limb2(a, b, c, w, col, edge, on) {                                     
 }
 const band2 = (b, c, w, h, col) => at(c[0], c[1], atan2(c[1] - b[1], c[0] - b[0]), 1, () => shape(box(-h, -w / 2, h, w, 5), col));
 
-/* ---------- shoes and hands ---------- */
+/* ---------- shoes (hands: hands.js) ---------- */
 function shoe2(dark, w = 1) { g.scale(w, 1); shape('M-42,40 L-42,-14 L6,-14 A62,54 0 0 1 68,40 Z', dark ? C.shoeS : C.shoe); shape(box(-48, 32, 122, 20, 10), dark ? '#e8dcc0' : C.sole); line('M10,-4 L-2,12 M28,2 L16,18', C.white, 7); }
-const HANDS = {                                                                // wrist at 0,0, fingers +y, thumb +x
-  relax() { shape(box(-17, -12, 34, 30, 0), C.skin); shape('M26,20 L35,44', null, C.skin, 20); shape(box(-32, 4, 62, 66, 28), C.skin); line('M-10,69 L-10,52 M8,69 L8,52 M22,28 L26,44', C.skinD, 6); },
-  fist() { shape(box(-17, -12, 34, 30, 0), C.skin); shape(ell(0, 36, 35), C.skin); line('M-13,69 L-13,56 M2,70 L2,56 M17,67 L17,54 M27,38 L-4,42', C.skinD, 6); },
-  open() { shape(box(-17, -12, 34, 30, 0), C.skin); shape(ell(0, 32, 31), C.skin); [-.44, -.15, .15, .44].forEach(a => at(0, 28, a, 1, () => shape('M0,10 L0,66', null, C.skin, 19))); shape('M14,34 L50,30', null, C.skin, 21); line('M12,30 Q22,38 18,50', C.skinD, 6); },
-};
 function leg(hip, l, dark) {
   const [k, a] = joint(hip, l.a, 116, l.k ?? -1), col = dark ? C.pantsS : C.pants;
   at(a[0], a[1], l.r ?? 0, 1, () => shoe2(dark, l.w ?? 1)); limb2(hip, k, a, 82, col); band2(k, a, 92, 20, dark ? PD : C.pantsS);
 }
 function arm(sh, a, dark, on) {
-  const [e, w] = joint(sh, a.w, 95, a.k ?? 1), dir = atan2(w[1] - e[1], w[0] - e[0]) - PI / 2, f = a.f ?? 1, h = [w[0] - sin(dir) * 8, w[1] + cos(dir) * 8];
-  if (a.mate) { at(h[0] + 40 * f, h[1] + 34, a.mate, .54, () => PROPS.mate({ a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' })); shape(ell(h[0] + 12 * f, h[1], 32), C.skin); [-19, 0, 19].forEach(y => { shape(`M${h[0] + 14 * f},${h[1] + y} l${34 * f},0`, null, C.skinD, 26); shape(`M${h[0] + 10 * f},${h[1] + y} l${38 * f},0`, null, C.skin, 17); }); shape(ell(h[0] + 8 * f, h[1], 27), C.skin); }
-  else if (a.pocket) at(h[0], h[1], dir, 1, () => shape(box(-17, -12, 34, 34, 0), C.skin));
-  else at(h[0], h[1], dir + (a.r ?? 0), [f, 1], HANDS[a.hand ?? 'relax']);
+  const [e, w] = joint(sh, a.w, 95, a.k ?? 1), dir = atan2(w[1] - e[1], w[0] - e[0]) - PI / 2, h = [w[0] - sin(dir) * 6, w[1] + cos(dir) * 6];
+  if (a.pocket) at(h[0], h[1], dir, 1, () => shape(box(-17, -12, 34, 34, 0), C.skin));
+  else at(h[0], h[1], dir, 1, () => hands.hand({ who: a.who, face: a.face, pose: a.hand, wrist: a.wrist, object: a.mate === undefined ? null : () => { g.scale(hands.side(a.who, a.face), 1); g.rotate(-dir); PROPS && at(56, 44, a.mate, .54, () => PROPS.mate({ a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' })); g.rotate(dir); g.scale(hands.side(a.who, a.face), 1); } }));
   limb2(sh, e, w, 62, dark ? C.knitS : C.knit, dark ? null : C.knitS, on); band2(e, w, 68, 20, dark ? KD : C.knitS);
 }
 
@@ -67,6 +61,7 @@ function head2(q, view) {
 /* ---------- the figure ---------- */
 const V = { front: { t: [-104, 104], b: [-98, 98], sh: [-73, 73], hip: [-51, 51], w: 97 }, q: { t: [-84, 80], b: [-80, 92], sh: [-53, 49], hip: [-26, 28], w: 82 } }; V.back = V.front;
 function body(q) {
+  const D = { front: [['R', 'edge'], ['L', 'edge']], q: [['R', 'back'], ['L', 'palm']], back: [['L', 'ulna'], ['R', 'ulna']] }[q.view]; q.arms.forEach((a, i) => { a.who = D[i][0]; a.face ??= D[i][1]; a.hand ??= 'relax'; });
   const v = V[q.view], c = frame(q.S, q.sr), p = frame(q.P, q.pr), side = q.view === 'q', back = q.view === 'back', near = c(v.sh[0], 31), far = c(v.sh[1], 31), hd = q.head ?? {}, neck = c(side ? 6 : 0, -36);
   if (side) arm(far, q.arms[1], true); leg(p(v.hip[1], 14), q.legs[1], side); leg(p(v.hip[0], 14), q.legs[0], false);
   const x0 = v.b[0], x1 = v.b[1]; shape(poly([P3(p, x0 + 3, -20, 0), P3(p, x1 - (side ? 10 : 3), -20, 0), P3(p, x1 - (side ? 12 : 3), 50, side ? 40 : 20), P3(p, x0 + 3, 50, side ? 40 : 20)]), C.pants);
@@ -82,13 +77,13 @@ function body(q) {
   if (q.arms[1].pocket) { shape(poly([P3(p, 44, 12, 0), P3(p, 101, 12, 4), P3(p, 98, 86, 16), P3(p, 44, 92, 0)]), C.pants); line(`M${M(p(50, 12))} L${M(p(97, 12))}`, C.pantsS, 9); }
 }
 const G = -50, POSES = {
-  front: { view: 'front', S: [0, -520], P: [0, -292], arms: [{ w: [-116, -306], k: 0 }, { w: [116, -306], k: 0, f: -1 }], legs: [{ a: [-56, G], k: 0, w: -.8 }, { a: [56, G], k: 0, w: .8 }] },
+  front: { view: 'front', S: [0, -520], P: [0, -292], arms: [{ w: [-116, -306], k: 0 }, { w: [116, -306], k: 0 }], legs: [{ a: [-56, G], k: 0, w: -.8 }, { a: [56, G], k: 0, w: .8 }] },
   three: { view: 'q', S: [0, -520], P: [0, -292], arms: [{ w: [-58, -304], k: 0 }, { w: [84, -308], k: 0 }], legs: [{ a: [-28, G], k: 0 }, { a: [36, G - 6], k: 0 }], face: { gx: .4 } },
-  back: { view: 'back', S: [0, -520], P: [0, -292], arms: [{ w: [-116, -306], k: 0 }, { w: [116, -306], k: 0, f: -1 }], legs: [{ a: [-56, G - 4], k: 0, w: -.62 }, { a: [56, G - 4], k: 0, w: .62 }] },
-  mate: { view: 'front', S: [-4, -518], sr: .04, P: [8, -291], pr: -.045, arms: [{ w: [-46, -388], k: 1, mate: -.04 }, { w: [84, -304], k: -1, pocket: true }], legs: [{ a: [-78, G], k: 0, w: -.86 }, { a: [54, G], k: 0, w: .76 }], head: { r: -.05 }, face: { gx: -.1 } },
-  wave: { view: 'front', S: [4, -519], sr: -.04, P: [-6, -291], pr: .035, arms: [{ w: [-116, -306], k: 0 }, { w: [204, -556], k: 1, hand: 'open' }], legs: [{ a: [-54, G], k: 0, w: -.76 }, { a: [76, G], k: 0, w: .86 }], head: { r: .07 }, face: { open: .7, lid: 0, brow: 9 } },
+  back: { view: 'back', S: [0, -520], P: [0, -292], arms: [{ w: [-116, -306], k: 0 }, { w: [116, -306], k: 0 }], legs: [{ a: [-56, G - 4], k: 0, w: -.62 }, { a: [56, G - 4], k: 0, w: .62 }] },
+  mate: { view: 'front', S: [-4, -518], sr: .04, P: [8, -291], pr: -.045, arms: [{ w: [-46, -388], k: 1, mate: -.04, hand: 'grip', face: 'back' }, { w: [84, -304], k: -1, pocket: true }], legs: [{ a: [-78, G], k: 0, w: -.86 }, { a: [54, G], k: 0, w: .76 }], head: { r: -.05 }, face: { gx: -.1 } },
+  wave: { view: 'front', S: [4, -519], sr: -.04, P: [-6, -291], pr: .035, arms: [{ w: [-116, -306], k: 0 }, { w: [204, -556], k: 1, hand: 'open', face: 'palm' }], legs: [{ a: [-54, G], k: 0, w: -.76 }, { a: [76, G], k: 0, w: .86 }], head: { r: .07 }, face: { open: .7, lid: 0, brow: 9 } },
   walk: { view: 'q', S: [8, -510], sr: .02, P: [0, -282], arms: [{ w: [-122, -330], k: 1 }, { w: [146, -350], k: 1 }], legs: [{ a: [78, G - 10], r: -.28, k: -1 }, { a: [-86, G - 26], r: .5, k: -1 }], face: { gx: .4 }, flow: .15 },
-  hop: { view: 'q', S: [12, -650], sr: .04, P: [0, -422], pr: -.03, arms: [{ w: [-168, -690], k: -1, hand: 'open', f: -1 }, { w: [186, -706], k: 1, hand: 'open' }], legs: [{ a: [-74, -222], r: .7, k: -1 }, { a: [82, -204], r: .1, k: -1 }], head: { r: -.05 }, face: { lid: 0, open: .95, brow: 14, gx: .3, gy: -.3 }, flow: .5 },
+  hop: { view: 'q', S: [12, -650], sr: .04, P: [0, -422], pr: -.03, arms: [{ w: [-168, -690], k: -1, hand: 'open', face: 'palm' }, { w: [186, -706], k: 1, hand: 'open', face: 'palm' }], legs: [{ a: [-74, -222], r: .7, k: -1 }, { a: [82, -204], r: .1, k: -1 }], head: { r: -.05 }, face: { lid: 0, open: .95, brow: 14, gx: .3, gy: -.3 }, flow: .5 },
   run: { view: 'q', S: [40, -540], sr: .15, P: [0, -320], pr: .07, arms: [{ w: [-26, -400], k: 1, hand: 'fist' }, { w: [206, -496], k: 1, hand: 'fist' }], legs: [{ a: [102, -132], r: -.2, k: -1 }, { a: [-150, -150], r: .95, k: -1 }], head: { r: .05, x: 4 }, face: { lid: 0, open: .5, brow: 10, gx: .5 }, flow: .95 },
 };
 function figure2(name, x, y, s) {
@@ -102,5 +97,33 @@ window.sheets = {
   turn() { cv.width = 2400; cv.height = 1500; rays(1200, 700, 2300, '#ff4d8d', '#ff6399'); g.fillStyle = '#ffc21a'; g.fillRect(0, 1210, 2400, 290); [['front', 'Vorne'], ['three', 'Halb seitlich'], ['back', 'Hinten']].forEach(([n, l], i) => { figure2(n, 430 + i * 770, 1300, 1.25); label(l, 430 + i * 770, 1430, 54, C.ink); }); },
   poses() { cv.width = 2400; cv.height = 2700; rays(1200, 1250, 3200, '#1f6bff', '#3a7dff'); [['mate', 'Stehen'], ['wave', 'Winken'], ['walk', 'Gehen'], ['hop', 'Hüpfen'], ['run', 'Rennen']].forEach(([n, l], i) => { const x = i < 2 ? 680 + i * 1040 : 420 + (i - 2) * 780, y = i < 2 ? 1210 : 2500; label(l, x, y + 110, 60); figure2(n, x, y, 1.2); }); },
 };
+/* what the research says, drawn */
+const HB = '#ff7a2f';
+Object.assign(window.sheets, {
+  hands1() {
+    cv.width = 2400; cv.height = 2400; rays(1200, 1200, 3200, '#10b7a8', '#1fc4b4'); const A = hands.armHand, T = (t, y) => { g.textAlign = 'left'; g.font = '700 72px Barlow'; g.fillStyle = C.white; g.fillText(t, 90, y); };
+    T('Offene Hand: Daumen immer an der Zeigefinger-Seite', 120);
+    [['L', 'palm', 'Links, innen'], ['L', 'back', 'Links, außen'], ['R', 'back', 'Rechts, außen'], ['R', 'palm', 'Rechts, innen']].forEach(([who, face, l], i) => { const x = 330 + i * 580; A(x, 550, 3, 180, { who, face, pose: 'open' }); label(l, x, 820, 50); });
+    T('Locker hängend: Finger rollen sich zum kleinen Finger hin stärker ein', 970);
+    [['back', 'Außenseite'], ['palm', 'Innenseite'], ['edge', 'Daumenseite'], ['ulna', 'Kleinfingerseite']].forEach(([face, l], i) => { const x = 330 + i * 580; A(x, 1210, 3, 0, { who: 'R', face, pose: 'relax' }); label(l, x, 1580, 50); });
+    T('Faust: Finger zuerst einrollen, Daumen liegt außen quer darüber', 1750);
+    [['back', 'Außenseite'], ['palm', 'Innenseite'], ['edge', 'Daumenseite'], ['front', 'Von vorn']].forEach(([face, l], i) => { const x = 330 + i * 580; if (face === 'front') at(x, 2060, 0, 3.2, () => { MODE = { col: C.white, grow: 9 }; hands.hand({ face, pose: 'fist' }); MODE = null; hands.hand({ face, pose: 'fist' }); }); else A(x, 1990, 3, 0, { who: 'R', face, pose: 'fist' }); label(l, x, 2280, 50); });
+  },
+  hands2() {
+    cv.width = 2400; cv.height = 2400; rays(1200, 1200, 3200, '#6d3dff', '#7a4dff'); const A = hands.armHand, T = (t, y) => { g.textAlign = 'left'; g.font = '700 72px Barlow'; g.fillStyle = C.white; g.fillText(t, 90, y); };
+    T('Griffe und Gesten', 120);
+    const MT = { a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' };
+    A(270, 560, 2.3, -90, { who: 'R', face: 'back', pose: 'grip', object: () => { g.rotate(PI / 2); at(56, 34, 0, .54, () => PROPS.mate(MT)); g.rotate(-PI / 2); } }); label('Kraftgriff', 350, 800, 50);
+    A(850, 440, 2.6, -90, { who: 'L', face: 'edge', pose: 'pinch', object: () => shape('M92,72 L-46,72', null, C.gold, 9) }); label('Feingriff', 960, 800, 50);
+    A(1500, 550, 2.6, 180, { who: 'L', face: 'palm', pose: 'point' }); label('Zeigen', 1500, 800, 50);
+    A(1980, 510, 2.6, -90, { who: 'R', face: 'back', pose: 'thumb' }); label('Daumen hoch', 2060, 800, 50);
+    T('Handgelenk: nach hinten schließt die Hand, nach vorn öffnet sie', 960);
+    [['edge', -67, 'fist', 'Strecken bis 67°'], ['edge', 74, 'open', 'Beugen bis 74°'], ['back', -38, 'relax', 'Kleinfingerseite 38°'], ['back', 25, 'relax', 'Daumenseite 25°']].forEach(([face, a, pose, l], i) => {
+      const x = 330 + i * 580, y = 1220, s = 2.3, q = -a * PI / 180; g.beginPath(); g.moveTo(x, y); g.arc(x, y, 330, PI / 2 + min(0, q), PI / 2 + max(0, q)); g.closePath(); g.fillStyle = 'rgba(255,255,255,.28)'; g.fill();
+      A(x, y, s, 0, { who: 'R', face, pose, wrist: a }); label(l, x, 1660, 50); });
+    T('Unterarm drehen: der Daumen wandert mit', 1840);
+    [['palm', 'Innenseite vorn'], ['edge', 'Daumen vorn (neutral)'], ['back', 'Außenseite vorn']].forEach(([face, l], i) => { const x = 440 + i * 760; A(x, 2030, 2.3, 0, { who: 'R', face, pose: 'relax' }); label(l, x, 2320, 50); });
+  },
+});
 window.bodyReady = document.fonts.load('700 60px Barlow');
 }

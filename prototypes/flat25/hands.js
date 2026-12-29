@@ -53,9 +53,13 @@ const turned = (p, x, y, a) => { const q = new Path2D(); q.addPath(p, new DOMMat
 /* the hand hanging loose, seen exactly from the thumb side or the little finger side: the fingers cover each other */
 const HANG = { f: [[[-7, 46], [-7, 68], [1, 83]], [[-7, 47], [-7, 75], [12, 85]], [[-7, 46], [-5, 72], [18, 74]], [[-7, 42], [-5, 62], [15, 63]]], t: [[2, 12], [13, 28], [14, 56]] };
 const edgeSlab = () => part('M-15,-2 L15,-2 L15,22 L13,54 L-14,50 C-19,34 -19,14 -15,-2 Z'), edgeWeb = () => part(chain([[0, 46], [6, 62]], 8));
-/* the same hand seen from the back or the palm: every finger in full length, a little bent and apart at the tips */
-const LOOSE = [[[24, 42], [27, 66], [26.5, 84]], [[8, 42], [10, 70], [9.5, 92]], [[-8, 42], [-9, 68], [-8, 87]], [[-24, 40], [-28, 60], [-26.5, 76]]];
-const looseHand = () => { thumbFlat([42, 51]); palm(); LOOSE.forEach(f => part(chain(f))); };
+/* the same hand seen from the back or the palm: every finger in full length, closed side by side (never spread), thumb resting against the index finger */
+const LOOSE = [[[24, 42], [23.6, 66], [21, 84]], [[8, 42], [8, 70], [7, 92]], [[-8, 42], [-7.6, 68], [-6.6, 87]], [[-24, 42], [-22.6, 60], [-19.8, 76]]];
+const looseHand = () => {
+  part(chain([[14, 12], [31, 28], [36.5, 55]], [11, 10, TR])); palm();
+  part('M-24,42 L24,42 L23,82 L7,82 L6,84 L-7,80 L-7,72 L-20,74 Z'); LOOSE.forEach(f => part(chain(f)));      // no gap between the fingers, only a line
+  ln('M16,51 Q16.2,68 14.6,81 M0,51 Q.4,72 0,84 M-16,51 Q-15.6,62 -13.8,73 M30.6,44 L29,58');
+};
 const FLAT = { f: [[[-7, 46], [-9, 84]], [[-6, 46], [-1, 92]], [[-5, 46], [7, 86]], [[-4, 42], [14, 75]]], t: [[2, 12], [18, 26], [27, 52]] };
 const thumbSide = (t, a = 0) => { top(chain(t, [10, 9.5, TR]), [2, 10, 18.6]); const [x, y] = t[t.length - 1]; nail(x + 1, y - 1, a); };
 const FAN = [-6, 44, 19], web = () => part('M4,8 L16,14 L27,33 Q15,38 10,52 L-4,50 Z');                      // skin between thumb and index finger
@@ -70,7 +74,7 @@ const P = {
     ulna() { fromLittle(FLAT); },
   },
   relax: {
-back() { looseHand(); knuckles(44); LOOSE.forEach(f => nail(f[2][0], f[2][1] - .5)); nail(44, 50, -.15, 5); },
+back() { looseHand(); knuckles(44); LOOSE.forEach(f => nail(f[2][0], f[2][1] - .5)); nail(37, 56, -.12, 5.5); },
     palm() { looseHand(); ln('M29,37 C12,34 5,22 8,6 M-27,39 Q-10,32 8,40'); },
     edge() { edgeWeb(); part(chain(HANG.f[2])); top(chain(HANG.f[1]), [-6, 46, 27]); edgeSlab(); top(chain(HANG.f[0]), [-9, 40, 13]); top(chain(HANG.t, [10, 9.5, TR]), [2, 10, 17]); nail(15, 55, -.1); },
     ulna() { edgeWeb(); part(chain(HANG.t, [10, 9.5, TR])); part(chain(HANG.f[1])); top(chain(HANG.f[2]), [-6, 46, 27]); edgeSlab(); top(chain(HANG.f[3]), [-9, 36, 13]); },

@@ -18,7 +18,7 @@ scene.add(sun, sun.target, new THREE.HemisphereLight('#e6dcff', '#ffd9a8', 1.75)
 /* ---------- the figure ---------- */
 class Figure {
   constructor({ turn = 0, pose = 'rest', x = 0, z = 0 } = {}) {
-    Object.assign(this, { turn, pose, light: 1 }); const W = 520, H = 1000, geo = new THREE.PlaneGeometry(W * UNIT, H * UNIT); geo.translate(0, (H / 2 - 30) * UNIT, 0);
+    Object.assign(this, { turn, pose, light: 1 }); const W = 660, H = 1000, geo = new THREE.PlaneGeometry(W * UNIT, H * UNIT); geo.translate(0, (H / 2 - 30) * UNIT, 0);
     this.cv = document.createElement('canvas'); this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
     /* light and shade are drawn, so the card mostly shines by itself and only takes a little colour from the scene */
     this.card = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: this.tex, emissiveMap: this.tex, color: '#3c3c3c', emissive: '#ffffff', emissiveIntensity: .95, alphaTest: .4, alphaToCoverage: true, side: THREE.DoubleSide })); this.card.rotation.order = 'YXZ';
@@ -37,7 +37,7 @@ class Figure {
     let w = atan2(l.x, l.z); if (cos(w - to) < 0) w += PI; this.shade.rotation.y = w;
     const px = 1000 * UNIT * height / (2 * far * tan(cam3.fov * D / 2)), H = Math.round(clamp(px * 1.25, 500, 4000)), k = H / 1000, o2 = { turn: t, headTurn: anselmo.headFor(t), light: this.light, high: clamp(high * .8 + .06, 0, .5), pose: anselmo.POSE[this.pose] };
     const key = JSON.stringify([t.toFixed(3), H, this.light, high.toFixed(2), this.pose]); if (key === this.key) return; this.key = key;
-    cv.width = Math.round(520 * k); cv.height = H; g.setTransform(k, 0, 0, k, cv.width / 2, 970 * k); anselmo.paint(o2, 8); g.setTransform(1, 0, 0, 1, 0, 0);
+    cv.width = Math.round(660 * k); cv.height = H; g.setTransform(k, 0, 0, k, cv.width / 2, 970 * k); anselmo.paint(o2, 8); g.setTransform(1, 0, 0, 1, 0, 0);
     if (this.cv.height !== H) { this.tex.dispose(); this.cv.width = cv.width; this.cv.height = H; } const q = this.cv.getContext('2d'); q.clearRect(0, 0, cv.width, H); q.drawImage(cv, 0, 0); this.tex.needsUpdate = true;
   }
 }

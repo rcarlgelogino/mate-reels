@@ -151,6 +151,6 @@ A(270, 520, 2.6, -90, { who: 'R', face: 'back', pose: 'grip', ...mateIn(1, -PI /
     A(2110, 2150, 2.8, 90, { who: 'R', face: 'edge', pose: 'key', body: ell(12, 56, 14), object: () => { shape('M12,62 L12,104 M12,99 L20,99 M12,89 L19,89', null, C.gold, 6); shape(ell(12, 56, 14), C.gold); } }); label('Schlüssel: Daumen drückt seitlich', X[2], 2540, 50);
   },
 });
-window.kit = { poly, inside, line, mateIn, FACE, CAP };                                             // shared with turn.js
+window.kit = { poly, inside, line, upright, mateIn, FACE, CAP };                                             // shared with turn.js
 window.bodyReady = document.fonts.load('700 60px Barlow');
 }

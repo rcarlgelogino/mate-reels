@@ -39,15 +39,16 @@ const folded = (skip = 0) => top(FX.slice(skip).map((x, i) => { const o = OFF[i 
 /* the thumb of a hand seen flat: it grows out of the side of the palm and lies BESIDE the index finger, never on it */
 const thumbFlat = tip => part(chain([[14, 12], [29, 26], tip], [11, 10, TR]));
 const thumbOver = () => { top(chain([[15, 13], [36, 30], [20, 43], [0, 43]], [10, 9, TR, TR]), [16, 14, 17]); nail(1, 43, Math.PI / 2); };
-const RELAX = [38, 43, 39, 31];
 /* joints of the hand from the side (palm towards +x): the same bones for the thumb side and for the little finger side */
 /* contact shadow: the object gets darker right where the hand closes round it (o.body = outline of the object) */
 const dim = (o, ...ps) => { if (MODE || !o.body) return; const u = new Path2D(); ps.forEach(p => u.addPath(p)); g.save(); g.clip(o.body); g.globalCompositeOperation = 'multiply'; shape(u, null, '#cfa39a', 7); g.restore(); };
 const turned = (p, x, y, a) => { const q = new Path2D(); q.addPath(p, new DOMMatrix().translate(x, y).rotate(a * 180 / Math.PI)); return q; };
-/* the hand hanging loose, seen from the side and turned a little so that all four fingers show in full, one beside the other */
-const LOOSE = { thumb: [[[7, 44], [10, 68], [16, 82]], [[-4, 46], [-2, 73], [3, 90]], [[-15, 45], [-14, 71], [-10, 86]], [[-25, 41], [-27, 60], [-23, 74]]],
-  little: [[[7, 41], [10, 60], [15, 74]], [[-4, 45], [-2, 70], [3, 86]], [[-15, 46], [-14, 73], [-9, 90]], [[-25, 44], [-27, 67], [-22, 82]]] };
-const loose = f => { part('M-15,-2 L15,-2 C16,14 16,30 13.7,46 L-31.5,44 C-33,32 -25,16 -15,-2 Z'); [3, 2, 1, 0].forEach(i => top(chain(f[i]), [-9, -43, 97])); };
+/* the hand hanging loose, seen exactly from the thumb side or the little finger side: the fingers cover each other */
+const HANG = { f: [[[-7, 46], [-7, 68], [1, 83]], [[-7, 47], [-7, 75], [12, 85]], [[-7, 46], [-5, 72], [18, 74]], [[-7, 42], [-5, 62], [15, 63]]], t: [[2, 12], [13, 28], [14, 56]] };
+const edgeSlab = () => part('M-15,-2 L15,-2 L15,22 L13,54 L-14,50 C-19,34 -19,14 -15,-2 Z'), edgeWeb = () => part(chain([[0, 46], [6, 62]], 8));
+/* the same hand seen from the back or the palm: every finger in full length, a little bent and apart at the tips */
+const LOOSE = [[[24, 42], [27, 66], [26.5, 84]], [[8, 42], [10, 70], [9.5, 92]], [[-8, 42], [-9, 68], [-8, 87]], [[-24, 40], [-28, 60], [-26.5, 76]]];
+const looseHand = () => { thumbFlat([42, 51]); palm(); LOOSE.forEach(f => part(chain(f))); };
 const FLAT = { f: [[[-7, 46], [-9, 84]], [[-6, 46], [-1, 92]], [[-5, 46], [7, 86]], [[-4, 42], [14, 75]]], t: [[2, 12], [18, 26], [27, 52]] };
 const thumbSide = (t, a = 0) => { top(chain(t, [10, 9.5, TR]), [2, 10, 18.6]); const [x, y] = t[t.length - 1]; nail(x + 1, y - 1, a); };
 const FAN = [-6, 44, 19], web = () => part('M4,8 L16,14 L27,33 Q15,38 10,52 L-4,50 Z');                      // skin between thumb and index finger
@@ -62,10 +63,10 @@ const P = {
     ulna() { fromLittle(FLAT); },
   },
   relax: {
-    back() { thumbFlat([40, 55]); palm(); straight(RELAX); knuckles(44); ln('M32,38 L32,55'); nail(42.5, 54, -.1, 4.5); },
-    palm() { thumbFlat([40, 55]); palm(); straight(RELAX); ln('M32,38 L32,55 M29,37 C12,34 5,22 8,6'); },
-    edge() { loose(LOOSE.thumb); thumbSide([[8, 12], [23, 25], [27, 45]], -.1); },
-    ulna() { loose(LOOSE.little); },
+back() { looseHand(); knuckles(44); LOOSE.forEach(f => nail(f[2][0], f[2][1] - .5)); nail(44, 50, -.15, 5); },
+    palm() { looseHand(); ln('M29,37 C12,34 5,22 8,6 M-27,39 Q-10,32 8,40'); },
+    edge() { edgeWeb(); part(chain(HANG.f[2])); top(chain(HANG.f[1]), [-6, 46, 27]); edgeSlab(); top(chain(HANG.f[0]), [-9, 40, 13]); top(chain(HANG.t, [10, 9.5, TR]), [2, 10, 17]); nail(15, 55, -.1); },
+    ulna() { edgeWeb(); part(chain(HANG.t, [10, 9.5, TR])); part(chain(HANG.f[1])); top(chain(HANG.f[2]), [-6, 46, 27]); edgeSlab(); top(chain(HANG.f[3]), [-9, 36, 13]); },
   },
   fist: {
     back() { part(chain([[14, 12], [30, 24], [33, 40]], [11, 10, TR])); palm(50); FX.forEach((x, i) => part(ell(x, 50 - OFF[i], 7.6))); gaps(46, [56, 56, 53]); knuckles(40); },

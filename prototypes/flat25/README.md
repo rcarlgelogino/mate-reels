@@ -13,5 +13,5 @@ In `scene.js`: `setCam` (camera keys), `acting` (face, hands, body), `CAP` (capt
 
 ## Full body: `moves.html` / `moves.js`
 
-`node prototypes/flat25/render.js [out.mp4] --page=moves` renders idle, walk, jump and run (13.4 s). It reuses the head, props and helpers of `scene.js`.
-`POP` is the figure's palette, `SETS` the colours per scene, `GAIT` the stride (duration, contact share, length, lift), `HOPS` the jump heights. Ground speed follows from the stride, so feet do not slide.
+`node prototypes/flat25/render.js [out.mp4] --page=moves` renders walk, three hops and a run in one continuous take (11.6 s). It reuses the props and helpers of `scene.js` and has its own side-view rig (turned head, bendable torso, shoes that bend at the ball of the foot).
+`SETS` holds the colours per world, `GAIT` the stride (duration, contact share, length, lift), `HOPS` the hops (crouch, air time, height, distance), `hopKeys` their key poses. Steps follow the distance travelled, so feet do not slide.

@@ -28,7 +28,7 @@ function leg(hip, l, dark) {
 function arm(sh, a, dark, on) {
   const [e, w] = joint(sh, a.w, 95, a.k ?? 1), dir = atan2(w[1] - e[1], w[0] - e[0]) - PI / 2, h = [w[0] - sin(dir) * 6, w[1] + cos(dir) * 6];
   if (a.pocket) at(h[0], h[1], dir, 1, () => shape(box(-17, -12, 34, 34, 0), C.skin));
-  else at(h[0], h[1], dir, 1, () => hands.hand({ who: a.who, face: a.face, pose: a.hand, wrist: a.wrist, object: a.mate === undefined ? null : () => { g.scale(hands.side(a.who, a.face), 1); g.rotate(-dir); PROPS && at(56, 44, a.mate, .54, () => PROPS.mate({ a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' })); g.rotate(dir); g.scale(hands.side(a.who, a.face), 1); } }));
+  else at(h[0], h[1], dir, 1, () => hands.hand({ who: a.who, face: a.face, pose: a.hand, wrist: a.wrist, object: a.mate === undefined ? null : () => { g.scale(hands.side(a.who, a.face), 1); g.rotate(-dir); PROPS && at(50, 42, a.mate, .46, () => PROPS.mate({ a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' })); g.rotate(dir); g.scale(hands.side(a.who, a.face), 1); } }));
   limb2(sh, e, w, 62, dark ? C.knitS : C.knit, dark ? null : C.knitS, on); band2(e, w, 68, 20, dark ? KD : C.knitS);
 }
 
@@ -113,7 +113,7 @@ Object.assign(window.sheets, {
     cv.width = 2400; cv.height = 2400; rays(1200, 1200, 3200, '#6d3dff', '#7a4dff'); const A = hands.armHand, T = (t, y) => { g.textAlign = 'left'; g.font = '700 72px Barlow'; g.fillStyle = C.white; g.fillText(t, 90, y); };
     T('Griffe und Gesten', 120);
     const MT = { a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' };
-    A(270, 560, 2.3, -90, { who: 'R', face: 'back', pose: 'grip', object: () => { g.rotate(PI / 2); at(56, 34, 0, .54, () => PROPS.mate(MT)); g.rotate(-PI / 2); } }); label('Kraftgriff', 350, 800, 50);
+    A(270, 560, 2.3, -90, { who: 'R', face: 'back', pose: 'grip', object: () => { g.rotate(PI / 2); at(50, 40, 0, .46, () => PROPS.mate(MT)); g.rotate(-PI / 2); } }); label('Kraftgriff', 350, 800, 50);
     A(850, 440, 2.6, -90, { who: 'L', face: 'edge', pose: 'pinch', object: () => shape('M92,72 L-46,72', null, C.gold, 9) }); label('Feingriff', 960, 800, 50);
     A(1500, 550, 2.6, 180, { who: 'L', face: 'palm', pose: 'point' }); label('Zeigen', 1500, 800, 50);
     A(1980, 510, 2.6, -90, { who: 'R', face: 'back', pose: 'thumb' }); label('Daumen hoch', 2060, 800, 50);
@@ -123,6 +123,24 @@ Object.assign(window.sheets, {
       A(x, y, s, 0, { who: 'R', face, pose, wrist: a }); label(l, x, 1660, 50); });
     T('Unterarm drehen: der Daumen wandert mit', 1840);
     [['palm', 'Innenseite vorn'], ['edge', 'Daumen vorn (neutral)'], ['back', 'Außenseite vorn']].forEach(([face, l], i) => { const x = 440 + i * 760; A(x, 2030, 2.3, 0, { who: 'R', face, pose: 'relax' }); label(l, x, 2320, 50); });
+  },
+  /* gripping hands */
+  hands3() {
+    cv.width = 2400; cv.height = 2680; rays(1200, 1340, 3600, '#1f6bff', '#3a7dff'); const A = hands.armHand, T = (t, y) => { g.textAlign = 'left'; g.font = '700 72px Barlow'; g.fillStyle = C.white; g.fillText(t, 90, y); };
+    const MT = { a: '#14a86f', l: '#5fe0ab', o: '#0a7a4e' }, GD = '#d99a26', X = [440, 1200, 1960];
+    const up = (sd, dir, fn) => () => { g.save(); g.scale(sd, 1); g.rotate(-dir * PI / 180); fn(); g.restore(); };              // draw the object upright on the page
+    T('Kraftgriff: Gegenstand liegt tief in der Hand, Daumen hält dagegen', 120);
+    A(320, 540, 2.6, -90, { who: 'R', face: 'back', pose: 'grip', object: up(1, -90, () => at(50, 40, 0, .4, () => PROPS.mate(MT))) }); label('Mate, von außen', X[0], 870, 50);
+    A(1330, 540, 2.6, 90, { who: 'R', face: 'palm', pose: 'grip', reach: 98, object: up(-1, 90, () => at(-50, 40, 0, .4, () => PROPS.mate(MT))) }); label('Mate, von innen', X[1], 870, 50);
+    A(1960, 390, 2.6, 0, { who: 'R', face: 'back', pose: 'hook', object: () => { shape('M-46,110 L-46,72 Q-46,58 -32,58 L32,58 Q46,58 46,72 L46,110', null, '#c9156b', 9); shape(box(-64, 102, 128, 48, 9), '#ff2d8a'); } }); label('Tasche: Finger als Haken', X[2], 870, 50);
+    const ham = () => { shape(box(-62, 32, 150, 15, 7), C.gold); shape(box(-96, 12, 40, 55, 8), C.ink); };
+    A(440, 1300, 2.6, 180, { who: 'R', face: 'palm', pose: 'bar', object: ham }); label('Stiel: Faust greift, von innen', X[0], 1650, 50);
+    A(1200, 1180, 2.6, 0, { who: 'R', face: 'edge', pose: 'bar', object: () => { shape(ell(9, 40, 12.5), GD); if (!MODE) shape(ell(9, 40, 9), C.gold); } }); label('Stiel, entlang gesehen', X[1], 1650, 50);
+    A(1960, 1130, 2.6, 0, { who: 'R', face: 'back', pose: 'ball', object: () => { shape(ell(0, 92, 50), C.gold); if (!MODE) shape('M-38,92 Q-37,115 -20,126', null, '#ffe39a', 7); } }); label('Kugel: Finger gespreizt', X[2], 1650, 50);
+    T('Feingriff: nur Fingerspitzen und Daumen halten', 1810);
+    A(290, 2160, 3.2, -90, { who: 'L', face: 'edge', pose: 'pinch', object: () => shape('M78,70 L-44,70', null, C.gold, 8) }); label('Bombilla: Daumen und Zeigefinger', X[0], 2540, 50);
+    A(1350, 2110, 3.2, 90, { who: 'R', face: 'edge', pose: 'pen', object: () => { shape('M-36,8 L52,93', null, C.pants, 9); shape('M52,93 L60,100.5', null, C.ink, 5); } }); label('Stift: drei Finger', X[1], 2540, 50);
+    A(2110, 2150, 3.2, 90, { who: 'R', face: 'edge', pose: 'key', object: () => { shape('M12,62 L12,104 M12,99 L20,99 M12,89 L19,89', null, C.gold, 6); shape(ell(12, 56, 14), C.gold); } }); label('Schlüssel: Daumen drückt seitlich', X[2], 2540, 50);
   },
 });
 window.bodyReady = document.fonts.load('700 60px Barlow');

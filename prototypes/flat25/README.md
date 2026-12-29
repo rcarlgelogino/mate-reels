@@ -11,6 +11,10 @@ dark stage while tense, then pastel waves and a white sticker outline when the m
 
 In `scene.js`: `setCam` (camera keys), `acting` (face, hands, body), `CAP` (captions), `PROPS` (things on the table). Font: Barlow (OFL, `barlow-LICENSE.txt`).
 
+## Style
+
+`STIL.md` holds the whole style in words and numbers (German), `stil.jpg` shows it. The board is drawn by `style.js` with the real code: `node prototypes/flat25/style-render.js`.
+
 ## Full body: `moves.html` / `moves.js`
 
 `node prototypes/flat25/render.js [out.mp4] --page=moves` renders walk, three hops and a run in one continuous take (11.6 s). It reuses the props and helpers of `scene.js` and has its own side-view rig (turned head, bendable torso, shoes that bend at the ball of the foot).

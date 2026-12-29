@@ -282,6 +282,7 @@ function shotE(t) {
     who({ x: X + 330, z: 0, y: joy, pose: a0, turn: -74 * D, face: calm ? { smile: true, lid: 1, brow: 12 } : { ...SCARED, open: .5 + .3 * abs(pant), gx: -.4 * see, brow: 10 + 14 * see } })];
   picture(t, I, { par: 3000, far: 4200, front() { const [hx, hy, k] = P(X - 150, 1000, 0), [ax, ay] = P(X + 330, 935, 0); if (t < 2.95) bubble(400, 400, hx + 10, hy - 20, ['¡SE OLVIDÓ', 'EL TERMO!'], t - 1.55, 96); else bubble(640, 400, ax + 10, ay - 20, ['¡GRACIAS, CHE!'], t - 3.0, 92); if (!calm) sweat(ax + 260 * k, ay + 940 * k, k * .9, t); } });
 }
+window.land = { K1, K2, K3, FAT, TALL, castle, tree, pine, bush, tent, banner, hay, barrel, fence, rock, LEAF, LEAF2, TENTS, KEEPSAKE, outlined };      // for the style board (style.js)
 const SHOTS = [[0, TA, shotA], [TA, TB, shotB], [TB, TC, shotC], [TC, TD, shotD], [TD, TE, shotE]];
 window.scene = {
   draw(t) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; MODE = null; const s = SHOTS.find(s => t < s[1]) ?? SHOTS[4]; s[2](t - s[0]); },

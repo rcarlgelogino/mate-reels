@@ -219,6 +219,7 @@ function draw2(t) {
   if (t < T1) stand('factura', 360, -660, .75, SETS[0].b);
 }
 const steps = (G, t0, t1, d, v) => { const r = []; for (let n = 0, p = -1, t = t0; t < t1; t += 1 / 240) { const c = floor(d(t) / (G.D / 2)); if (c > p) { if (p >= 0) r.push(['pop_2', +t.toFixed(3), v, .12]); p = c; } } return r; };
+window.parts = { headSide, shoe, knee2: knee, F0 };
 window.scene = {
   draw: draw2, pose, X, ROOT, BALL, DUR: +DUR2.toFixed(3), ready: document.fonts.load('700 200px Barlow'), tense: 0, happy: .05, T1, T2, EXIT,
   sheet: [1.0, 1.12, 1.24, 1.36, 1.48, 3.6, 3.95, 4.08, 4.3, 4.5, 4.75, 5.1, 5.6, 5.9, 6.1, 6.3, 6.6, T2 + .1, T2 + .5, T2 + 1.5, T2 + 1.56, T2 + 1.62, T2 + 1.68, T2 + 1.74, EXIT + .45],

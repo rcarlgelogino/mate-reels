@@ -15,3 +15,7 @@ In `scene.js`: `setCam` (camera keys), `acting` (face, hands, body), `CAP` (capt
 
 `node prototypes/flat25/render.js [out.mp4] --page=moves` renders walk, three hops and a run in one continuous take (11.6 s). It reuses the props and helpers of `scene.js` and has its own side-view rig (turned head, bendable torso, shoes that bend at the ball of the foot).
 `SETS` holds the colours per world, `GAIT` the stride (duration, contact share, length, lift), `HOPS` the hops (crouch, air time, height, distance), `hopKeys` their key poses. Steps follow the distance travelled, so feet do not slide.
+
+## Model sheet: `body.html` / `body.js`
+
+The complete body as still drawings, upright, about three heads tall: `body.html#hero` (one large figure), `#turn` (front, three-quarter, back), `#poses` (stand, wave, walk, hop, run). `POSES` holds the skeleton of each pose, `T` the torso outlines. The videos do not use this body yet.

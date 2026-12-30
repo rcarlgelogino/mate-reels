@@ -446,5 +446,19 @@
   "src": "gemini",
   "label": "¿Sabías que si estás tomando mate y te cae al lado el meteorito de Campo del Cielo, ya no podés seguir tomando mate?",
   "id": "meteorito_campo_del_cielo"
+ },
+ {
+  "day": "2026-12-30",
+  "kind": "recomendable",
+  "src": "gemini",
+  "label": "¿Sabías que para cebar un mate lo recomendable es un chorrito suave, y no vaciarle un camión cisterna de treinta mil litros?",
+  "id": "camion_cisterna"
+ },
+ {
+  "day": "2026-12-30",
+  "kind": "si",
+  "src": "gemini",
+  "label": "¿Sabías que si estás tomando mate y te cruza el tornado de Moore de dos mil trece, ya no podés seguir tomando mate?",
+  "id": "tornado_moore"
  }
 ]
